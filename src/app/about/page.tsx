@@ -65,7 +65,7 @@ const founders: {
 }[] = [
   {
     name: "Ildar Rakhmatulin",
-    role: "Co-Founder & Lead Engineer",
+    role: "Co-Founder & CEO",
     location: "Edinburgh, Scotland, UK",
     photo: "/ildar.png",
     photoPosition: "50% 18%",

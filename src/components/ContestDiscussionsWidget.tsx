@@ -138,8 +138,8 @@ export function ContestDiscussionsWidget() {
         }),
       });
       if (!res.ok) {
-        const msg = await parseApiError(res, "Failed to post question.");
-        setComposerError(msg);
+        const msg = await parseApiError(res);
+        setComposerError(msg || "Failed to post question.");
         return;
       }
       const data = (await res.json()) as CreateThreadResponse;

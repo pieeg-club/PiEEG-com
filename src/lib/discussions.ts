@@ -197,6 +197,7 @@ export const DISCUSSION_CATEGORIES: {
 ];
 
 export const SUGGESTED_TAGS = [
+  "unibciheadset",
   "pieeg-8",
   "pieeg-16",
   "octopus-16",
@@ -211,6 +212,8 @@ export const SUGGESTED_TAGS = [
   "raspberry-pi",
   "ssvep",
   "electrodes",
+  "3d-printing",
+  "headset",
 ];
 
 export function getCategoryMeta(category: DiscussionCategory) {

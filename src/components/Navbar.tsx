@@ -233,6 +233,7 @@ const megaMenuSections: MegaMenuSection[] = [
     badgeStyle: "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/30",
     items: [
       { href: "/community/discussions", label: "Community Discussions", desc: "Technical Q&A, DSP tips & forum", Icon: MessageSquare, badge: "Q&A", keywords: "forum questions answers threads" },
+      { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "Universal BCI Headset ($1k prizes)", Icon: Trophy, badge: "$1k Prize", keywords: "thingiverse headset contest 3d print unibciheadset" },
       { href: "/community", label: "PiEEG Competition", desc: "Maker Challenge Cohort #1", Icon: Trophy, exactMatch: true, badge: "Cohort #1", keywords: "contest prize octopus maker challenge" },
       { href: "/live", label: "PiEEG Monthly Live", desc: "Monthly neurotech stream & Q&A", Icon: Radio, badge: "Live", keywords: "livestream youtube webinar talk" },
       { href: "/community/open-ideas", label: "Open Ideas & Volunteers", desc: "16 open neurotech projects to build", Icon: Lightbulb, keywords: "contribute open source volunteer" },

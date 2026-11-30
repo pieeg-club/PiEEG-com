@@ -77,7 +77,6 @@ export function ContestDiscussionsWidget() {
   const [moderationNotice, setModerationNotice] = useState<string | null>(null);
 
   const loadThreads = useCallback(async (mode: FilterMode) => {
-    setLoading(true);
     setError(null);
     try {
       const qs = new URLSearchParams({
@@ -106,8 +105,40 @@ export function ContestDiscussionsWidget() {
   }, []);
 
   useEffect(() => {
-    loadThreads(filterMode);
-  }, [filterMode, loadThreads]);
+    let cancelled = false;
+    const qs = new URLSearchParams({
+      sort: "active",
+      limit: "5",
+      page: "1",
+    });
+    if (filterMode === "unibciheadset") {
+      qs.set("tag", "unibciheadset");
+    } else {
+      qs.set("category", filterMode);
+    }
+    fetch(`${DISCUSSIONS_API_URL}?${qs.toString()}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<DiscussionsListResponse>;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setError(null);
+        setThreads(data.results || []);
+        setTotal(data.total || 0);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError("Could not load live threads right now.");
+        setThreads([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [filterMode]);
 
   const handleOpenComposer = () => {
     if (!token) {
@@ -138,8 +169,8 @@ export function ContestDiscussionsWidget() {
         }),
       });
       if (!res.ok) {
-        const msg = await parseApiError(res);
-        setComposerError(msg || "Failed to post question.");
+        const err = await parseApiError(res);
+        setComposerError(err.message || "Failed to post question.");
         return;
       }
       const data = (await res.json()) as CreateThreadResponse;
@@ -213,7 +244,10 @@ export function ContestDiscussionsWidget() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setFilterMode(tab.id)}
+                onClick={() => {
+                  setLoading(true);
+                  setFilterMode(tab.id);
+                }}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
                     ? "bg-cyan-600 text-white border-cyan-600 dark:bg-cyan-500 dark:text-zinc-950 dark:border-cyan-400"
@@ -229,7 +263,10 @@ export function ContestDiscussionsWidget() {
 
         <button
           type="button"
-          onClick={() => loadThreads(filterMode)}
+          onClick={() => {
+            setLoading(true);
+            loadThreads(filterMode);
+          }}
           aria-label="Refresh threads"
           className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 cursor-pointer"
         >

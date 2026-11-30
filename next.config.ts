@@ -79,6 +79,12 @@ const nextConfig: NextConfig = {
       { source: "/links/index.html", destination: "/community", permanent: true },
       { source: "/discussions", destination: "/community/discussions", permanent: false },
       { source: "/discussions/:threadId", destination: "/community/discussions/:threadId", permanent: false },
+      { source: "/thingiverse", destination: "/community/thingiverse-contest", permanent: false },
+      { source: "/thingiverse-contest", destination: "/community/thingiverse-contest", permanent: false },
+      { source: "/contest", destination: "/community/thingiverse-contest", permanent: false },
+      { source: "/unibciheadset", destination: "/community/thingiverse-contest", permanent: false },
+      { source: "/community/thingiverse", destination: "/community/thingiverse-contest", permanent: false },
+      { source: "/community/universal-bci-headset", destination: "/community/thingiverse-contest", permanent: false },
       { source: "/software", destination: "/server", permanent: true },
 
       { source: "/signal-processing-with-python-for-neuroscience-practical-course", destination: "/server", permanent: true },

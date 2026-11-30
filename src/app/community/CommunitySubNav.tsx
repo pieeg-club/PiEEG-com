@@ -25,6 +25,14 @@ const COMMUNITY_TABS = [
     matchPrefix: "/community/discussions",
   },
   {
+    id: "thingiverse-contest",
+    label: "Thingiverse Contest",
+    href: "/community/thingiverse-contest",
+    Icon: Trophy,
+    badge: "$1k Prize",
+    matchPrefix: "/community/thingiverse-contest",
+  },
+  {
     id: "competition",
     label: "PiEEG Competition",
     href: "/community",

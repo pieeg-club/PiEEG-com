@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { SocialMenu, PIEEG_SOCIAL_LINKS } from "./SocialMenu";
 import {
   ChevronDown, Users, Mail, Briefcase, Building2,
-  Zap, BookOpen, Newspaper, Sparkles, ArrowRight, ArrowUpRight, Menu, X, Globe, LayoutGrid, Monitor, Cloud, Bot, Glasses, Cpu, ShoppingCart, GraduationCap, Smartphone, Terminal, Watch, CircuitBoard, School, Scale, FlaskConical, Camera, Eye, Radio, MessageSquare, Search, Trophy, Calendar, Lightbulb, Database, Layers, LifeBuoy,
+  Zap, BookOpen, Newspaper, Sparkles, ArrowRight, ArrowUpRight, Menu, X, Globe, LayoutGrid, Monitor, Cloud, Bot, Glasses, Cpu, ShoppingCart, GraduationCap, Smartphone, Terminal, Watch, CircuitBoard, School, Scale, FlaskConical, Camera, Eye, Radio, MessageSquare, Search, Trophy, Calendar, Lightbulb, Database, Layers, LifeBuoy, Brain,
 } from "lucide-react";
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -79,7 +79,7 @@ const navGroups = [
 
 const navLinks = navGroups.flat();
 
-type MegaPillar = "all" | "hardware" | "cloud" | "spatial-ai" | "learn" | "community" | "company";
+type MegaPillar = "all" | "hardware" | "studio" | "sdk-xr" | "research";
 
 interface MegaMenuItem {
   href: string;
@@ -107,160 +107,113 @@ interface MegaMenuSection {
 }
 
 const MEGA_PILLARS: { id: MegaPillar; label: string }[] = [
-  { id: "all", label: "All Ecosystem" },
-  { id: "hardware", label: "Hardware & Stack" },
-  { id: "cloud", label: "Cloud & Labs" },
-  { id: "spatial-ai", label: "XR, AI & Wearables" },
-  { id: "learn", label: "Academy & Docs" },
-  { id: "community", label: "Community" },
-  { id: "company", label: "Company" },
+  { id: "all", label: "All Platform" },
+  { id: "hardware", label: "Hardware" },
+  { id: "studio", label: "Studio" },
+  { id: "sdk-xr", label: "SDK & XR" },
+  { id: "research", label: "Research & B2B" },
 ];
 
 const megaMenuSections: MegaMenuSection[] = [
   {
     id: "hardware",
     pillar: "hardware",
-    heading: "Hardware & Core Stack",
-    tag: "Boards & SDKs",
+    heading: "PiEEG Hardware",
+    tag: "Devices & Store",
     accentDot: "bg-cyan-500",
     topHairline: "from-cyan-500/60 via-cyan-400/20 to-transparent",
     textAccent: "text-cyan-700 dark:text-cyan-400",
     iconHover: "group-hover:bg-cyan-500/15 group-hover:text-cyan-600 dark:group-hover:bg-cyan-400/15 dark:group-hover:text-cyan-300",
     badgeStyle: "bg-cyan-500/12 text-cyan-700 ring-cyan-500/30 dark:bg-cyan-400/15 dark:text-cyan-300 dark:ring-cyan-400/30",
+    footerNote: { text: "8, 16 & 32-ch EEG, EMG, ECG" },
     items: [
       { href: "/store", label: "PiEEG Store", desc: "Shop boards, caps, gels & kits", Icon: ShoppingCart, badge: "Shop", keywords: "buy order kits caps electrodes gel" },
       { href: "/hardware", label: "Hardware Lineup", desc: "Compare 8, 16 & 32-ch BCI shields", Icon: Layers, keywords: "pieeg-8 pieeg-16 ironbci octopus ardeeg jneeg microbci" },
-      { href: "/server", label: "Server & SDKs", desc: "Python, C++, LSL & local tools", Icon: Globe, keywords: "api lsl python sdk local dashboards" },
       { href: "https://firmware.pieeg.com/", label: "Octopus-16 Firmware", desc: "Flash 16-ch EEG over Bluetooth", Icon: Cpu, external: true, badge: "BLE", keywords: "esp32 webble flasher update" },
+      { href: "/support", label: "Support & Pinouts", desc: "Wiring, specs & troubleshooting", Icon: LifeBuoy, keywords: "help documentation manual 50hz 60hz" },
     ],
   },
   {
-    id: "cloud",
-    pillar: "cloud",
-    heading: "Cloud & Live Workbenches",
-    tag: "In-Browser",
+    id: "studio",
+    pillar: "studio",
+    heading: "PiEEG Studio",
+    tag: "Cloud, Labs & AI",
     accentDot: "bg-sky-500",
     topHairline: "from-sky-500/60 via-blue-400/20 to-transparent",
     textAccent: "text-sky-700 dark:text-sky-400",
     iconHover: "group-hover:bg-sky-500/15 group-hover:text-sky-600 dark:group-hover:bg-sky-400/15 dark:group-hover:text-sky-300",
     badgeStyle: "bg-sky-500/12 text-sky-700 ring-sky-500/30 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-sky-400/30",
+    footerNote: { text: "Zero-install browser BCI" },
     items: [
-      { href: "/cloud", label: "Cloud Platform", desc: "Zero-install BCI in your browser", Icon: Cloud, badge: "Web", keywords: "web serial ble streaming cloud" },
-      { href: "https://cloud.pieeg.com/lab", label: "Bio-Pen (Live Lab)", desc: "Shareable live DSP & ML pipelines", Icon: FlaskConical, external: true, keywords: "sandbox dsp classifier filters" },
-      { href: "https://cloud.pieeg.com/experiences/oculomotor-bench", label: "Oculomotor & Pupillometry", desc: "Dual-eye VOG, PLR & EOG bench", Icon: Eye, external: true, keywords: "eye tracking pupil saccade blink vog plr eog" },
-      { href: "https://cloud.pieeg.com/experiences/optical-physiological-bench", label: "Optical Physiological Bench", desc: "Webcam rPPG & optical EEG bench", Icon: Camera, external: true, keywords: "heart rate pulse rppg webcam hrv" },
+      { href: "/cloud", label: "Cloud Platform", desc: "Stream & visualize EEG in browser", Icon: Cloud, badge: "Web", keywords: "web serial ble streaming cloud" },
+      { href: "https://pieeg-studio.fly.dev", label: "BioData Studio", desc: "MNE & MOABB workflows in browser", Icon: FlaskConical, external: true, badge: "New", keywords: "mne moabb datasets analysis" },
+      { href: "https://cloud.pieeg.com/lab", label: "Bio-Pen (Live Lab)", desc: "Shareable live DSP & ML pipelines", Icon: Sparkles, external: true, keywords: "sandbox dsp classifier filters" },
+      { href: "/agent", label: "AI Agent", desc: "AI copilot & MCP for biosignals", Icon: Bot, badge: "MCP", keywords: "buddy llm claude mcp assistant" },
     ],
   },
   {
-    id: "spatial",
-    pillar: "spatial-ai",
-    heading: "XR, Wearables & Mobile",
-    tag: "Spatial & Edge",
+    id: "sdk-xr",
+    pillar: "sdk-xr",
+    heading: "PiEEG SDK & XR",
+    tag: "APIs, Spatial & Edge",
     accentDot: "bg-purple-500",
     topHairline: "from-purple-500/60 via-fuchsia-400/20 to-transparent",
     textAccent: "text-purple-700 dark:text-purple-400",
     iconHover: "group-hover:bg-purple-500/15 group-hover:text-purple-600 dark:group-hover:bg-purple-400/15 dark:group-hover:text-purple-300",
     badgeStyle: "bg-purple-500/12 text-purple-700 ring-purple-500/30 dark:bg-purple-400/15 dark:text-purple-300 dark:ring-purple-400/30",
+    footerNote: { text: "MIT open-source stack" },
     items: [
+      { href: "/server", label: "Server & SDKs", desc: "Python, C++, LSL & local tools", Icon: Globe, keywords: "api lsl python sdk local dashboards" },
       { href: "/xr", label: "PiEEG XR", desc: "Now Live on Kickstarter · VR BCI", Icon: Glasses, badge: "LIVE", keywords: "meta quest headset ar facial emg kickstarter campaign live back" },
-      { href: "https://aura.pieeg.com", label: "Aura VR", desc: "EMG + IMU wristband for XR", Icon: Watch, external: true, keywords: "gesture wristband controller spatial" },
-      { href: "https://apps.garmin.com/apps/8e994535-c853-45ca-abe3-ccef61119c8b", label: "octoWatch (Garmin)", desc: "16-ch Octopus-16 EEG on Garmin", Icon: Watch, external: true, keywords: "smartwatch connect iq wearable" },
-      { href: "https://play.google.com/store/apps/details?id=com.bodypress.governorhq", label: "BodyPress Mobile", desc: "Neural biosignals on your phone", Icon: Smartphone, external: true, keywords: "android google play mobile app" },
-    ],
-  },
-  {
-    id: "ai",
-    pillar: "spatial-ai",
-    heading: "AI, Robotics & Everyday",
-    tag: "Intelligence",
-    accentDot: "bg-indigo-500",
-    topHairline: "from-indigo-500/60 via-violet-400/20 to-transparent",
-    textAccent: "text-indigo-700 dark:text-indigo-400",
-    iconHover: "group-hover:bg-indigo-500/15 group-hover:text-indigo-600 dark:group-hover:bg-indigo-400/15 dark:group-hover:text-indigo-300",
-    badgeStyle: "bg-indigo-500/12 text-indigo-700 ring-indigo-500/30 dark:bg-indigo-400/15 dark:text-indigo-300 dark:ring-indigo-400/30",
-    items: [
-      { href: "/agent", label: "AI Agent", desc: "Your AI copilot for brain data", Icon: Bot, badge: "MCP", keywords: "buddy llm claude mcp assistant" },
       { href: "/news/octokin-open-source-physical-ai", label: "OctoKin · Physical AI", desc: "Biosignals for ROS 2 & NVIDIA Isaac", Icon: Bot, exactMatch: true, badge: "MIT", keywords: "robotics humanoid ros2 nvidia isaac" },
-      { href: "/browser", label: "Browser Extension", desc: "Brain-state overlay on every page", Icon: Monitor, keywords: "chrome extension focus alpha beta" },
-      { href: "https://www.kaggle.com/pieegbiolabplatform/code", label: "Kaggle Datasets & Code", desc: "Open EEG recordings & notebooks", Icon: Database, external: true, badge: "ML", keywords: "machine learning python jupyter datasets" },
+      { href: "/examples", label: "Examples & Demos", desc: "Real-world BCI code & apps", Icon: Zap, keywords: "projects code github demos" },
     ],
   },
   {
-    id: "academy",
-    pillar: "learn",
-    heading: "Academy & Sandbox Labs",
-    tag: "Interactive",
-    accentDot: "bg-amber-500",
-    topHairline: "from-amber-500/60 via-orange-400/20 to-transparent",
-    textAccent: "text-amber-700 dark:text-amber-400",
-    iconHover: "group-hover:bg-amber-500/15 group-hover:text-amber-600 dark:group-hover:bg-amber-400/15 dark:group-hover:text-amber-300",
-    badgeStyle: "bg-amber-500/12 text-amber-700 ring-amber-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:ring-amber-400/30",
-    footerNote: { text: "100% browser-based · Live or simulated EEG" },
-    items: [
-      { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live brain data", Icon: School, external: true, keywords: "electrode placement montage 10-20" },
-      { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on your live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts" },
-      { href: "https://ide.pieeg.com", label: "bioIDE", desc: "Write JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting" },
-      { href: "https://octobridge.pieeg.com/", label: "octoBridge", desc: "Browser lab: sensors, motors, blocks", Icon: CircuitBoard, external: true, keywords: "arduino stem blocks electronics" },
-    ],
-  },
-  {
-    id: "resources",
-    pillar: "learn",
-    heading: "Guides, Docs & News",
-    tag: "Knowledge",
-    accentDot: "bg-teal-500",
-    topHairline: "from-teal-500/60 via-emerald-400/20 to-transparent",
-    textAccent: "text-teal-700 dark:text-teal-400",
-    iconHover: "group-hover:bg-teal-500/15 group-hover:text-teal-600 dark:group-hover:bg-teal-400/15 dark:group-hover:text-teal-300",
-    badgeStyle: "bg-teal-500/12 text-teal-700 ring-teal-500/30 dark:bg-teal-400/15 dark:text-teal-300 dark:ring-teal-400/30",
-    items: [
-      { href: "/guides", label: "BCI Guides", desc: "Platform comparisons: OpenBCI, Muse", Icon: Scale, keywords: "compare vs openbci muse emotiv" },
-      { href: "/tutorials", label: "Tutorials", desc: "Step-by-step guides & how-tos", Icon: BookOpen, keywords: "setup raspberry pi wiring" },
-      { href: "/examples", label: "Examples & Demos", desc: "Real-world BCI applications", Icon: Zap, keywords: "projects code github demos" },
-      { href: "/support", label: "Support & FAQ", desc: "Docs, pinouts & troubleshooting", Icon: LifeBuoy, keywords: "help documentation manual 50hz 60hz" },
-      { href: "/news", label: "Latest News", desc: "Updates, papers & announcements", Icon: Newspaper, keywords: "blog articles press releases" },
-    ],
-  },
-  {
-    id: "community",
-    pillar: "community",
-    heading: "Community & Events",
-    tag: "Open Neurotech",
+    id: "research",
+    pillar: "research",
+    heading: "Research & Commercial",
+    tag: "Validation & B2B",
     accentDot: "bg-emerald-500",
-    topHairline: "from-emerald-500/60 via-green-400/20 to-transparent",
+    topHairline: "from-emerald-500/60 via-teal-400/20 to-transparent",
     textAccent: "text-emerald-700 dark:text-emerald-400",
     iconHover: "group-hover:bg-emerald-500/15 group-hover:text-emerald-600 dark:group-hover:bg-emerald-400/15 dark:group-hover:text-emerald-300",
     badgeStyle: "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/30",
-    items: [
-      { href: "/community/discussions", label: "Community Discussions", desc: "Technical Q&A, DSP tips & forum", Icon: MessageSquare, badge: "Q&A", keywords: "forum questions answers threads" },
-      { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "Universal BCI Headset ($1k prizes)", Icon: Trophy, badge: "$1k Prize", keywords: "thingiverse headset contest 3d print unibciheadset" },
-      { href: "/community", label: "PiEEG Competition", desc: "Maker Challenge Cohort #1", Icon: Trophy, exactMatch: true, badge: "Cohort #1", keywords: "contest prize octopus maker challenge" },
-      { href: "/live", label: "PiEEG Monthly Live", desc: "Monthly neurotech stream & Q&A", Icon: Radio, badge: "Live", keywords: "livestream youtube webinar talk" },
-      { href: "/community/open-ideas", label: "Open Ideas & Volunteers", desc: "16 open neurotech projects to build", Icon: Lightbulb, keywords: "contribute open source volunteer" },
-      { href: "/community/hackathons", label: "Hackathons", desc: "Student BCI sponsorship & kits", Icon: Calendar, keywords: "university sponsor hardware grant" },
-    ],
-  },
-  {
-    id: "company",
-    pillar: "company",
-    heading: "Company & Collaboration",
-    tag: "Organization",
-    accentDot: "bg-rose-500",
-    topHairline: "from-rose-500/60 via-pink-400/20 to-transparent",
-    textAccent: "text-rose-700 dark:text-rose-400",
-    iconHover: "group-hover:bg-rose-500/15 group-hover:text-rose-600 dark:group-hover:bg-rose-400/15 dark:group-hover:text-rose-300",
-    badgeStyle: "bg-rose-500/12 text-rose-700 ring-rose-500/30 dark:bg-rose-400/15 dark:text-rose-300 dark:ring-rose-400/30",
     footerNote: { text: "11+ papers · 28 outlets", href: "/liability", cta: "Safety & Liability" },
     items: [
-      { href: "/about", label: "About PiEEG", desc: "Our mission, team & story", Icon: Users, keywords: "mission research citations team" },
-      { href: "/partnership", label: "Partnership", desc: "White-label, resellers & labs", Icon: Building2, badge: "B2B", keywords: "oem distributor custom integration" },
-      { href: "/job", label: "Careers", desc: "Join our growing team", Icon: Briefcase, keywords: "jobs hiring remote roles" },
-      { href: "/contact", label: "Contact", desc: "Reach us directly", Icon: Mail, keywords: "email support inquiry quote" },
+      { href: "/partnership", label: "Partnership & B2B", desc: "White-label, resellers & custom labs", Icon: Building2, badge: "B2B", keywords: "oem distributor custom integration enterprise" },
+      { href: "/guides", label: "BCI Guides", desc: "Compare OpenBCI, Muse & Emotiv", Icon: Scale, keywords: "compare vs openbci muse emotiv" },
+      { href: "/community", label: "Community & Events", desc: "Competitions, hackathons & forum", Icon: Users, exactMatch: true, keywords: "contest prize maker challenge discussions" },
+      { href: "/about", label: "About PiEEG", desc: "Mission, team, papers & story", Icon: Newspaper, keywords: "mission research citations team news" },
     ],
   },
 ];
 
-const allMegaItems = megaMenuSections.flatMap((s) => s.items);
+const secondaryTools: MegaMenuItem[] = [
+  { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "3D", keywords: "atlas 3d brain anatomy mri webxr heatmap" },
+  { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live data", Icon: School, external: true, keywords: "electrode placement montage 10-20 academy" },
+  { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts" },
+  { href: "https://ide.pieeg.com", label: "bioIDE", desc: "JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting" },
+  { href: "https://octobridge.pieeg.com/", label: "octoBridge", desc: "Sensors, motors & blocks", Icon: CircuitBoard, external: true, keywords: "arduino stem blocks electronics" },
+  { href: "https://cloud.pieeg.com/experiences/oculomotor-bench", label: "Oculomotor Bench", desc: "Dual-eye VOG, PLR & EOG", Icon: Eye, external: true, keywords: "eye tracking pupil saccade blink vog plr eog" },
+  { href: "https://cloud.pieeg.com/experiences/optical-physiological-bench", label: "Optical Bench", desc: "Webcam rPPG & optical EEG", Icon: Camera, external: true, keywords: "heart rate pulse rppg webcam hrv" },
+  { href: "https://aura.pieeg.com", label: "Aura VR", desc: "EMG + IMU wristband", Icon: Watch, external: true, keywords: "gesture wristband controller spatial" },
+  { href: "https://apps.garmin.com/apps/8e994535-c853-45ca-abe3-ccef61119c8b", label: "octoWatch", desc: "Octopus-16 on Garmin", Icon: Watch, external: true, keywords: "smartwatch connect iq wearable" },
+  { href: "https://play.google.com/store/apps/details?id=com.bodypress.governorhq", label: "BodyPress Mobile", desc: "Android biosignal app", Icon: Smartphone, external: true, keywords: "android google play mobile app" },
+  { href: "/browser", label: "Browser Extension", desc: "Brain-state overlay", Icon: Monitor, keywords: "chrome extension focus alpha beta" },
+  { href: "https://www.kaggle.com/pieegbiolabplatform/code", label: "Kaggle Datasets", desc: "Open EEG recordings", Icon: Database, external: true, keywords: "machine learning python jupyter datasets" },
+  { href: "/tutorials", label: "Tutorials", desc: "Step-by-step setup guides", Icon: BookOpen, keywords: "setup raspberry pi wiring" },
+  { href: "/news", label: "News", desc: "Updates & announcements", Icon: Newspaper, keywords: "blog articles press releases" },
+  { href: "/community/discussions", label: "Discussions", desc: "Technical Q&A forum", Icon: MessageSquare, keywords: "forum questions answers threads" },
+  { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "$1k headset challenge", Icon: Trophy, keywords: "thingiverse headset contest 3d print unibciheadset" },
+  { href: "/live", label: "Monthly Live", desc: "Neurotech stream & Q&A", Icon: Radio, keywords: "livestream youtube webinar talk" },
+  { href: "/community/open-ideas", label: "Open Ideas", desc: "16 open neurotech projects", Icon: Lightbulb, keywords: "contribute open source volunteer" },
+  { href: "/community/hackathons", label: "Hackathons", desc: "Student sponsorship & kits", Icon: Calendar, keywords: "university sponsor hardware grant" },
+  { href: "/job", label: "Careers", desc: "Open roles", Icon: Briefcase, keywords: "jobs hiring remote roles" },
+  { href: "/contact", label: "Contact", desc: "Reach us directly", Icon: Mail, keywords: "email support inquiry quote" },
+];
+
+const allMegaItems = [...megaMenuSections.flatMap((s) => s.items), ...secondaryTools];
 const allInternalMegaItems = allMegaItems.filter((item) => !item.external);
 const primaryNavPrefixes = [
   ...navLinks.filter((l) => !("external" in l && l.external)).map((l) => l.href),
@@ -349,9 +302,20 @@ export function Navbar() {
       .filter((section) => section.items.length > 0);
   }, [megaQuery, activePillar]);
 
+  const filteredSecondaryTools = useMemo(() => {
+    const q = megaQuery.trim().toLowerCase();
+    if (!q) return activePillar === "all" ? secondaryTools : [];
+    return secondaryTools.filter((item) => {
+      const haystack = `${item.label} ${item.desc} ${item.badge ?? ""} ${item.keywords ?? ""}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [megaQuery, activePillar]);
+
   const totalFilteredCount = useMemo(
-    () => filteredSections.reduce((sum, s) => sum + s.items.length, 0),
-    [filteredSections],
+    () =>
+      filteredSections.reduce((sum, s) => sum + s.items.length, 0) +
+      filteredSecondaryTools.length,
+    [filteredSections, filteredSecondaryTools],
   );
 
   useEffect(() => {
@@ -656,8 +620,8 @@ export function Navbar() {
                 value={megaQuery}
                 onChange={(e) => setMegaQuery(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && megaQuery.trim() && filteredSections.length > 0) {
-                    const first = filteredSections[0]?.items[0];
+                  if (e.key === "Enter" && megaQuery.trim() && totalFilteredCount > 0) {
+                    const first = filteredSections[0]?.items[0] ?? filteredSecondaryTools[0];
                     if (!first) return;
                     e.preventDefault();
                     closeMega();
@@ -693,139 +657,195 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* ── Balanced 4×2 Bento Grid ── */}
-          {filteredSections.length > 0 ? (
-            <div
-              className={`grid gap-3 ${
-                filteredSections.length === 1
-                  ? "grid-cols-1 max-w-xl"
-                  : filteredSections.length === 2
-                    ? "grid-cols-1 md:grid-cols-2"
-                    : filteredSections.length === 3
-                      ? "grid-cols-1 md:grid-cols-3"
-                      : "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
-              }`}
-            >
-              {filteredSections.map((section) => (
+          {/* ── 4-Pillar Grid + Compact Tools Strip ── */}
+          {totalFilteredCount > 0 ? (
+            <div className="space-y-3">
+              {filteredSections.length > 0 && (
                 <div
-                  key={section.id}
-                  className="relative flex flex-col min-w-0 rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/55 dark:bg-zinc-900/40 p-3 overflow-hidden"
+                  className={`grid gap-3 ${
+                    filteredSections.length === 1
+                      ? "grid-cols-1 max-w-xl"
+                      : filteredSections.length === 2
+                        ? "grid-cols-1 md:grid-cols-2"
+                        : filteredSections.length === 3
+                          ? "grid-cols-1 md:grid-cols-3"
+                          : "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
+                  }`}
                 >
-                  {/* Domain top hairline */}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r ${section.topHairline}`}
-                  />
+                  {filteredSections.map((section) => (
+                    <div
+                      key={section.id}
+                      className="relative flex flex-col min-w-0 rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/55 dark:bg-zinc-900/40 p-3 overflow-hidden"
+                    >
+                      {/* Domain top hairline */}
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r ${section.topHairline}`}
+                      />
 
-                  {/* Card heading */}
-                  <div className="flex items-center justify-between gap-2 px-1.5 mb-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${section.accentDot}`} />
-                      <h3 className={`nav-tech text-[10.5px] font-bold truncate ${section.textAccent}`}>
-                        {section.heading}
-                      </h3>
-                    </div>
-                    <span className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 shrink-0">
-                      {section.tag}
-                    </span>
-                  </div>
+                      {/* Card heading */}
+                      <div className="flex items-center justify-between gap-2 px-1.5 mb-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${section.accentDot}`} />
+                          <h3 className={`nav-tech text-[10.5px] font-bold truncate ${section.textAccent}`}>
+                            {section.heading}
+                          </h3>
+                        </div>
+                        <span className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 shrink-0">
+                          {section.tag}
+                        </span>
+                      </div>
 
-                  {/* Card items */}
-                  <ul className="space-y-0.5">
-                    {section.items.map((item) => {
-                      const isExternal = Boolean(item.external);
-                      const active = isMegaItemActive(item);
-                      const content = (
-                        <>
-                          <span
-                            className={`mt-0.5 flex items-center justify-center w-7 h-7 shrink-0 rounded-lg transition-colors duration-150 ${
-                              active
-                                ? "bg-cyan-500/20 text-cyan-600 dark:bg-cyan-400/20 dark:text-cyan-300"
-                                : `bg-white dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400 ring-1 ring-inset ring-zinc-200/70 dark:ring-zinc-700/60 ${section.iconHover}`
-                            }`}
-                          >
-                            <item.Icon className="w-3.5 h-3.5" />
-                          </span>
-                          <span className="flex-1 min-w-0">
-                            <span className="flex items-center gap-1.5 min-w-0">
+                      {/* Card items */}
+                      <ul className="space-y-0.5">
+                        {section.items.map((item) => {
+                          const isExternal = Boolean(item.external);
+                          const active = isMegaItemActive(item);
+                          const content = (
+                            <>
                               <span
-                                className={`text-[13px] font-semibold leading-tight truncate transition-colors ${
+                                className={`mt-0.5 flex items-center justify-center w-7 h-7 shrink-0 rounded-lg transition-colors duration-150 ${
                                   active
-                                    ? "text-cyan-700 dark:text-cyan-300"
-                                    : "text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
+                                    ? "bg-cyan-500/20 text-cyan-600 dark:bg-cyan-400/20 dark:text-cyan-300"
+                                    : `bg-white dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400 ring-1 ring-inset ring-zinc-200/70 dark:ring-zinc-700/60 ${section.iconHover}`
                                 }`}
                               >
-                                {item.label}
+                                <item.Icon className="w-3.5 h-3.5" />
                               </span>
-                              {item.badge && (
-                                <span
-                                  className={`shrink-0 px-1.5 py-px rounded-full text-[9.5px] font-semibold tracking-wide ring-1 ring-inset ${section.badgeStyle}`}
-                                >
-                                  {item.badge}
+                              <span className="flex-1 min-w-0">
+                                <span className="flex items-center gap-1.5 min-w-0">
+                                  <span
+                                    className={`text-[13px] font-semibold leading-tight truncate transition-colors ${
+                                      active
+                                        ? "text-cyan-700 dark:text-cyan-300"
+                                        : "text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
+                                    }`}
+                                  >
+                                    {item.label}
+                                  </span>
+                                  {item.badge && (
+                                    <span
+                                      className={`shrink-0 px-1.5 py-px rounded-full text-[9.5px] font-semibold tracking-wide ring-1 ring-inset ${section.badgeStyle}`}
+                                    >
+                                      {item.badge}
+                                    </span>
+                                  )}
+                                  {isExternal && (
+                                    <ArrowUpRight
+                                      aria-hidden="true"
+                                      className="w-3 h-3 shrink-0 text-zinc-400 dark:text-zinc-500 opacity-60 group-hover:opacity-100 group-hover:text-cyan-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 ml-auto"
+                                    />
+                                  )}
                                 </span>
-                              )}
-                              {isExternal && (
-                                <ArrowUpRight
-                                  aria-hidden="true"
-                                  className="w-3 h-3 shrink-0 text-zinc-400 dark:text-zinc-500 opacity-60 group-hover:opacity-100 group-hover:text-cyan-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 ml-auto"
-                                />
-                              )}
-                            </span>
-                            <span className="block text-[11px] text-zinc-500 dark:text-zinc-400/90 leading-snug truncate mt-0.5">
-                              {item.desc}
-                            </span>
-                          </span>
-                        </>
-                      );
+                                <span className="block text-[11px] text-zinc-500 dark:text-zinc-400/90 leading-snug truncate mt-0.5">
+                                  {item.desc}
+                                </span>
+                              </span>
+                            </>
+                          );
 
-                      return (
-                        <li key={item.href}>
-                          {isExternal ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={closeMega}
-                              className="group flex items-start gap-2.5 px-2 py-1.5 rounded-xl hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs transition-all duration-150"
-                            >
-                              {content}
-                            </a>
-                          ) : (
+                          return (
+                            <li key={item.href}>
+                              {isExternal ? (
+                                <a
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={closeMega}
+                                  className="group flex items-start gap-2.5 px-2 py-1.5 rounded-xl hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs transition-all duration-150"
+                                >
+                                  {content}
+                                </a>
+                              ) : (
+                                <Link
+                                  href={item.href}
+                                  onClick={closeMega}
+                                  aria-current={active ? "page" : undefined}
+                                  className={`group flex items-start gap-2.5 px-2 py-1.5 rounded-xl transition-all duration-150 ${
+                                    active
+                                      ? "bg-cyan-500/12 dark:bg-cyan-400/12 ring-1 ring-inset ring-cyan-500/40 dark:ring-cyan-400/40"
+                                      : "hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs"
+                                  }`}
+                                >
+                                  {content}
+                                </Link>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      {/* Optional card balance footer */}
+                      {section.footerNote && !megaQuery && (
+                        <div className="mt-auto pt-2 px-2 border-t border-zinc-200/60 dark:border-zinc-800/70 flex items-center justify-between gap-2 text-[10.5px] text-zinc-400 dark:text-zinc-500">
+                          <span className="truncate">{section.footerNote.text}</span>
+                          {section.footerNote.href && section.footerNote.cta && (
                             <Link
-                              href={item.href}
+                              href={section.footerNote.href}
                               onClick={closeMega}
-                              aria-current={active ? "page" : undefined}
-                              className={`group flex items-start gap-2.5 px-2 py-1.5 rounded-xl transition-all duration-150 ${
-                                active
-                                  ? "bg-cyan-500/12 dark:bg-cyan-400/12 ring-1 ring-inset ring-cyan-500/40 dark:ring-cyan-400/40"
-                                  : "hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs"
-                              }`}
+                              className="shrink-0 font-medium text-zinc-500 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                             >
-                              {content}
+                              {section.footerNote.cta} →
                             </Link>
                           )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  {/* Optional card balance footer */}
-                  {section.footerNote && !megaQuery && (
-                    <div className="mt-auto pt-2 px-2 border-t border-zinc-200/60 dark:border-zinc-800/70 flex items-center justify-between gap-2 text-[10.5px] text-zinc-400 dark:text-zinc-500">
-                      <span className="truncate">{section.footerNote.text}</span>
-                      {section.footerNote.href && section.footerNote.cta && (
-                        <Link
-                          href={section.footerNote.href}
-                          onClick={closeMega}
-                          className="shrink-0 font-medium text-zinc-500 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
-                        >
-                          {section.footerNote.cta} →
-                        </Link>
+                        </div>
                       )}
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
+              )}
+
+              {/* Compact Labs, Wearables & Community Tools Strip */}
+              {filteredSecondaryTools.length > 0 && (
+                <div className="rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/45 dark:bg-zinc-900/30 px-3 py-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-2 px-1">
+                    <span className="nav-tech text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Labs, Wearables &amp; Community Tools
+                    </span>
+                    <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+                      {filteredSecondaryTools.length} quick links
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {filteredSecondaryTools.map((item) => {
+                      const isExternal = Boolean(item.external);
+                      const active = isMegaItemActive(item);
+                      const pillClass = `group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-all duration-150 ${
+                        active
+                          ? "border-cyan-500/45 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300"
+                          : "border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-400"
+                      }`;
+                      return isExternal ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={item.desc}
+                          onClick={closeMega}
+                          className={pillClass}
+                        >
+                          <item.Icon className="w-3 h-3 text-zinc-400 group-hover:text-cyan-500 shrink-0" />
+                          <span>{item.label}</span>
+                          <ArrowUpRight className="w-2.5 h-2.5 text-zinc-400 opacity-70 shrink-0" />
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          title={item.desc}
+                          onClick={closeMega}
+                          aria-current={active ? "page" : undefined}
+                          className={pillClass}
+                        >
+                          <item.Icon className="w-3 h-3 text-zinc-400 group-hover:text-cyan-500 shrink-0" />
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="py-8 text-center rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/30">
@@ -1017,6 +1037,49 @@ export function Navbar() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Compact Labs, Wearables & Community Tools in mobile */}
+          <div className="rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/45 dark:bg-zinc-900/30 p-3">
+            <p className="nav-tech text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+              Labs, Wearables &amp; Community Tools
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {secondaryTools.map((item) => {
+                const isExternal = Boolean(item.external);
+                const active = isMegaItemActive(item);
+                const pillClass = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
+                  active
+                    ? "border-cyan-500/45 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300"
+                    : "border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300"
+                }`;
+                return isExternal ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMobile}
+                    className={pillClass}
+                  >
+                    <item.Icon className="w-3 h-3 text-zinc-400 shrink-0" />
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-2.5 h-2.5 text-zinc-400 shrink-0" />
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMobile}
+                    aria-current={active ? "page" : undefined}
+                    className={pillClass}
+                  >
+                    <item.Icon className="w-3 h-3 text-zinc-400 shrink-0" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
           <Link

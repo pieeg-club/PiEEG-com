@@ -27,6 +27,9 @@ export const productEnclosures: Record<string, EnclosureLink[]> = {
   "pieeg-xr": [
     { href: "https://www.thingiverse.com/thing:7392535", label: "3D model" },
   ],
+  easyexg: [
+    { href: "https://www.thingiverse.com/thing:7441805", label: "3D case (STL)" },
+  ],
 };
 
 export function enclosuresFor(productId: string): EnclosureLink[] {

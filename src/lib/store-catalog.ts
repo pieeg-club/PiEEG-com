@@ -1297,6 +1297,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         caption: "Bottom side — pinout and jack wiring printed on the board",
       },
       {
+        src: "/products/easyexg/easyexg-case.webp",
+        alt: "Optional 3D-printed EasyEXG case: bottom and lid with snap clips, exploded and assembled views",
+        caption: "Case not included — 3D-print it yourself (free STL on Thingiverse) or buy it ready-made from PiEEG",
+      },
+      {
         src: "/products/easyexg/easyexg-applications.webp",
         alt: "EasyEXG measuring muscle (EMG), heart (ECG), eye movement (EOG) and brain waves (EEG)",
         caption: "One board, four signals — only the jumper and electrode positions change",
@@ -1359,6 +1364,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       "3-lead snap electrode cable with a 3.5 mm TRS plug and Ag/AgCl gel electrodes (not included)",
       "5 V power bank or a laptop on battery while electrodes are on a person",
       "Soldering iron, only to bridge JP1 for ECG / EEG",
+      "Optional 3D-printed case (bottom + lid, not included): free STL files on Thingiverse, or buy it ready-made from PiEEG",
     ],
     recommendedWith: ["emg-kit", "ardeeg", "octobio-kit"],
     fullSpecs: [

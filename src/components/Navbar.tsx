@@ -90,6 +90,7 @@ interface MegaMenuItem {
   exactMatch?: boolean;
   badge?: string;
   keywords?: string;
+  pillars?: Exclude<MegaPillar, "all">[];
 }
 
 interface MegaMenuSection {
@@ -165,27 +166,27 @@ const megaMenuSections: MegaMenuSection[] = [
 ];
 
 const secondaryTools: MegaMenuItem[] = [
-  { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "New", keywords: "atlas 3d brain anatomy mri webxr heatmap" },
-  { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live data", Icon: School, external: true, keywords: "electrode placement montage 10-20 academy" },
-  { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts" },
-  { href: "https://ide.pieeg.com", label: "bioIDE", desc: "JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting" },
-  { href: "https://octobridge.pieeg.com/", label: "octoBridge", desc: "Sensors, motors & blocks", Icon: CircuitBoard, external: true, keywords: "arduino stem blocks electronics" },
-  { href: "https://cloud.pieeg.com/experiences/oculomotor-bench", label: "Oculomotor Bench", desc: "Dual-eye VOG, PLR & EOG", Icon: Eye, external: true, keywords: "eye tracking pupil saccade blink vog plr eog" },
-  { href: "https://cloud.pieeg.com/experiences/optical-physiological-bench", label: "Optical Bench", desc: "Webcam rPPG & optical EEG", Icon: Camera, external: true, keywords: "heart rate pulse rppg webcam hrv" },
-  { href: "https://aura.pieeg.com", label: "Aura VR", desc: "EMG + IMU wristband", Icon: Watch, external: true, keywords: "gesture wristband controller spatial" },
-  { href: "https://apps.garmin.com/apps/8e994535-c853-45ca-abe3-ccef61119c8b", label: "octoWatch", desc: "Octopus-16 on Garmin", Icon: Watch, external: true, keywords: "smartwatch connect iq wearable" },
-  { href: "https://play.google.com/store/apps/details?id=com.bodypress.governorhq", label: "BodyPress Mobile", desc: "Android biosignal app", Icon: Smartphone, external: true, keywords: "android google play mobile app" },
-  { href: "/browser", label: "Browser Extension", desc: "Brain-state overlay", Icon: Monitor, keywords: "chrome extension focus alpha beta" },
-  { href: "https://www.kaggle.com/pieegbiolabplatform/code", label: "Kaggle Datasets", desc: "Open EEG recordings", Icon: Database, external: true, keywords: "machine learning python jupyter datasets" },
-  { href: "/tutorials", label: "Tutorials", desc: "Step-by-step setup guides", Icon: BookOpen, keywords: "setup raspberry pi wiring" },
-  { href: "/news", label: "News", desc: "Updates & announcements", Icon: Newspaper, keywords: "blog articles press releases" },
-  { href: "/community/discussions", label: "Discussions", desc: "Technical Q&A forum", Icon: MessageSquare, keywords: "forum questions answers threads" },
-  { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "$1k headset challenge", Icon: Trophy, keywords: "thingiverse headset contest 3d print unibciheadset" },
-  { href: "/live", label: "Monthly Live", desc: "Neurotech stream & Q&A", Icon: Radio, keywords: "livestream youtube webinar talk" },
-  { href: "/community/open-ideas", label: "Open Ideas", desc: "16 open neurotech projects", Icon: Lightbulb, keywords: "contribute open source volunteer" },
-  { href: "/community/hackathons", label: "Hackathons", desc: "Student sponsorship & kits", Icon: Calendar, keywords: "university sponsor hardware grant" },
-  { href: "/job", label: "Careers", desc: "Open roles", Icon: Briefcase, keywords: "jobs hiring remote roles" },
-  { href: "/contact", label: "Contact", desc: "Reach us directly", Icon: Mail, keywords: "email support inquiry quote" },
+  { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "New", keywords: "atlas 3d brain anatomy mri webxr heatmap", pillars: ["studio", "sdk-xr", "research"] },
+  { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live data", Icon: School, external: true, keywords: "electrode placement montage 10-20 academy", pillars: ["studio", "research"] },
+  { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts", pillars: ["studio", "research"] },
+  { href: "https://ide.pieeg.com", label: "bioIDE", desc: "JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting", pillars: ["studio", "sdk-xr"] },
+  { href: "https://octobridge.pieeg.com/", label: "octoBridge", desc: "Sensors, motors & blocks", Icon: CircuitBoard, external: true, keywords: "arduino stem blocks electronics", pillars: ["hardware", "sdk-xr"] },
+  { href: "https://cloud.pieeg.com/experiences/oculomotor-bench", label: "Oculomotor Bench", desc: "Dual-eye VOG, PLR & EOG", Icon: Eye, external: true, keywords: "eye tracking pupil saccade blink vog plr eog", pillars: ["studio", "research"] },
+  { href: "https://cloud.pieeg.com/experiences/optical-physiological-bench", label: "Optical Bench", desc: "Webcam rPPG & optical EEG", Icon: Camera, external: true, keywords: "heart rate pulse rppg webcam hrv", pillars: ["studio", "research"] },
+  { href: "https://aura.pieeg.com", label: "Aura VR", desc: "EMG + IMU wristband", Icon: Watch, external: true, keywords: "gesture wristband controller spatial", pillars: ["hardware", "sdk-xr"] },
+  { href: "https://apps.garmin.com/apps/8e994535-c853-45ca-abe3-ccef61119c8b", label: "octoWatch", desc: "Octopus-16 on Garmin", Icon: Watch, external: true, keywords: "smartwatch connect iq wearable", pillars: ["hardware", "sdk-xr"] },
+  { href: "https://play.google.com/store/apps/details?id=com.bodypress.governorhq", label: "BodyPress Mobile", desc: "Android biosignal app", Icon: Smartphone, external: true, keywords: "android google play mobile app", pillars: ["sdk-xr", "studio"] },
+  { href: "/browser", label: "Browser Extension", desc: "Brain-state overlay", Icon: Monitor, keywords: "chrome extension focus alpha beta", pillars: ["studio", "sdk-xr"] },
+  { href: "https://www.kaggle.com/pieegbiolabplatform/code", label: "Kaggle Datasets", desc: "Open EEG recordings", Icon: Database, external: true, keywords: "machine learning python jupyter datasets", pillars: ["research", "studio"] },
+  { href: "/tutorials", label: "Tutorials", desc: "Step-by-step setup guides", Icon: BookOpen, keywords: "setup raspberry pi wiring", pillars: ["hardware", "research"] },
+  { href: "/news", label: "News", desc: "Updates & announcements", Icon: Newspaper, keywords: "blog articles press releases", pillars: ["research"] },
+  { href: "/community/discussions", label: "Discussions", desc: "Technical Q&A forum", Icon: MessageSquare, keywords: "forum questions answers threads", pillars: ["research"] },
+  { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "$1k headset challenge", Icon: Trophy, keywords: "thingiverse headset contest 3d print unibciheadset", pillars: ["hardware", "research"] },
+  { href: "/live", label: "Monthly Live", desc: "Neurotech stream & Q&A", Icon: Radio, keywords: "livestream youtube webinar talk", pillars: ["research"] },
+  { href: "/community/open-ideas", label: "Open Ideas", desc: "16 open neurotech projects", Icon: Lightbulb, keywords: "contribute open source volunteer", pillars: ["research", "sdk-xr"] },
+  { href: "/community/hackathons", label: "Hackathons", desc: "Student sponsorship & kits", Icon: Calendar, keywords: "university sponsor hardware grant", pillars: ["research"] },
+  { href: "/job", label: "Careers", desc: "Open roles", Icon: Briefcase, keywords: "jobs hiring remote roles", pillars: ["research"] },
+  { href: "/contact", label: "Contact", desc: "Reach us directly", Icon: Mail, keywords: "email support inquiry quote", pillars: ["research", "hardware"] },
 ];
 
 const allMegaItems = [...megaMenuSections.flatMap((s) => s.items), ...secondaryTools];
@@ -313,8 +314,11 @@ export function Navbar() {
 
   const filteredSecondaryTools = useMemo(() => {
     const q = megaQuery.trim().toLowerCase();
-    if (!q) return activePillar === "all" ? secondaryTools : [];
     return secondaryTools.filter((item) => {
+      const matchesPillar =
+        activePillar === "all" || (item.pillars?.includes(activePillar) ?? false);
+      if (!matchesPillar) return false;
+      if (!q) return true;
       const haystack = `${item.label} ${item.desc} ${item.badge ?? ""} ${item.keywords ?? ""}`.toLowerCase();
       return haystack.includes(q);
     });

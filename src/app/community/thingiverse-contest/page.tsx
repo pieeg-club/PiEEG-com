@@ -24,10 +24,14 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { ContestDiscussionsWidget } from "@/components/ContestDiscussionsWidget";
+import { MakerChecklist } from "@/components/contest/MakerChecklist";
+import {
+  ModularBciSection,
+  HardwareReferenceSections,
+} from "@/components/contest/ModularBciSections";
 
 export const metadata: Metadata = {
-  title:
-    "Universal BCI Headset Challenge on Thingiverse | PiEEG Community",
+  title: "Universal BCI Headset Challenge on Thingiverse | PiEEG Community",
   description:
     "Join the Universal BCI Headset Challenge on Thingiverse ($1,000 cash prizes). Get fast Discord & Community Discussions support, 10-20 electrode placement measurements, head sizing, and board CAD drawings.",
   alternates: {
@@ -67,17 +71,17 @@ const PRIZES = [
 
 const DESIGN_REQUIREMENTS = [
   {
-    title: "Mount & Swappable Enclosures",
+    title: "Universal Mount & Replaceable BCI Modules",
     requirement:
-      "Four-hole rear mount (M3 fixings proposed). Include enclosures for at least two boards, such as PiEEG, IronBCI, or OpenBCI, with room for power components.",
+      "Create one common headset-to-module attachment, with board-specific enclosures or adapters for at least two BCI types. A four-hole M3 plate is one possible approach, not the only one. Fit the complete board, power system, connectors and wiring.",
     Icon: Layers,
     color: "text-cyan-600 dark:text-cyan-400",
     bg: "bg-cyan-50 dark:bg-cyan-950/50 border-cyan-200 dark:border-cyan-800/70",
   },
   {
-    title: "10-20 Electrodes (8+ Channels)",
+    title: "8–32 Dry Electrodes (10–20 / Extended Layout)",
     requirement:
-      "At least 8 positions based on the 10-20 system; 16+ welcome. Dry-electrode holders with adjustable contact pressure so pins part hair gently.",
+      "Support configurations from 8 to 32 dry EEG electrodes, with configurable holders and cable routes. Show how the same headset frame can be populated for different channel counts and international 10–20 / extended positions.",
     Icon: Compass,
     color: "text-violet-600 dark:text-violet-400",
     bg: "bg-violet-50 dark:bg-violet-950/50 border-violet-200 dark:border-violet-800/70",
@@ -85,7 +89,7 @@ const DESIGN_REQUIREMENTS = [
   {
     title: "Fit & Comfort (52-62 cm)",
     requirement:
-      "Adjustable or S/M/L sizing for roughly 52-62 cm head circumference. Keep weight balanced at the rear plate and avoid temple pressure points.",
+      "Adjustable or S/M/L sizing for roughly 52–62 cm circumference. Consider both small wireless boards and much larger boards with batteries: allow safe positioning and balance without a bulky fixed rear box.",
     Icon: Ruler,
     color: "text-emerald-600 dark:text-emerald-400",
     bg: "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70",
@@ -93,7 +97,7 @@ const DESIGN_REQUIREMENTS = [
   {
     title: "Cable Management",
     requirement:
-      "Integrated channels, guides, or clips to keep electrode leads secure, strain-relieved, and tidy from scalp to rear enclosure.",
+      "Route detachable snap-electrode cables cleanly toward the BCI module. Include strain relief and accessible connectors; swapping a controller must not require rebuilding the headset or replacing the electrode frame.",
     Icon: Cable,
     color: "text-amber-600 dark:text-amber-400",
     bg: "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/70",
@@ -120,7 +124,8 @@ const LANDMARKS = [
   {
     code: "Nz",
     name: "Nasion",
-    where: "The slight dip at the bridge of your nose, right between your eyebrows.",
+    where:
+      "The slight dip at the bridge of your nose, right between your eyebrows.",
     role: "Front 0% anchor for front-to-back measurements.",
   },
   {
@@ -132,7 +137,8 @@ const LANDMARKS = [
   {
     code: "LPA / RPA",
     name: "Pre-auricular Points",
-    where: "The small indentation just in front of each ear canal (above the tragus).",
+    where:
+      "The small indentation just in front of each ear canal (above the tragus).",
     role: "Left-to-right 0% / 100% anchors across the top of the head.",
   },
   {
@@ -264,76 +270,86 @@ export default function ThingiverseContestPage() {
     <main className="flex-1 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
       {/* ========== HERO ========== */}
       <section className="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800 bg-linear-to-b from-cyan-50/60 via-white to-white dark:from-cyan-950/20 dark:via-zinc-950 dark:to-zinc-950 py-14 sm:py-18">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-300/80 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-5">
-                <Trophy className="w-3.5 h-3.5" />
-                <span>Thingiverse x PiEEG · Open Hardware Contest</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
-                Universal BCI Headset Challenge
-              </h1>
-
-              <p className="text-lg sm:text-xl font-medium text-cyan-700 dark:text-cyan-300 mb-4">
-                Design an EEG headset people would choose to wear.
-              </p>
-
-              <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                At PiEEG, we build affordable brain-computer interfaces and
-                share open software and 3D designs. We invite Thingiverse makers
-                and industrial designers to create a stylish, comfortable,
-                3D-printable EEG headset that adapts to different BCI boards via
-                a swappable rear enclosure.
-              </p>
-
-              {/* Key facts strip */}
-              <div className="flex flex-wrap gap-2.5 mb-7">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
-                  <Calendar className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-                  <span>Nov 30, 2026 - Jan 11, 2027</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
-                  <Tag className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-                  <span>Tag: #UniBCIHeadset</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs font-bold">
+            <div className="lg:col-span-8 grid grid-cols-[26%_1fr] lg:grid-cols-[30%_1fr] gap-4 sm:gap-6 items-start">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/community/thingiverse-contest/maker-portrait.webp"
+                alt="Maker holding a 3D-printed EEG headset"
+                width={650}
+                height={1380}
+                className="w-full h-auto object-contain object-top"
+              />
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-300/80 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-5">
                   <Trophy className="w-3.5 h-3.5" />
-                  <span>$1,000 Cash Prize Pool</span>
-                </span>
-              </div>
+                  <span>Thingiverse x PiEEG · Open Hardware Contest</span>
+                </div>
 
-              {/* Action buttons */}
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#contest-support"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm shadow-sm transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Get Fast Support</span>
-                </a>
-                <a
-                  href="#neuroscience-guide"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-cyan-400 dark:hover:border-cyan-500 font-semibold text-sm transition-colors"
-                >
-                  <Ruler className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                  <span>Measurements &amp; 10-20 Guide</span>
-                </a>
-                <a
-                  href="https://discord.gg/neJ45FR6Sv"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/70 font-semibold text-sm transition-colors"
-                >
-                  <span>Join Discord</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+                  Universal BCI Headset Challenge
+                </h1>
+
+                <p className="text-lg sm:text-xl font-medium text-cyan-700 dark:text-cyan-300 mb-4">
+                  Design an EEG headset people would choose to wear.
+                </p>
+
+                <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                  At PiEEG, we build affordable brain-computer interfaces and
+                  share open software and 3D designs. We invite Thingiverse
+                  makers and industrial designers to create a stylish,
+                  comfortable, 3D-printable EEG headset that adapts to different
+                  BCI boards via a swappable rear enclosure.
+                </p>
+
+                {/* Key facts strip */}
+                <div className="flex flex-wrap gap-2.5 mb-7">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
+                    <Calendar className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+                    <span>Nov 30, 2026 - Jan 11, 2027</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
+                    <Tag className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+                    <span>Tag: #UniBCIHeadset</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                    <Trophy className="w-3.5 h-3.5" />
+                    <span>$1,000 Cash Prize Pool</span>
+                  </span>
+                </div>
+
+                {/* Action buttons */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="#contest-support"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm shadow-sm transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Get Fast Support</span>
+                  </a>
+                  <a
+                    href="#neuroscience-guide"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-cyan-400 dark:hover:border-cyan-500 font-semibold text-sm transition-colors"
+                  >
+                    <Ruler className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                    <span>Measurements &amp; 10-20 Guide</span>
+                  </a>
+                  <a
+                    href="https://discord.gg/neJ45FR6Sv"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/70 font-semibold text-sm transition-colors"
+                  >
+                    <span>Join Discord</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
 
             {/* Right column: Prizes & Checklist card */}
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-4 space-y-4">
               <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-6 shadow-lg">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-base font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -370,8 +386,8 @@ export default function ThingiverseContestPage() {
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>
-                        Upload STL files after{" "}
-                        <strong>December 1, 2026</strong> with tag{" "}
+                        Upload STL files after <strong>December 1, 2026</strong>{" "}
+                        with tag{" "}
                         <code className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono text-xs">
                           #UniBCIHeadset
                         </code>
@@ -423,8 +439,8 @@ export default function ThingiverseContestPage() {
               Stuck on Measurements, Tolerances, or Board Fit? Ask Us Fast.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400">
-              You do not need a neuroscience degree to win this contest. Use
-              our filtered{" "}
+              You do not need a neuroscience degree to win this contest. Use our
+              filtered{" "}
               <Link
                 href="/community/discussions?tag=unibciheadset"
                 className="font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
@@ -485,7 +501,9 @@ export default function ThingiverseContestPage() {
                     <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold">Hardware &amp; Signal Docs</h4>
+                    <h4 className="text-sm font-bold">
+                      Hardware &amp; Signal Docs
+                    </h4>
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 mb-1.5">
                       Full guides on signal quality, electrodes, and boards.
                     </p>
@@ -523,21 +541,30 @@ export default function ThingiverseContestPage() {
         </div>
       </section>
 
-      {/* ========== DESIGN BRIEF: ONE HEADSET. SWAPPABLE ENCLOSURES. ========== */}
-      <section className="py-14 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* ========== MAKER PRE-FLIGHT CHECKLIST ========== */}
+      <MakerChecklist />
+
+      {/* ========== DESIGN BRIEF: ONE HEADSET. MANY BCI MODULES. ========== */}
+      <section className="relative isolate overflow-hidden py-14 border-b border-zinc-200 dark:border-zinc-800 bg-linear-to-br from-white via-white to-cyan-50/60 dark:from-zinc-950 dark:via-zinc-950 dark:to-cyan-950/15">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-4 -z-10 bg-[url('/community/thingiverse-contest/headset-concepts.webp')] bg-contain bg-center bg-no-repeat opacity-30 sm:opacity-40 dark:opacity-15"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
               <Layers className="w-3.5 h-3.5" />
               <span>Design Brief</span>
             </div>
             <h2 className="title-section mb-3">
-              One Headset. Swappable Enclosures.
+              One Headset. Many BCI Modules.
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              A shared rear plate uses four mounting holes. Each BCI board sits
-              in its own printed enclosure attached to that same plate. Change
-              the enclosure when you change the board; keep the headset.
+              Keep the wearable headset frame and electrode holders the same.
+              Different BCI boards have very different sizes: design a universal
+              mechanical mounting interface, then swap only the removable board
+              enclosure or adapter. Leave room for the full electronics
+              assembly, battery and cables, not just the PCB.
             </p>
           </div>
 
@@ -547,7 +574,7 @@ export default function ThingiverseContestPage() {
               return (
                 <div
                   key={item.title}
-                  className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/50"
+                  className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/85 dark:bg-zinc-900/80 backdrop-blur-[1px]"
                 >
                   <div
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${item.bg}`}
@@ -565,12 +592,20 @@ export default function ThingiverseContestPage() {
         </div>
       </section>
 
+      {/* ========== UNIVERSAL BCI MOUNTING + HARDWARE REFERENCES ========== */}
+      <ModularBciSection />
+      <HardwareReferenceSections />
+
       {/* ========== NON-NEUROSCIENTIST GUIDE: MEASUREMENTS & 10-20 SYSTEM ========== */}
       <section
         id="neuroscience-guide"
-        className="py-14 border-b border-zinc-200 dark:border-zinc-800 bg-linear-to-b from-white via-zinc-50/50 to-white dark:from-zinc-950 dark:via-zinc-900/30 dark:to-zinc-950"
+        className="relative isolate py-14 border-b border-zinc-200 dark:border-zinc-800 bg-linear-to-br from-white via-cyan-50/50 to-white dark:from-zinc-950 dark:via-zinc-900/30 dark:to-zinc-950"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[url('/community/thingiverse-contest/headset-concept-dome.webp')] bg-no-repeat bg-[length:95%_auto] bg-[position:center_top] opacity-20 md:bg-[length:auto_46%] md:bg-[position:right_3%_top_4%] md:opacity-40 dark:opacity-10"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-2">
               <Ruler className="w-3.5 h-3.5" />
@@ -588,6 +623,9 @@ export default function ThingiverseContestPage() {
               </strong>{" "}
               is actually a gift for CAD designers: once you anchor your frame
               to four simple skull landmarks, proportional arcs scale naturally.
+              The illustrated 8- and 16-channel positions are starting examples;
+              entrants should plan how holders and routing expand up to 32
+              electrode positions.
             </p>
           </div>
 
@@ -989,9 +1027,7 @@ export default function ThingiverseContestPage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Key Rules &amp; Eligibility</span>
               </div>
-              <h2 className="text-2xl font-bold mb-4">
-                Contest Rules Summary
-              </h2>
+              <h2 className="text-2xl font-bold mb-4">Contest Rules Summary</h2>
 
               <ul className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 <li>

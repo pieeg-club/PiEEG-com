@@ -97,11 +97,6 @@ interface MegaMenuSection {
   pillar: Exclude<MegaPillar, "all">;
   heading: string;
   tag: string;
-  accentDot: string;
-  topHairline: string;
-  textAccent: string;
-  iconHover: string;
-  badgeStyle: string;
   footerNote?: { text: string; href?: string; cta?: string };
   items: MegaMenuItem[];
 }
@@ -120,11 +115,6 @@ const megaMenuSections: MegaMenuSection[] = [
     pillar: "hardware",
     heading: "PiEEG Hardware",
     tag: "Devices & Store",
-    accentDot: "bg-cyan-500",
-    topHairline: "from-cyan-500/60 via-cyan-400/20 to-transparent",
-    textAccent: "text-cyan-700 dark:text-cyan-400",
-    iconHover: "group-hover:bg-cyan-500/15 group-hover:text-cyan-600 dark:group-hover:bg-cyan-400/15 dark:group-hover:text-cyan-300",
-    badgeStyle: "bg-cyan-500/12 text-cyan-700 ring-cyan-500/30 dark:bg-cyan-400/15 dark:text-cyan-300 dark:ring-cyan-400/30",
     footerNote: { text: "8, 16 & 32-ch EEG, EMG, ECG" },
     items: [
       { href: "/store", label: "PiEEG Store", desc: "Shop boards, caps, gels & kits", Icon: ShoppingCart, badge: "Shop", keywords: "buy order kits caps electrodes gel" },
@@ -138,11 +128,6 @@ const megaMenuSections: MegaMenuSection[] = [
     pillar: "studio",
     heading: "PiEEG Studio",
     tag: "Cloud, Labs & AI",
-    accentDot: "bg-sky-500",
-    topHairline: "from-sky-500/60 via-blue-400/20 to-transparent",
-    textAccent: "text-sky-700 dark:text-sky-400",
-    iconHover: "group-hover:bg-sky-500/15 group-hover:text-sky-600 dark:group-hover:bg-sky-400/15 dark:group-hover:text-sky-300",
-    badgeStyle: "bg-sky-500/12 text-sky-700 ring-sky-500/30 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-sky-400/30",
     footerNote: { text: "Zero-install browser BCI" },
     items: [
       { href: "/cloud", label: "Cloud Platform", desc: "Stream & visualize EEG in browser", Icon: Cloud, badge: "Web", keywords: "web serial ble streaming cloud" },
@@ -156,15 +141,10 @@ const megaMenuSections: MegaMenuSection[] = [
     pillar: "sdk-xr",
     heading: "PiEEG SDK & XR",
     tag: "APIs, Spatial & Edge",
-    accentDot: "bg-purple-500",
-    topHairline: "from-purple-500/60 via-fuchsia-400/20 to-transparent",
-    textAccent: "text-purple-700 dark:text-purple-400",
-    iconHover: "group-hover:bg-purple-500/15 group-hover:text-purple-600 dark:group-hover:bg-purple-400/15 dark:group-hover:text-purple-300",
-    badgeStyle: "bg-purple-500/12 text-purple-700 ring-purple-500/30 dark:bg-purple-400/15 dark:text-purple-300 dark:ring-purple-400/30",
     footerNote: { text: "MIT open-source stack" },
     items: [
       { href: "/server", label: "Server & SDKs", desc: "Python, C++, LSL & local tools", Icon: Globe, keywords: "api lsl python sdk local dashboards" },
-      { href: "/xr", label: "PiEEG XR", desc: "Now Live on Kickstarter · VR BCI", Icon: Glasses, badge: "LIVE", keywords: "meta quest headset ar facial emg kickstarter campaign live back" },
+      { href: "/xr", label: "PiEEG XR", desc: "Now Live on Kickstarter · VR BCI", Icon: Glasses, badge: "Live", keywords: "meta quest headset ar facial emg kickstarter campaign live back" },
       { href: "/news/octokin-open-source-physical-ai", label: "OctoKin · Physical AI", desc: "Biosignals for ROS 2 & NVIDIA Isaac", Icon: Bot, exactMatch: true, badge: "MIT", keywords: "robotics humanoid ros2 nvidia isaac" },
       { href: "/examples", label: "Examples & Demos", desc: "Real-world BCI code & apps", Icon: Zap, keywords: "projects code github demos" },
     ],
@@ -174,11 +154,6 @@ const megaMenuSections: MegaMenuSection[] = [
     pillar: "research",
     heading: "Research & Commercial",
     tag: "Validation & B2B",
-    accentDot: "bg-emerald-500",
-    topHairline: "from-emerald-500/60 via-teal-400/20 to-transparent",
-    textAccent: "text-emerald-700 dark:text-emerald-400",
-    iconHover: "group-hover:bg-emerald-500/15 group-hover:text-emerald-600 dark:group-hover:bg-emerald-400/15 dark:group-hover:text-emerald-300",
-    badgeStyle: "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/30",
     footerNote: { text: "11+ papers · 28 outlets", href: "/liability", cta: "Safety & Liability" },
     items: [
       { href: "/partnership", label: "Partnership & B2B", desc: "White-label, resellers & custom labs", Icon: Building2, badge: "B2B", keywords: "oem distributor custom integration enterprise" },
@@ -190,7 +165,7 @@ const megaMenuSections: MegaMenuSection[] = [
 ];
 
 const secondaryTools: MegaMenuItem[] = [
-  { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "3D", keywords: "atlas 3d brain anatomy mri webxr heatmap" },
+  { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "New", keywords: "atlas 3d brain anatomy mri webxr heatmap" },
   { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live data", Icon: School, external: true, keywords: "electrode placement montage 10-20 academy" },
   { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts" },
   { href: "https://ide.pieeg.com", label: "bioIDE", desc: "JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting" },
@@ -575,312 +550,312 @@ export function Navbar() {
       </div>
 
       {/* ═══════════════════════════════════════
-          MEGA MENU PANEL — BALANCED BENTO DECK
+          MEGA MENU PANEL — COMPACT VERCEL DECK
       ═══════════════════════════════════════ */}
       <div
         id="mega-menu-panel"
         role="region"
         aria-label="Explore PiEEG ecosystem"
-        className={`absolute top-full left-0 w-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/98 dark:bg-zinc-950/98 backdrop-blur-2xl shadow-2xl shadow-zinc-950/15 dark:shadow-black/60 transition-all duration-200 origin-top ${
+        className={`absolute top-full left-0 w-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-b border-zinc-200 dark:border-zinc-800 bg-white/98 dark:bg-zinc-950/98 backdrop-blur-2xl shadow-2xl shadow-zinc-950/15 dark:shadow-black/60 transition-all duration-200 origin-top ${
           megaOpen ? "opacity-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-95 pointer-events-none"
         }`}
       >
         <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-8 py-4">
 
-          {/* ── Top Command & Filter Bar ── */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-3.5 mb-3.5 border-b border-zinc-200/70 dark:border-zinc-800/70">
-            {/* Domain scope pills */}
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Filter ecosystem by domain">
-              {MEGA_PILLARS.map((pillar) => {
-                const selected = activePillar === pillar.id;
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setActivePillar(pillar.id)}
-                    className={`nav-tech shrink-0 px-3 py-1.5 rounded-full text-[10px] transition-all duration-150 cursor-pointer ${
-                      selected
-                        ? "font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 dark:bg-cyan-400/15 ring-1 ring-inset ring-cyan-500/40 dark:ring-cyan-400/40"
-                        : "font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
-                    }`}
-                  >
-                    {pillar.label}
-                  </button>
-                );
-              })}
+          <div className="space-y-3.5">
+            {/* ── Top Command & Filter Bar ── */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-3 border-b border-zinc-200/80 dark:border-zinc-800/80">
+              {/* Domain scope pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Filter ecosystem by domain">
+                {MEGA_PILLARS.map((pillar) => {
+                  const selected = activePillar === pillar.id;
+                  return (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setActivePillar(pillar.id)}
+                      className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-all duration-150 cursor-pointer ${
+                        selected
+                          ? "font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                          : "font-normal text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                      }`}
+                    >
+                      {pillar.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Instant search input + close */}
+              <div className="flex items-center gap-2 w-full lg:w-auto">
+                <div className="relative flex items-center w-full lg:w-80 shrink-0">
+                  <Search className="pointer-events-none absolute left-3 w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={megaQuery}
+                    onChange={(e) => setMegaQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && megaQuery.trim() && totalFilteredCount > 0) {
+                        const first = filteredSections[0]?.items[0] ?? filteredSecondaryTools[0];
+                        if (!first) return;
+                        e.preventDefault();
+                        closeMega();
+                        if (first.external) {
+                          window.open(first.href, "_blank", "noopener,noreferrer");
+                        } else {
+                          router.push(first.href);
+                        }
+                      }
+                    }}
+                    placeholder={`Search ${allMegaItems.length} products, labs, SDKs, guides…`}
+                    aria-label="Filter mega menu links"
+                    className="w-full h-9 pl-9 pr-14 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
+                  />
+                  {megaQuery ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMegaQuery("");
+                        searchInputRef.current?.focus();
+                      }}
+                      aria-label="Clear filter"
+                      className="absolute right-2 flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 bg-zinc-200/70 dark:bg-zinc-800 cursor-pointer"
+                    >
+                      <span>{totalFilteredCount}</span>
+                      <X className="w-3 h-3" />
+                    </button>
+                  ) : (
+                    <kbd className="pointer-events-none hidden sm:inline-flex items-center justify-center absolute right-2.5 px-1.5 h-5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                      /
+                    </kbd>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={closeMega}
+                  aria-label="Close menu"
+                  className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            {/* Instant search input */}
-            <div className="relative flex items-center w-full lg:w-76 shrink-0">
-              <Search className="pointer-events-none absolute left-3 w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={megaQuery}
-                onChange={(e) => setMegaQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && megaQuery.trim() && totalFilteredCount > 0) {
-                    const first = filteredSections[0]?.items[0] ?? filteredSecondaryTools[0];
-                    if (!first) return;
-                    e.preventDefault();
-                    closeMega();
-                    if (first.external) {
-                      window.open(first.href, "_blank", "noopener,noreferrer");
-                    } else {
-                      router.push(first.href);
-                    }
-                  }
-                }}
-                placeholder={`Filter ${allMegaItems.length} labs, boards, SDKs, guides…`}
-                aria-label="Filter mega menu links"
-                className="w-full h-8 pl-8 pr-14 rounded-full text-xs bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/35 focus:border-cyan-500/50 transition-all"
-              />
-              {megaQuery ? (
+            {/* ── 4-Pillar Grid + Compact Tools Strip ── */}
+            {totalFilteredCount > 0 ? (
+              <div className="space-y-3">
+                {filteredSections.length > 0 && (
+                  <div
+                    className={`grid gap-3 ${
+                      filteredSections.length === 1
+                        ? "grid-cols-1 max-w-xl"
+                        : filteredSections.length === 2
+                          ? "grid-cols-1 md:grid-cols-2"
+                          : filteredSections.length === 3
+                            ? "grid-cols-1 md:grid-cols-3"
+                            : "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
+                    }`}
+                  >
+                    {filteredSections.map((section) => (
+                      <div
+                        key={section.id}
+                        className="flex flex-col min-w-0 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-3"
+                      >
+                        {/* Card heading */}
+                        <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-zinc-200/60 dark:border-zinc-800/60">
+                          <h3 className="text-xs font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+                            {section.heading}
+                          </h3>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500 shrink-0">
+                            {section.tag}
+                          </span>
+                        </div>
+
+                        {/* Card items */}
+                        <ul className="space-y-1">
+                          {section.items.map((item) => {
+                            const isExternal = Boolean(item.external);
+                            const active = isMegaItemActive(item);
+                            const content = (
+                              <>
+                                <span
+                                  className={`mt-0.5 flex items-center justify-center w-8 h-8 shrink-0 rounded-lg border transition-colors duration-150 ${
+                                    active
+                                      ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                                      : "border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 group-hover:border-zinc-300 dark:group-hover:border-zinc-700 group-hover:text-zinc-950 dark:group-hover:text-zinc-50"
+                                  }`}
+                                >
+                                  <item.Icon className="w-4 h-4" />
+                                </span>
+                                <span className="flex-1 min-w-0">
+                                  <span className="flex items-center gap-1.5 min-w-0">
+                                    <span className="text-[13px] font-medium leading-tight truncate text-zinc-900 dark:text-zinc-100">
+                                      {item.label}
+                                    </span>
+                                    {item.badge && (
+                                      <span className="shrink-0 px-1.5 py-px rounded text-[10px] font-mono uppercase tracking-wider border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
+                                        {item.badge}
+                                      </span>
+                                    )}
+                                    {isExternal && (
+                                      <ArrowUpRight
+                                        aria-hidden="true"
+                                        className="w-3 h-3 shrink-0 text-zinc-400 dark:text-zinc-500 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 ml-auto"
+                                      />
+                                    )}
+                                  </span>
+                                  <span className="block text-[11.5px] text-zinc-500 dark:text-zinc-400 leading-snug truncate mt-0.5">
+                                    {item.desc}
+                                  </span>
+                                </span>
+                              </>
+                            );
+
+                            return (
+                              <li key={item.href}>
+                                {isExternal ? (
+                                  <a
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={closeMega}
+                                    className="group flex items-start gap-3 px-2 py-2 rounded-lg hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80 transition-colors duration-150"
+                                  >
+                                    {content}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    href={item.href}
+                                    onClick={closeMega}
+                                    aria-current={active ? "page" : undefined}
+                                    className={`group flex items-start gap-3 px-2 py-2 rounded-lg transition-colors duration-150 ${
+                                      active
+                                        ? "bg-zinc-100 dark:bg-zinc-900 ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700"
+                                        : "hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
+                                    }`}
+                                  >
+                                    {content}
+                                  </Link>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+
+                        {/* Optional card balance footer */}
+                        {section.footerNote && !megaQuery && (
+                          <div className="mt-auto pt-3 px-2 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-2 text-[11px] text-zinc-400 dark:text-zinc-500">
+                            <span className="truncate">{section.footerNote.text}</span>
+                            {section.footerNote.href && section.footerNote.cta && (
+                              <Link
+                                href={section.footerNote.href}
+                                onClick={closeMega}
+                                className="shrink-0 font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                              >
+                                {section.footerNote.cta} →
+                              </Link>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Compact Labs, Wearables & Community Tools Strip */}
+                {filteredSecondaryTools.length > 0 && (
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/25 px-4 py-3.5">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
+                        Labs, Wearables &amp; Community Tools
+                      </span>
+                      <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                        {filteredSecondaryTools.length} tools
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {filteredSecondaryTools.map((item) => {
+                        const isExternal = Boolean(item.external);
+                        const active = isMegaItemActive(item);
+                        const pillClass = `group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-normal border transition-colors duration-150 ${
+                          active
+                            ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                            : "border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white"
+                        }`;
+                        return isExternal ? (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={item.desc}
+                            onClick={closeMega}
+                            className={pillClass}
+                          >
+                            <item.Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 shrink-0" />
+                            <span>{item.label}</span>
+                            <ArrowUpRight className="w-3 h-3 text-zinc-400 opacity-60 shrink-0" />
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            title={item.desc}
+                            onClick={closeMega}
+                            aria-current={active ? "page" : undefined}
+                            className={pillClass}
+                          >
+                            <item.Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 shrink-0" />
+                            <span>{item.label}</span>
+                            {item.badge && (
+                              <span className="px-1.5 py-px rounded text-[9px] font-mono uppercase tracking-wider border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300">
+                                {item.badge}
+                              </span>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="py-16 text-center rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800">
+                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                  No tools, labs, or guides match &ldquo;{megaQuery}&rdquo;
+                </p>
                 <button
                   type="button"
                   onClick={() => {
                     setMegaQuery("");
+                    setActivePillar("all");
                     searchInputRef.current?.focus();
                   }}
-                  aria-label="Clear filter"
-                  className="absolute right-2 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 bg-zinc-200/70 dark:bg-zinc-800 cursor-pointer"
+                  className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 transition-opacity cursor-pointer"
                 >
-                  <span>{totalFilteredCount}</span>
-                  <X className="w-3 h-3" />
+                  Reset filters
                 </button>
-              ) : (
-                <kbd className="pointer-events-none hidden sm:inline-flex items-center justify-center absolute right-2.5 px-1.5 h-4 rounded border border-zinc-300/70 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-950/80 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
-                  /
-                </kbd>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
-          {/* ── 4-Pillar Grid + Compact Tools Strip ── */}
-          {totalFilteredCount > 0 ? (
-            <div className="space-y-3">
-              {filteredSections.length > 0 && (
-                <div
-                  className={`grid gap-3 ${
-                    filteredSections.length === 1
-                      ? "grid-cols-1 max-w-xl"
-                      : filteredSections.length === 2
-                        ? "grid-cols-1 md:grid-cols-2"
-                        : filteredSections.length === 3
-                          ? "grid-cols-1 md:grid-cols-3"
-                          : "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
-                  }`}
-                >
-                  {filteredSections.map((section) => (
-                    <div
-                      key={section.id}
-                      className="relative flex flex-col min-w-0 rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/55 dark:bg-zinc-900/40 p-3 overflow-hidden"
-                    >
-                      {/* Domain top hairline */}
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r ${section.topHairline}`}
-                      />
-
-                      {/* Card heading */}
-                      <div className="flex items-center justify-between gap-2 px-1.5 mb-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${section.accentDot}`} />
-                          <h3 className={`nav-tech text-[10.5px] font-bold truncate ${section.textAccent}`}>
-                            {section.heading}
-                          </h3>
-                        </div>
-                        <span className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 shrink-0">
-                          {section.tag}
-                        </span>
-                      </div>
-
-                      {/* Card items */}
-                      <ul className="space-y-0.5">
-                        {section.items.map((item) => {
-                          const isExternal = Boolean(item.external);
-                          const active = isMegaItemActive(item);
-                          const content = (
-                            <>
-                              <span
-                                className={`mt-0.5 flex items-center justify-center w-7 h-7 shrink-0 rounded-lg transition-colors duration-150 ${
-                                  active
-                                    ? "bg-cyan-500/20 text-cyan-600 dark:bg-cyan-400/20 dark:text-cyan-300"
-                                    : `bg-white dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400 ring-1 ring-inset ring-zinc-200/70 dark:ring-zinc-700/60 ${section.iconHover}`
-                                }`}
-                              >
-                                <item.Icon className="w-3.5 h-3.5" />
-                              </span>
-                              <span className="flex-1 min-w-0">
-                                <span className="flex items-center gap-1.5 min-w-0">
-                                  <span
-                                    className={`text-[13px] font-semibold leading-tight truncate transition-colors ${
-                                      active
-                                        ? "text-cyan-700 dark:text-cyan-300"
-                                        : "text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
-                                    }`}
-                                  >
-                                    {item.label}
-                                  </span>
-                                  {item.badge && (
-                                    <span
-                                      className={`shrink-0 px-1.5 py-px rounded-full text-[9.5px] font-semibold tracking-wide ring-1 ring-inset ${section.badgeStyle}`}
-                                    >
-                                      {item.badge}
-                                    </span>
-                                  )}
-                                  {isExternal && (
-                                    <ArrowUpRight
-                                      aria-hidden="true"
-                                      className="w-3 h-3 shrink-0 text-zinc-400 dark:text-zinc-500 opacity-60 group-hover:opacity-100 group-hover:text-cyan-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 ml-auto"
-                                    />
-                                  )}
-                                </span>
-                                <span className="block text-[11px] text-zinc-500 dark:text-zinc-400/90 leading-snug truncate mt-0.5">
-                                  {item.desc}
-                                </span>
-                              </span>
-                            </>
-                          );
-
-                          return (
-                            <li key={item.href}>
-                              {isExternal ? (
-                                <a
-                                  href={item.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={closeMega}
-                                  className="group flex items-start gap-2.5 px-2 py-1.5 rounded-xl hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs transition-all duration-150"
-                                >
-                                  {content}
-                                </a>
-                              ) : (
-                                <Link
-                                  href={item.href}
-                                  onClick={closeMega}
-                                  aria-current={active ? "page" : undefined}
-                                  className={`group flex items-start gap-2.5 px-2 py-1.5 rounded-xl transition-all duration-150 ${
-                                    active
-                                      ? "bg-cyan-500/12 dark:bg-cyan-400/12 ring-1 ring-inset ring-cyan-500/40 dark:ring-cyan-400/40"
-                                      : "hover:bg-white dark:hover:bg-zinc-800/70 hover:shadow-xs"
-                                  }`}
-                                >
-                                  {content}
-                                </Link>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ul>
-
-                      {/* Optional card balance footer */}
-                      {section.footerNote && !megaQuery && (
-                        <div className="mt-auto pt-2 px-2 border-t border-zinc-200/60 dark:border-zinc-800/70 flex items-center justify-between gap-2 text-[10.5px] text-zinc-400 dark:text-zinc-500">
-                          <span className="truncate">{section.footerNote.text}</span>
-                          {section.footerNote.href && section.footerNote.cta && (
-                            <Link
-                              href={section.footerNote.href}
-                              onClick={closeMega}
-                              className="shrink-0 font-medium text-zinc-500 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
-                            >
-                              {section.footerNote.cta} →
-                            </Link>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Compact Labs, Wearables & Community Tools Strip */}
-              {filteredSecondaryTools.length > 0 && (
-                <div className="rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/45 dark:bg-zinc-900/30 px-3 py-2.5">
-                  <div className="flex items-center justify-between gap-2 mb-2 px-1">
-                    <span className="nav-tech text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                      Labs, Wearables &amp; Community Tools
-                    </span>
-                    <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
-                      {filteredSecondaryTools.length} quick links
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {filteredSecondaryTools.map((item) => {
-                      const isExternal = Boolean(item.external);
-                      const active = isMegaItemActive(item);
-                      const pillClass = `group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-medium border transition-all duration-150 ${
-                        active
-                          ? "border-cyan-500/45 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300"
-                          : "border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-400"
-                      }`;
-                      return isExternal ? (
-                        <a
-                          key={item.href}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={item.desc}
-                          onClick={closeMega}
-                          className={pillClass}
-                        >
-                          <item.Icon className="w-3 h-3 text-zinc-400 group-hover:text-cyan-500 shrink-0" />
-                          <span>{item.label}</span>
-                          <ArrowUpRight className="w-2.5 h-2.5 text-zinc-400 opacity-70 shrink-0" />
-                        </a>
-                      ) : (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          title={item.desc}
-                          onClick={closeMega}
-                          aria-current={active ? "page" : undefined}
-                          className={pillClass}
-                        >
-                          <item.Icon className="w-3 h-3 text-zinc-400 group-hover:text-cyan-500 shrink-0" />
-                          <span>{item.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="py-8 text-center rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/30">
-              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                No tools, labs, or guides match &ldquo;{megaQuery}&rdquo;
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setMegaQuery("");
-                  setActivePillar("all");
-                  searchInputRef.current?.focus();
-                }}
-                className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/12 hover:bg-cyan-500/20 transition-colors cursor-pointer"
-              >
-                Reset filters
-              </button>
-            </div>
-          )}
-
           {/* ── Bottom Utility & Spotlight Bar ── */}
-          <div className="mt-3.5 pt-3 border-t border-zinc-200/70 dark:border-zinc-800/70 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
+          <div className="mt-3.5 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
 
-            {/* Partnership spotlight (compact) */}
+            {/* Partnership spotlight (monochrome) */}
             <Link
               href="/partnership"
               onClick={closeMega}
-              className="group flex-1 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-linear-to-r from-cyan-500/10 via-blue-500/6 to-purple-500/10 dark:from-cyan-500/15 dark:via-blue-500/8 dark:to-purple-500/15 border border-cyan-500/20 dark:border-cyan-500/15 hover:border-cyan-500/45 dark:hover:border-cyan-400/35 transition-all duration-200"
+              className="group flex-1 flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-150"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-linear-to-br from-cyan-500 to-blue-600 shadow-sm shadow-cyan-500/20 shrink-0">
-                  <Building2 className="w-4 h-4 text-white" />
+                <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shrink-0">
+                  <Building2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                     Become a PiEEG Partner
                   </p>
                   <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
@@ -888,7 +863,7 @@ export function Navbar() {
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-cyan-500 group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 group-hover:translate-x-0.5 transition-all duration-150 shrink-0" />
             </Link>
 
             {/* Quick ecosystem hubs */}
@@ -898,9 +873,9 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMega}
-                className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-150"
+                className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors duration-150"
               >
-                <BookOpen className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-500 transition-colors" />
+                <BookOpen className="w-3.5 h-3.5 text-zinc-400" />
                 Documentation
                 <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
@@ -910,9 +885,9 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMega}
-                className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-150"
+                className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors duration-150"
               >
-                <GitHubIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors" />
+                <GitHubIcon className="w-3.5 h-3.5 text-zinc-400" />
                 GitHub Org
                 <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
@@ -920,7 +895,7 @@ export function Navbar() {
               <Link
                 href="/explore"
                 onClick={closeMega}
-                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-white text-xs font-semibold transition-all duration-150"
+                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 text-xs font-medium transition-opacity duration-150"
               >
                 <LayoutGrid className="w-3.5 h-3.5 opacity-80" />
                 Explore all pages
@@ -983,13 +958,15 @@ export function Navbar() {
             {megaMenuSections.map((section) => (
               <div
                 key={section.id}
-                className="rounded-2xl border border-zinc-200/75 dark:border-zinc-800/80 bg-zinc-50/55 dark:bg-zinc-900/40 p-3"
+                className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-3"
               >
-                <div className="flex items-center gap-2 px-1.5 mb-2">
-                  <span className={`w-1.5 h-1.5 rounded-full ${section.accentDot}`} />
-                  <p className={`nav-tech text-[10px] font-bold ${section.textAccent}`}>
+                <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-2 border-b border-zinc-200/60 dark:border-zinc-800/60">
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                     {section.heading}
                   </p>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                    {section.tag}
+                  </span>
                 </div>
                 <div className="space-y-0.5">
                   {section.items.map((item) => {
@@ -1002,7 +979,7 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeMobile}
-                        className="flex items-center gap-2.5 px-2 py-2 rounded-xl text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800/70 transition-colors"
+                        className="flex items-center gap-2.5 px-2 py-2 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
                       >
                         <item.Icon className="w-4 h-4 text-zinc-400 shrink-0" />
                         <span className="truncate">{item.label}</span>
@@ -1014,20 +991,20 @@ export function Navbar() {
                         href={item.href}
                         onClick={closeMobile}
                         aria-current={active ? "page" : undefined}
-                        className={`flex items-center gap-2.5 px-2 py-2 rounded-xl text-xs transition-colors ${
+                        className={`flex items-center gap-2.5 px-2 py-2 rounded-lg text-xs transition-colors ${
                           active
-                            ? "font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/12 ring-1 ring-inset ring-cyan-500/40"
-                            : "font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800/70"
+                            ? "font-semibold text-zinc-950 dark:text-white bg-zinc-100 dark:bg-zinc-900 ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700"
+                            : "font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
                         }`}
                       >
                         <item.Icon
                           className={`w-4 h-4 shrink-0 ${
-                            active ? "text-cyan-600 dark:text-cyan-300" : "text-zinc-400"
+                            active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-400"
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
                         {item.badge && (
-                          <span className={`ml-auto shrink-0 px-1.5 py-px rounded-full text-[9.5px] font-semibold ring-1 ring-inset ${section.badgeStyle}`}>
+                          <span className="ml-auto shrink-0 px-1.5 py-px rounded text-[9.5px] font-mono uppercase tracking-wider border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
                             {item.badge}
                           </span>
                         )}
@@ -1076,6 +1053,11 @@ export function Navbar() {
                   >
                     <item.Icon className="w-3 h-3 text-zinc-400 shrink-0" />
                     <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="px-1.5 py-px rounded text-[9px] font-mono uppercase tracking-wider border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300">
+                        {item.badge}
+                      </span>
+                    )}
                   </Link>
                 );
               })}

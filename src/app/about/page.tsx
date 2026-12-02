@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PiEEGGrowth from "@/components/about-story/PiEEGGrowth";
 import {
   ArrowRight,
   Bot,
@@ -122,8 +123,21 @@ export default function AboutPage() {
           <p className="max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
             PiEEG makes research-grade EEG, EMG, ECG, and EOG hardware, and the software to acquire, stream, and interpret those signals. Labs and product teams use it when they need biosignal data without years of custom electronics.
           </p>
+          <a
+            href="#story"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 shadow-sm transition hover:border-cyan-500/60 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-cyan-500" />
+            </span>
+            See PiEEG in one graph
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
       </section>
+
+      <PiEEGGrowth />
 
       <section className="relative overflow-hidden border-b border-zinc-200 bg-zinc-50/40 py-16 sm:py-24 dark:border-zinc-800 dark:bg-zinc-950">
         {/* Ambient glow */}
@@ -440,6 +454,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">

@@ -189,6 +189,40 @@ const secondaryTools: MegaMenuItem[] = [
 ];
 
 const allMegaItems = [...megaMenuSections.flatMap((s) => s.items), ...secondaryTools];
+
+interface StackFlowStep {
+  step: string;
+  title: string;
+  desc: string;
+  href: string;
+}
+
+const stackFlowSteps: StackFlowStep[] = [
+  {
+    step: "01",
+    title: "Measure biological signals",
+    desc: "EEG, EMG, EOG and ECG acquisition.",
+    href: "/hardware",
+  },
+  {
+    step: "02",
+    title: "Make signals programmable",
+    desc: "PiEEG Server, streaming APIs and signal-processing infrastructure.",
+    href: "/server",
+  },
+  {
+    step: "03",
+    title: "Connect AI to biology",
+    desc: "Agentic middleware and natural-language interaction with live signals.",
+    href: "/agent",
+  },
+  {
+    step: "04",
+    title: "Give biology a body",
+    desc: "XR avatars, facial animation, neural-adaptive environments and OctoKin robotics.",
+    href: "/xr",
+  },
+];
 const allInternalMegaItems = allMegaItems.filter((item) => !item.external);
 const primaryNavPrefixes = [
   ...navLinks.filter((l) => !("external" in l && l.external)).map((l) => l.href),
@@ -642,6 +676,61 @@ export function Navbar() {
                 </button>
               </div>
             </div>
+
+            {/* ── 4-Step Stack Flow (shown in default unfiltered view) ── */}
+            {!megaQuery.trim() && activePillar === "all" && (
+              <div
+                aria-label="PiEEG platform stack flow"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2"
+              >
+                {stackFlowSteps.map((item, idx) => {
+                  const active = isRouteActive(item.href);
+                  return (
+                    <Link
+                      key={item.step}
+                      href={item.href}
+                      onClick={closeMega}
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative flex items-start gap-2.5 px-3 py-2.5 rounded-xl border transition-colors duration-150 ${
+                        active
+                          ? "border-cyan-500/50 bg-cyan-500/10 dark:border-cyan-400/45 dark:bg-cyan-400/10"
+                          : "border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/35 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/70"
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 font-mono text-[10.5px] font-semibold px-1.5 py-0.5 rounded border shrink-0 ${
+                          active
+                            ? "border-cyan-500/40 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"
+                            : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100"
+                        }`}
+                      >
+                        {item.step}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center justify-between gap-1.5">
+                          <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 leading-snug truncate">
+                            {item.title}
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="w-3 h-3 shrink-0 text-zinc-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-150"
+                          />
+                        </span>
+                        <span className="block text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5 line-clamp-2">
+                          {item.desc}
+                        </span>
+                      </span>
+                      {idx < stackFlowSteps.length - 1 && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden xl:block absolute -right-1.5 top-1/2 -translate-y-1/2 w-1.5 h-px bg-zinc-300 dark:bg-zinc-700 z-10"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
 
             {/* ── 4-Pillar Grid + Compact Tools Strip ── */}
             {totalFilteredCount > 0 ? (

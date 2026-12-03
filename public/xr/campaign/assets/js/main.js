@@ -59,8 +59,9 @@ const UC = [
 const ORDER = Object.keys(EX);
 const CTL = {"Wink left":"SELECT","Wink right":"BACK","Jaw open":"TRIGGER"};
 
-let cur=0, ex="Neutral", w=EX.Neutral.slice(), tw=w.slice(), av=AV.Neutral.slice(), reg={}, t=0;
-let bands=[.3,.4,.5,.4,.2], focus=.5, hr=92, log=[], auto=true, autoTimer=null, fired=null;
+/* open on Smile, fully lit, so the demo is alive from the first second */
+let cur=0, ex="Smile", w=EX.Smile.slice(), tw=w.slice(), av=AV.Smile.slice(), reg={...RX.Smile}, t=0;
+let bands=[.3,.4,.5,.4,.2], focus=.5, hr=92, log=[], auto=false, autoTimer=null, fired=null;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lerp=(a,b,k)=>a+(b-a)*k, rn=()=>Math.random()*2-1;
 
@@ -151,7 +152,7 @@ function drawAvatar(){
 $("ulist").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
   cur=[...b.parentNode.children].indexOf(b);
   [...b.parentNode.children].forEach((x,i)=>x.setAttribute("aria-selected",i==cur));
-  ex="Neutral"; tw=EX.Neutral.slice(); panel(); b.scrollIntoView({block:"nearest",inline:"nearest"});
+  ex=UC[cur].k=="face"?"Smile":"Neutral"; tw=EX[ex].slice(); panel(); b.scrollIntoView({block:"nearest",inline:"nearest"});
 });
 $("ulist").addEventListener("keydown",e=>{
   if(!["ArrowDown","ArrowRight","ArrowUp","ArrowLeft"].includes(e.key)) return; e.preventDefault();
@@ -206,5 +207,5 @@ function frame(){
     : `<div><span>Focus</span><i style="width:${focus*100}%"></i><em>${Math.round(focus*100)}%</em></div><div><span>Relax</span><i style="width:${(1-focus)*100}%;background:#7aa7ff"></i><em>${Math.round((1-focus)*100)}%</em></div>`;
   setTimeout(()=>requestAnimationFrame(frame),45);
 }
-panel(); frame(); if(!reduce) startAuto(); else stopAuto();
+panel(); frame();
 }

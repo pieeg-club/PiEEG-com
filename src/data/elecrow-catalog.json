@@ -24,6 +24,17 @@
       "currency": "USD",
       "availability": "InStock"
     },
+    "pieeg-24": {
+      "name": "PiEEG-24",
+      "description": "24-channel EEG shield for Raspberry Pi 3, 4 and 5. Three ADS1299, 24-bit resolution, 250 to 2000 SPS in the SDK.",
+      "image": "/products/pieeg-24/pieeg24-front-cutout.webp",
+      "path": "/hardware/pieeg-24",
+      "elecrowUrl": "https://www.elecrow.com/pieeg-24.html",
+      "sku": "PIA40215P",
+      "price": 590,
+      "currency": "USD",
+      "availability": "InStock"
+    },
     "pieeg-pi5-enclosure": {
       "name": "PiEEG Pi 5 Enclosure",
       "description": "3D-printed PLA case for a Raspberry Pi 5 with PiEEG-8 or PiEEG-16. Lid slots over the electrode headers; four M2.5 lid screws.",

@@ -102,6 +102,31 @@ const hardwareProducts = [
     categories: ["raspberry-pi", "16ch+"]
   },
   {
+    id: "pieeg-24",
+    name: "PiEEG-24",
+    tagline: "24-channel Raspberry Pi shield",
+    description:
+      "Three ADS1299 chips on one Raspberry Pi shield: 24 channels for denser whole-head EEG, motor imagery and BCI research, with a one-command self-test.",
+    channels: "24 channels",
+    platform: "Raspberry Pi 3/4/5",
+    signals: ["EEG", "EMG", "ECG"],
+    features: [
+      "3 × TI ADS1299, one shared clock",
+      "24-bit resolution per channel",
+      "Noise below 1 µV (self-test)",
+      "250 to 2000 SPS in the SDK",
+      "Open-source Python SDK"
+    ],
+    status: "Available",
+    badge: "New",
+    gradient: "from-blue-600 to-cyan-500",
+    bgGradient: "from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30",
+    image: "/products/pieeg-24/pieeg24-front-cutout.webp",
+    purchaseUrl: "https://www.elecrow.com/pieeg-24.html",
+    github: "https://github.com/pieeg-club/PiEEG-24",
+    categories: ["raspberry-pi", "16ch+"]
+  },
+  {
     id: "ironbci",
     name: "IronBCI",
     tagline: "8-channel wearable BCI",

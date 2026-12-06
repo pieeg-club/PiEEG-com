@@ -85,6 +85,7 @@ const CHANNEL_FILTERS: { id: "all" | StoreProduct["channelFilter"]; label: strin
   { id: "1ch", label: "1 Channel" },
   { id: "8ch", label: "8 Channels" },
   { id: "16ch", label: "16 Channels" },
+  { id: "24ch", label: "24 Channels" },
   { id: "32ch", label: "32 Channels" },
   { id: "128ch", label: "128 Channels" },
   { id: "accessory", label: "Kits & Gel" },

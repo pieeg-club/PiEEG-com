@@ -53,6 +53,15 @@ export const BULK_CATALOG: BulkCatalogItem[] = [
     elecrowUrl: "https://www.elecrow.com/pieeg-16.html",
   },
   {
+    id: "pieeg-24",
+    name: "PiEEG-24",
+    category: "board",
+    tagline: "24-ch Raspberry Pi 3/4/5 Shield",
+    price: 590,
+    image: "/products/pieeg-24/pieeg24-front-cutout.webp",
+    elecrowUrl: "https://www.elecrow.com/pieeg-24.html",
+  },
+  {
     id: "ironbci",
     name: "IronBCI",
     category: "board",

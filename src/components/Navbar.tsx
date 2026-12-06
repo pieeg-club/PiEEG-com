@@ -119,7 +119,7 @@ const megaMenuSections: MegaMenuSection[] = [
     footerNote: { text: "8, 16 & 32-ch EEG, EMG, ECG" },
     items: [
       { href: "/store", label: "PiEEG Store", desc: "Shop boards, caps, gels & kits", Icon: ShoppingCart, badge: "Shop", keywords: "buy order kits caps electrodes gel" },
-      { href: "/hardware", label: "Hardware Lineup", desc: "Compare 8, 16 & 32-ch BCI shields", Icon: Layers, keywords: "pieeg-8 pieeg-16 ironbci octopus ardeeg jneeg microbci" },
+      { href: "/hardware", label: "Hardware Lineup", desc: "Compare 8, 16 & 32-ch BCI shields", Icon: Layers, keywords: "pieeg-8 pieeg-16 pieeg-24 ironbci octopus ardeeg jneeg microbci" },
       { href: "https://firmware.pieeg.com/", label: "Octopus-16 Firmware", desc: "Flash 16-ch EEG over Bluetooth", Icon: Cpu, external: true, badge: "BLE", keywords: "esp32 webble flasher update" },
       { href: "/support", label: "Support & Pinouts", desc: "Wiring, specs & troubleshooting", Icon: LifeBuoy, keywords: "help documentation manual 50hz 60hz" },
     ],

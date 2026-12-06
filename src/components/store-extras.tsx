@@ -43,6 +43,10 @@ export const STORE_EXTRAS: Record<string, StoreExtras> = {
     Docs: dynamic(() => import("@/components/pieeg16-store/PiEEG16Docs")),
     Guide: dynamic(() => import("@/components/pieeg16-store/PiEEG16StoreGuide")),
   },
+  "pieeg-24": {
+    Docs: dynamic(() => import("@/components/pieeg24-store/PiEEG24Docs")),
+    Guide: dynamic(() => import("@/components/pieeg24-store/PiEEG24StoreGuide")),
+  },
   "pieeg-pi5-enclosure": {
     Docs: dynamic(() => import("@/components/pieeg-pi5-enclosure-store/PiEEGPi5EnclosureDocs")),
     Media: dynamic(() => import("@/components/pieeg-pi5-enclosure-store/PiEEGPi5EnclosureMedia"), { ssr: false }),

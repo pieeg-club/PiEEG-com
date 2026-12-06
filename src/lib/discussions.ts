@@ -200,6 +200,7 @@ export const SUGGESTED_TAGS = [
   "unibciheadset",
   "pieeg-8",
   "pieeg-16",
+  "pieeg-24",
   "octopus-16",
   "ironbci",
   "ironbci-32",

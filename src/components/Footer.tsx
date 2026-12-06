@@ -11,6 +11,7 @@ const footerLinks = {
     { label: "IronBCI", href: "/hardware/ironbci" },
     { label: "IronBCI-32", href: "/hardware/ironbci-32" },
     { label: "PiEEG-16", href: "/hardware/pieeg-16" },
+    { label: "PiEEG-24", href: "/hardware/pieeg-24" },
     { label: "ardEEG", href: "/hardware/ardeeg" },
     { label: "JNEEG", href: "/hardware/jneeg" },
     { label: "MicroBCI", href: "/hardware/microbci" },

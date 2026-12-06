@@ -50,7 +50,7 @@ export interface StoreProduct {
   headline: string;
   summary: string;
   category: Exclude<StoreCategory, "all">;
-  channelFilter: "1ch" | "8ch" | "16ch" | "32ch" | "128ch" | "accessory";
+  channelFilter: "1ch" | "8ch" | "16ch" | "24ch" | "32ch" | "128ch" | "accessory";
   featured?: boolean;
   channels: string;
   platform: string;
@@ -594,6 +594,130 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       { label: "SKU", value: "CQA240229G16" },
     ],
     faqs: COMMON_STORE_FAQS,
+  },
+  {
+    slug: "pieeg-24",
+    name: "PiEEG-24",
+    shortName: "PiEEG-24",
+    eyebrow: "24-Channel Raspberry Pi Shield",
+    badge: "New · 24-Ch",
+    tagline: "24 channels of research-grade EEG, EMG and ECG on the Raspberry Pi you already have.",
+    headline: "Buy PiEEG-24",
+    summary:
+      "Measure brain (EEG), muscle (EMG) and heart (ECG) signals on 24 channels at 24-bit precision. Three Texas Instruments ADS1299 chips on one Raspberry Pi shield give you denser whole-head coverage, and you record and process the data right on the Pi.",
+    category: "sbc-shields",
+    channelFilter: "24ch",
+    featured: true,
+    channels: "24 channels",
+    platform: "Raspberry Pi 3 / 4 / 5",
+    signals: ["EEG", "EMG", "ECG"],
+    gradient: "from-blue-600 to-cyan-500",
+    accentText: "text-blue-600",
+    heroImage: "/products/pieeg-24/pieeg24-front-cutout.webp",
+    gallery: [
+      {
+        src: "/products/pieeg-24/pieeg24-3d-thumb.png",
+        model3d: "/products/pieeg-24/3d/pieeg24-3d-board.html",
+        alt: "Interactive 3D model of the PiEEG-24 board with components",
+        caption: "Interactive 3D model — drag to rotate, scroll or pinch to zoom",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-board-overview.webp",
+        alt: "PiEEG-24 board overview: three ADS1299, J2, J3 and J4 electrode headers, 40-pin GPIO header",
+        caption: "What's on the board — 3 × ADS1299, 24 channels, J2 / J3 / J4 headers",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-front-cutout.webp",
+        alt: "PiEEG-24 24-channel EEG shield, top side",
+        caption: "PiEEG-24 — 24-channel Raspberry Pi shield",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-dimensions.webp",
+        alt: "PiEEG-24 dimensions: 65 × 56 mm, mounting holes at 58 × 49 mm",
+        caption: "Compact: 65 × 56 mm, standard Raspberry Pi HAT size",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-back.webp",
+        alt: "PiEEG-24 board, underside with the 40-pin GPIO socket",
+        caption: "Only the GPIO socket on the bottom — fits Raspberry Pi 3, 4 and 5",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-selftest.png",
+        alt: "PiEEG-24 self-test: internal test signal on all 24 channels, noise below 1 µV",
+        caption: "Real self-test: the same test signal on all 24 channels, noise below 1 µV",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-blinks.png",
+        alt: "60-second recording on channel 24 showing 21 eye blinks after filtering",
+        caption: "Real recording: 21 eye blinks on channel 24, 0.1–15 Hz band-pass",
+      },
+    ],
+    ...catalogInfo("pieeg-24"),
+    hardwarePath: "/hardware/pieeg-24",
+    storePath: "/store/pieeg-24",
+    githubUrl: "https://github.com/pieeg-club/PiEEG-24",
+    enclosureLinks: [],
+    keySpecs: [
+      { label: "Channels", value: "24 Channels", sublabel: "+ REF and BIAS" },
+      { label: "Resolution", value: "24-bit ADC", sublabel: "3 × TI ADS1299" },
+      { label: "Noise", value: "< 1 µV", sublabel: "Self-test, all 24 channels" },
+      { label: "Host", value: "Raspberry Pi 3/4/5", sublabel: "Python SDK" },
+    ],
+    highlights: [
+      {
+        title: "24 Channels for Denser EEG",
+        description:
+          "Eight more channels than PiEEG-16, for more electrodes across frontal, central, temporal, parietal and occipital areas: better for brain mapping, source localization, motor imagery and BCI research.",
+      },
+      {
+        title: "Research-Grade Signal Quality",
+        description:
+          "Three Texas Instruments ADS1299 chips, the 24-bit front end used in professional EEG systems, on one shared clock. In the built-in self-test every one of the 24 channels shows noise below 1 µV.",
+      },
+      {
+        title: "Self-Test in One Command",
+        description:
+          "selftest.py checks all three chips, the sample rate, the noise floor and every channel with no electrodes connected. plot_live.py then shows all 24 channels live with filters and records to CSV.",
+      },
+    ],
+    inTheBox: [
+      { qty: "1×", item: "PiEEG-24 24-Channel Biosignal Shield", detail: "3 × ADS1299, 40-pin GPIO socket, J2 / J3 / J4 electrode headers" },
+      { qty: "1×", item: "Open-Source Python SDK (download)", detail: "Driver, self-test, live plot, CSV recording and datasets on GitHub" },
+    ],
+    requirements: [
+      "Raspberry Pi 3, 4 or 5 with a microSD card and Raspberry Pi OS (not included)",
+      "5 V power bank, 3 A output, up to 10,000 mAh (battery only)",
+      "24 EEG electrodes (dry or wet) with 2.54 mm connectors, plus 2 ear-clip electrodes for reference and bias",
+      "Battery-powered monitor, wired keyboard and mouse, or a battery-powered laptop over Wi-Fi",
+    ],
+    recommendedWith: ["32ch-wet-cap", "conductive-gel", "pieeg-16"],
+    fullSpecs: [
+      { label: "Channels", value: "24 biosignal channels + Reference + Bias" },
+      { label: "Analog Front End", value: "3 × Texas Instruments ADS1299 (8 channels each), one shared clock" },
+      { label: "Resolution", value: "24-bit per channel" },
+      { label: "Sampling Rate", value: "250 SPS default; 500, 1000 or 2000 SPS in the SDK (ADS1299 hardware up to 16 kSPS)" },
+      { label: "Programmable Gain", value: "1, 2, 4, 6, 8, 12, 24" },
+      { label: "Noise (self-test)", value: "0.47–0.85 µV on all 24 channels" },
+      { label: "Interface", value: "SPI via the Raspberry Pi 40-pin GPIO header" },
+      { label: "Electrode Connectors", value: "2.54 mm headers: J2 (Ref, Bias, E1–E8), J3 (E9–E16), J4 (E17–E24)" },
+      { label: "Board Size", value: "65 × 56 mm, 4 × Ø 2.7 mm mounting holes at 58 × 49 mm" },
+      { label: "Power", value: "5 V via the Raspberry Pi, from a battery (power bank) only" },
+      { label: "Host Platform", value: "Raspberry Pi 3 / 4 / 5" },
+      { label: "Software", value: "Open-source PiEEG-24 Python SDK: driver, self-test, live plot, CSV recording" },
+      { label: "Weight", value: "70 g" },
+      { label: "SKU", value: "PIA40215P" },
+    ],
+    faqs: [
+      {
+        q: "Does PiEEG Server support PiEEG-24?",
+        a: "Not yet. PiEEG-24 has its own Python SDK on GitHub with a driver, self-test, live plot and CSV recording. Stop PiEEG Server before running it, because both use the same GPIO pins.",
+      },
+      {
+        q: "How do I check the board before using electrodes?",
+        a: "Run python3 selftest.py. It reads the ID of all three ADS1299 chips, checks the sample rate, measures the noise on every shorted input and shows the internal test signal on all 24 channels, then saves a report image.",
+      },
+      ...COMMON_STORE_FAQS,
+    ],
   },
   {
     slug: "ironbci",

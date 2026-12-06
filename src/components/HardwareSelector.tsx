@@ -127,6 +127,12 @@ const steps: Record<string, Step> = {
         result: "pieeg-16",
       },
       {
+        label: "24 channels",
+        description: "Denser whole-head coverage on a Raspberry Pi",
+        icon: <Layers className="w-5 h-5" />,
+        result: "pieeg-24",
+      },
+      {
         label: "32 channels",
         description: "Full research-grade coverage",
         icon: <Layers className="w-5 h-5" />,
@@ -245,6 +251,17 @@ const products: Record<string, Product> = {
     gradient: "from-blue-500 to-indigo-600",
     href: "/hardware/pieeg-16",
     purchaseUrl: "https://www.elecrow.com/pieeg-16.html",
+  },
+  "pieeg-24": {
+    id: "pieeg-24",
+    name: "PiEEG-24",
+    tagline: "24-channel Raspberry Pi shield",
+    why: "Three ADS1299 on one Raspberry Pi shield: eight more channels than PiEEG-16 for denser whole-head EEG and motor imagery.",
+    channels: "24 channels",
+    platform: "Raspberry Pi 3/4/5",
+    gradient: "from-blue-600 to-cyan-500",
+    href: "/hardware/pieeg-24",
+    purchaseUrl: "https://www.elecrow.com/pieeg-24.html",
   },
   ironbci: {
     id: "ironbci",

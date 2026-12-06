@@ -20,6 +20,7 @@ const hardwareLinks = [
   { label: "Octopus 16", href: "/hardware/octopus-16" },
   { label: "IronBCI-32", href: "/hardware/ironbci-32" },
   { label: "IronBCI", href: "/hardware/ironbci" },
+  { label: "PiEEG-24", href: "/hardware/pieeg-24" },
   { label: "PiEEG-16", href: "/hardware/pieeg-16" },
   { label: "PiEEG-8", href: "/hardware/pieeg" },
   { label: "ardEEG", href: "/hardware/ardeeg" },

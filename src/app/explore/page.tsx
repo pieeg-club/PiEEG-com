@@ -31,6 +31,7 @@ const sections = [
       { href: "/hardware/octopus-16", label: "Octopus 16", desc: "16-channel wireless ESP32 BCI", Icon: Layers },
       { href: "/hardware/pieeg", label: "PiEEG-8", desc: "Raspberry Pi EEG shield — 8 ch", Icon: Layers },
       { href: "/hardware/pieeg-16", label: "PiEEG-16", desc: "16-channel upgrade", Icon: Layers },
+      { href: "/hardware/pieeg-24", label: "PiEEG-24", desc: "24 channels, 3 × ADS1299", Icon: Layers },
       { href: "/hardware/ironbci", label: "IronBCI", desc: "Wearable BLE BCI", Icon: Layers },
       { href: "/hardware/ironbci-32", label: "IronBCI-32", desc: "Professional 32-channel", Icon: Layers },
       { href: "/hardware/jneeg", label: "JNEEG", desc: "Jetson Nano EEG shield", Icon: Layers },

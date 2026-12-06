@@ -7,11 +7,11 @@ import HeroVideo from "@/components/HeroVideo";
 import HardwareBench from "@/components/home/HardwareBench";
 import WorldMap from "@/components/home/WorldMap";
 import PlatformBench from "@/components/home/PlatformBench";
-import AcademicCustomers from "@/components/home/AcademicCustomers";
 import GithubContributors from "@/components/home/GithubContributors";
 import ResearchReview from "@/components/home/ResearchReview";
 import HtmlBlock from "@/components/home/HtmlBlock";
 import * as xrStories from "@/components/home/blocks/xr-stories";
+import * as academiaBlock from "@/components/home/blocks/academia";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -1097,7 +1097,7 @@ export default function Home() {
       <WorldMap />
       <HardwareBench />
       <PlatformBench />
-      <AcademicCustomers />
+      <HtmlBlock markup={academiaBlock.markup} scripts={academiaBlock.scripts} />
       <HtmlBlock markup={xrStories.markup} scripts={xrStories.scripts} />
       <ResearchReview hidePartners />
       <GithubContributors />

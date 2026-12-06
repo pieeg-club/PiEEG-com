@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiEEG XR — Neural Face Interface</title>
+<meta name="description" content="PiEEG XR replaces the face cushion of your VR headset with 8 dry sensors that read smiles, blinks and focus. Open-source, 24-bit, BLE 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%233ee08f%27/%3E%3C/svg%3E">
+<meta property="og:title" content="PiEEG XR — Neural Face Interface">
+<meta property="og:image" content="assets/img/hero-portrait.webp">
+</head>
+<body>
+
+<nav><div class="wrap">
+<b>PiEEG XR</b>
+<a href="#how">How it works</a><a href="#model">3D model</a><a href="#use">Use cases</a><a href="#specs">Specs</a><a href="#software">Software</a><a href="#proof">Reviews</a><a href="#academic">Academic</a><a href="#rewards">Rewards</a><a href="#docs">Docs &amp; PDFs</a>
+</div></nav>
+
+<!-- HERO -->
+<section class="band"><div class="wrap hero">
+<div>
+<h1>Your avatar finally feels what you feel</h1>
+<p class="lead">PiEEG XR swaps the face cushion of your VR headset for one with 8 dry sensors. It reads smiles, blinks and focus, and sends them to your avatar, game or research software in real time. No cameras, no gel, no wires on your head.</p>
+<div class="stats">
+<div>8 / 16<span>EEG · EMG · EOG channels</span></div>
+<div>24-bit<span>TI ADS1299 front-end</span></div>
+<div>250 SPS<span>~1 µVpp noise</span></div>
+<div>BLE 5<span>wireless, open source</span></div>
+</div>
+<div class="cta">
+<a class="btn" href="https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing">Back on Kickstarter</a>
+<a class="btn ghost" href="#docs">Datasheets</a>
+</div>
+<p class="mute" style="margin-top:14px">Funded beyond goal · campaign ends 31 Dec 2026 · designed in Edinburgh, UK</p>
+</div>
+<figure class="hero-portrait">
+<img src="assets/img/hero-portrait.webp" width="1400" height="933" alt="AI-generated fashion editorial portrait of a smiling woman in a textured ivory blazer wearing a Quest headset with the PiEEG XR module." fetchpriority="high" decoding="async">
+</figure>
+</div></section>
+
+<!-- HOW -->
+<section class="band alt" id="how"><div class="wrap">
+<h2>Swap the cushion, wait a few seconds, play</h2>
+<p class="lead">Companies use VR to train people, but they only see what users do, not how they respond. PiEEG XR adds live data on focus, workload and reactions, captured from the face and brain inside the headset.</p>
+<div class="grid steps" style="margin-top:26px">
+<div class="card"><h3>Put on the headset</h3><p>Sensors rest on the forehead, temples and cheeks. Ready-made for Meta Quest 3 / 3S; a DIY kit adapts to Pico and other headsets.</p></div>
+<div class="card"><h3>Dry contact</h3><p>Flat Ag/AgCl electrodes adapt to your face. No gel, no technician, no cap full of wires.</p></div>
+<div class="card"><h3>All channels green</h3><p>Software checks every sensor automatically. When all 8 turn green, live data starts flowing to your avatar or dataset.</p></div>
+</div>
+<div class="grid" style="margin-top:22px">
+<img class="gif" src="https://i.kickstarter.com/assets/055/875/874/ed6462b706007eb18598725e1ae27be4_original.gif?fit=scale-down" alt="Putting on PiEEG XR and launching the app" loading="lazy">
+<img class="gif" src="https://i.kickstarter.com/assets/055/559/210/9cff70418502694618fc6636ee19461d_original.gif?fit=scale-down" alt="Live signal quality check in PiEEG Server" loading="lazy">
+</div>
+</div></section>
+
+<!-- 3D MODEL -->
+<section class="band" id="model"><div class="wrap two">
+<div>
+<h2>Explore it in 3D</h2>
+<p>Drag to rotate the interactive model from the PiEEG store. Tap <b>Face side</b> to see the 10 electrode positions: 8 active channels plus reference and bias.</p>
+<div class="model">
+<iframe src="https://www.pieeg.com/products/pieeg-xr/3d/pieeg-xr-3d-model.html" title="PiEEG XR interactive 3D model" loading="lazy" allowfullscreen></iframe>
+<a class="fb" href="https://www.pieeg.com/products/pieeg-xr/3d/pieeg-xr-3d-model.html" target="_blank" rel="noopener">Open full screen ↗</a>
+</div>
+<p class="mute" style="margin-top:12px">Printable enclosure (open source): <a href="https://www.thingiverse.com/thing:7392535">Thingiverse #7392535</a></p>
+</div>
+<div>
+<h3>Electrode layout</h3>
+<img src="assets/img/electrode-layout.webp" alt="Technical drawing of the mask showing Ch1–Ch8, Ref and Bias electrode holes with a 15 cm ruler" style="background:#fff">
+<p class="mute" style="margin-top:12px">Ch1–2 and Ch7–8 sit on the temples, Ch3–6 across the forehead, Ref and Bias at centre forehead. 10 holes, 1 mm.</p>
+<div style="display:flex;gap:14px;align-items:center;margin-top:10px">
+<img class="electrode-cutout" src="assets/img/electrodes-cutout.webp" width="400" height="328" alt="Four flat dry Ag/AgCl snap electrodes, isolated on a transparent background" loading="lazy" decoding="async">
+<p class="mute" style="margin:0">Flat dry Ag/AgCl electrodes with snap connectors. Mask and electrodes are replaceable separately.</p>
+</div>
+</div>
+</div></section>
+
+
+<!-- USE CASES -->
+<section class="band alt" id="use"><div class="wrap">
+<h2>Where to use it</h2>
+<p class="lead">The mask sits on the forehead, temples and cheeks: the right place for facial muscles, blinks and frontal brain activity. Pick a use case and try the live demo.</p>
+<div class="use" style="margin-top:26px">
+<div class="ulist" role="tablist" id="ulist"></div>
+<div class="uface human-face">
+<div class="face-heading"><span id="facehead">YOUR EXPRESSION</span><span>8 CHANNELS · LIVE</span></div>
+<div class="face-stage">
+<svg viewBox="0 0 300 300" id="face" role="img" aria-labelledby="face-title face-description">
+<title id="face-title">Interactive electrode activity on a realistic human face</title>
+<desc id="face-description">An AI-generated portrait with illustrative forehead, temple and cheek sensor positions. The circles show simulated channel activity.</desc>
+<image href="assets/img/face.webp" x="0" y="0" width="300" height="300" preserveAspectRatio="xMidYMid meet" />
+<defs><radialGradient id="mg"><stop offset="0" stop-color="#3ee08f" stop-opacity=".75"/><stop offset=".6" stop-color="#3ee08f" stop-opacity=".25"/><stop offset="1" stop-color="#3ee08f" stop-opacity="0"/></radialGradient></defs>
+<g id="els"></g>
+</svg>
+<div class="face-badge" id="facebadge" aria-live="polite">Neutral</div>
+</div>
+<p class="mute" style="margin:0"><b style="color:var(--ink)">Eight channels</b> around the mask pick up forehead, temple and cheek muscles. <b style="color:var(--ink)">REF</b> and <b style="color:var(--ink)">BIAS</b> sit at the top centre.</p>
+<p class="face-note">Illustrative positions · simulated activity · green areas show the muscles each expression uses</p>
+</div>
+<div class="upanel" id="upanel" role="tabpanel"></div>
+</div>
+<p class="mute" style="margin-top:12px">Simulated signal to show the effect. Real recordings are noisier.</p>
+</div></section>
+
+<!-- SPECS -->
+<section class="band alt" id="specs"><div class="wrap">
+<h2>Technical specifications</h2>
+<div class="scroll"><table>
+<thead><tr><th>Spec</th><th>PiEEG XR</th><th>PiEEG XR Academic (XR-16)</th></tr></thead>
+<tbody>
+<tr><td>Channels</td><td>8 active + REF + BIAS (10 dry pads)</td><td>16 active: 8 face + 8 spring-pin sensors on rear strap</td></tr>
+<tr><td>Signals</td><td>Facial sEMG, EOG blinks &amp; gaze, frontal EEG</td><td>Same, plus posterior EEG (O1, O2, Oz, POz, Pz)</td></tr>
+<tr><td>ADC</td><td>TI ADS1299, 24-bit</td><td>Dual daisy-chained ADS1299, 24-bit</td></tr>
+<tr><td>Sample rate</td><td>250 SPS</td><td>250 SPS</td></tr>
+<tr><td>Noise</td><td>1.0 µVpp input-referred</td><td>1.0 µVpp</td></tr>
+<tr><td>MCU / radio</td><td>STM32WB (Cortex-M4 + M0+), BLE 5 “PiEEG XR”</td><td>STM32WB, BLE 5 “PiEEG XR-16”</td></tr>
+<tr><td>Extra sensors</td><td colspan="2">Accelerometer, gyroscope, magnetometer (IronBCI-16 Pro board)</td></tr>
+<tr><td>Power</td><td colspan="2">5 V USB-C from a battery bank or headset battery. Never mains power while worn.</td></tr>
+<tr><td>Headsets</td><td colspan="2">Meta Quest 3, 3S, 2, Pro; Pico; others via DIY kit</td></tr>
+<tr><td>Outputs</td><td colspan="2">VRChat OSC (UDP 9000), LSL, WebXR, Python SDK, Unity, TouchDesigner/Max, CSV export</td></tr>
+<tr><td>Licence</td><td colspan="2">Open-source hardware, firmware and software (MIT). Research &amp; developer kit, not a medical device.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- SOFTWARE -->
+<section class="band" id="software"><div class="wrap two">
+<div>
+<h2>Software that's ready on day one</h2>
+<p><b>BodyPress</b> has passed Meta's review and is on the <a href="https://www.meta.com/en-gb/experiences/bodypress/1271355469389420/">Meta Quest Store</a> (Early Access) and <a href="https://play.google.com/store/apps/details?id=com.bodypress.governorhq">Google Play</a>: EEG Lab, mental Coach for athletes, live Companion and long-term Patterns.</p>
+<p><b>PiEEG Server</b> (<code>pip install "pieeg-server[ironbci]"</code>) records every channel with timestamps, syncs with your VR scene over LSL and exports CSV for Python, MATLAB, EEGLAB or MNE. Open your dashboard at <a href="https://cloud.pieeg.com/lobby">cloud.pieeg.com</a>, including a simulation mode with no device needed.</p>
+<div class="tags"><span>Neural Flight</span><span>Northern Lights</span><span>Neural Wave Space</span><span>Virtual Lab</span><span>MindMap 3D brain</span><span>VRChat OSC Bridge</span><span>Premeditatio Malorum</span></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr">
+<img class="gif" src="https://i.kickstarter.com/assets/055/559/406/f1a5150d219aeea5b84353d1fc2977b8_original.gif?fit=scale-down" alt="PiEEG Server dashboard with live signals" loading="lazy">
+<img class="gif" src="https://i.kickstarter.com/assets/055/876/702/254bf91acaefa5808e957ec43ae1d903_original.gif?fit=scale-down" alt="Brain, face and body signals on one timeline" loading="lazy">
+</div>
+</div></section>
+
+<!-- PROOF -->
+<section class="band alt proof-editorial" id="proof"><div class="wrap">
+<div class="review-intro">
+<div><p class="review-eyebrow">OUTSIDE THE LAB</p><h2>Real people.<br><span>Real experiences.</span></h2></div>
+<p class="lead">Sports research in Madrid. Independent testing in Japan. Immersive wellness in the studio. See what happens when PiEEG XR meets the people using it.</p>
+</div>
+<div class="review-grid">
+<article class="review-story review-featured">
+<figure class="review-media maria-media">
+<img src="assets/img/review-maria.webp" width="405" height="720" alt="María Trapero Ventura at BeFootball, in front of the studio's green wall" loading="lazy" decoding="async" data-source="https://www.pieeg.com/home/testimonials/maria.webp">
+<figcaption>María Trapero Ventura · BeFootball</figcaption>
+</figure>
+<div class="review-copy">
+<div class="review-category"><span>SPORTS RESEARCH</span><span>Madrid, Spain</span></div>
+<blockquote><p>“PiEEG XR is enabling us to gain a deeper insight into our immersive experiences, adding a neurophysiological dimension.”</p></blockquote>
+<p class="review-context">“Although we are still working on methodological optimisation and signal quality control, it is so far proving to be a tool with great potential for sports-related research.”</p>
+<div class="review-person"><b>María Trapero Ventura</b><span>Health &amp; Prevention Specialist, BeFootball</span><small>Fitness coach, Atlético de Madrid · Lecturer, UAX</small></div>
+<div class="review-actions"><a class="review-button" href="https://youtu.be/rqgJboa-lGY"><span class="play-icon" aria-hidden="true"></span>Watch the field test</a><a class="review-text-link" href="https://www.pieeg.com/xr">Read the testimonial</a></div>
+</div>
+</article>
+
+<article class="review-story">
+<a class="review-media review-linked-media" href="https://www.moguravr.com/pieeg-xr-review/" aria-label="Read Mogura VR's independent PiEEG XR hands-on review">
+<img src="assets/img/review-mogura.webp" width="1024" height="768" alt="Mogura VR's original photograph of the PiEEG XR electrode gasket fitted inside a Quest headset" loading="lazy" decoding="async" data-source="https://assets.moguravr.com/uploads/2026/11/ea65ca60a62e1272624151998e58df21-kix.jryrjvluiek7-1024x768.webp">
+<span class="media-label">INDEPENDENT HANDS-ON</span>
+</a>
+<div class="review-copy">
+<div class="review-category"><span>MOGURA VR / MOGULIVE</span><span>Japan</span></div>
+<h3>Putting facial expressions to the test.</h3>
+<p class="review-summary-label">Review summary · translated from Japanese</p>
+<p class="review-summary">Facial movements were mirrored onto a virtual face without a face tracker, including mouth movement. Focus-driven demos worked with some lag. The reviewer saw promise, while noting that accuracy and readiness still need work.</p>
+<div class="review-person"><b>Mogura VR hands-on review</b><span>Yuriika · 10 November 2026</span></div>
+<a class="review-text-link" href="https://www.moguravr.com/pieeg-xr-review/">Read the full review in Japanese</a>
+<small class="review-credit">Original review photography: Mogura VR / MoguLive.</small>
+</div>
+</article>
+
+<article class="review-story">
+<a class="review-media review-linked-media" href="https://youtu.be/jeFVB_sJAzc" aria-label="Watch Alma Digital's PiEEG XR studio session">
+<img src="assets/img/review-alma.webp" width="640" height="480" alt="A participant wearing a Quest headset with PiEEG XR during the Alma Digital studio demonstration" loading="lazy" decoding="async" data-source="https://i.ytimg.com/vi/jeFVB_sJAzc/sddefault.jpg">
+<span class="media-play" aria-hidden="true"><span class="play-icon"></span></span><span class="media-label">IN THE STUDIO</span>
+</a>
+<div class="review-copy">
+<div class="review-category"><span>ALMA DIGITAL</span><span>VR wellness</span></div>
+<h3>An experience that responds to you.</h3>
+<blockquote><p>“PiEEG XR sits inside the headset, takes a minute to put on, and is open enough to plug straight into our own tools. Now the experience can respond to the person's state as it happens, and show them something real about it at the end.”</p></blockquote>
+<div class="review-person"><b>Beltrán Lihn &amp; Vicente Manzano</b><span>Alma Digital · Immersive wellness studio</span></div>
+<div class="review-actions"><a class="review-text-link" href="https://youtu.be/jeFVB_sJAzc">Watch the studio session</a><a class="review-text-link" href="https://www.almadigitalstudio.com/">Visit Alma Digital</a></div>
+<small class="review-credit">Image from the linked PiEEG / Alma Digital demonstration.</small>
+</div>
+</article>
+</div>
+
+<div class="review-watch-heading"><h3>See more real setups</h3><p class="mute">Creators, avatars and VR training.</p></div>
+<div class="vids review-videos">
+<a class="vid" href="https://youtube.com/shorts/u92vKxNw_xg"><div class="th"><img src="assets/img/video-circitz.webp" alt="CircitzGaming testing PiEEG XR with a VR treadmill and full-body equipment at home" loading="lazy" decoding="async"></div><p><b>CircitzGaming's first reaction.</b> A full-body VR setup, now with facial expression sensing.</p></a>
+<a class="vid" href="https://www.youtube.com/watch?v=uKa9QgcLvSA&t=126s"><div class="th"><img src="https://i.ytimg.com/vi/uKa9QgcLvSA/hqdefault.jpg" alt="PiEEG XR demonstration of avatar facial expressions" loading="lazy"></div><p><b>Your expression, on your avatar.</b> See smiles, blinks and mouth movement in VRChat.</p></a>
+<a class="vid" href="https://www.youtube.com/watch?v=IojFDOd-ie4"><div class="th"><img src="https://i.ytimg.com/vi/IojFDOd-ie4/hqdefault.jpg" alt="PiEEG XR VR tennis demonstration" loading="lazy"></div><p><b>VR tennis.</b> Explore focus in the moment before the shot.</p></a>
+</div>
+</div></section>
+
+<!-- ACADEMIC -->
+<section class="band" id="academic"><div class="wrap two">
+<div>
+<h2>PiEEG XR Academic: a portable neuroscience lab</h2>
+<p>Most of what the brain does with what we see happens at the back of the head. The Academic version adds 8 spring-pin sensors on the rear strap, over the visual cortex, for 16 channels in a headset you put on in seconds.</p>
+<div class="tags"><span>Visual attention</span><span>SSVEP</span><span>Alpha rhythms</span><span>Visual ERPs</span><span>LSL sync</span><span>CSV → MNE / EEGLAB</span></div>
+<p style="margin-top:18px">Buying for a university or lab? Order PiEEG XR and XR Academic directly from us, the way your institution needs: <a href="mailto:pieeg@pieeg.com">pieeg@pieeg.com</a></p>
+</div>
+<img class="gif" src="https://i.kickstarter.com/assets/056/022/753/bcab166d35b45b3d10f3fb60019f8501_original.gif?fit=scale-down" alt="PiEEG XR in a training and research session" loading="lazy">
+</div></section>
+
+<!-- REWARDS -->
+<section class="band alt" id="rewards"><div class="wrap">
+<h2>Rewards</h2>
+<div class="grid">
+<div class="card"><div class="price">£250</div><h3>IronBCI-16 Pro board</h3><p>Super Early Bird, 75% off £1,000 retail. 16 ch EEG/EMG/ECG, IMU, BLE 5. Mar 2027.</p></div>
+<div class="card"><div class="price">£400</div><h3>PiEEG XR Kit (DIY)</h3><p>Board, case, 10 Ag/AgCl electrodes, cables and manual to adapt any headset. £540 after campaign.</p></div>
+<div class="card"><div class="price">£499–600</div><h3>Quest 3 / 3S Dev Kit</h3><p>Complete, tested, ready to use. Early Bird £499 for the first 10. £810 after campaign. May 2027.</p></div>
+<div class="card"><div class="price">£3,000</div><h3>XR Academic Research Kit</h3><p>16-channel face + visual-cortex setup for labs. £3,900 after campaign.</p></div>
+</div>
+<p class="mute" style="margin-top:16px">Also: £15 support pledge, £605 XR Cap Kit (16-ch dry EEG) and multi-unit lab bundles. Shipping charged after the campaign; fulfilled by Elecrow via DHL / FedEx. 12-month warranty.</p>
+</div></section>
+
+<!-- DOCS -->
+<section class="band" id="docs"><div class="wrap">
+<h2>Documentation &amp; PDF files</h2>
+<div class="dgrid">
+<div>
+<div class="dp feat"><h3>⤓ Featured Download</h3><ul><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-DS-001_PiEEG-XR_Product_Datasheet.pdf"><i class="pdf">PDF</i><span>PiEEG XR Datasheet<small>PDF | 517.05 kB</small></span></a></li></ul></div>
+<div class="dp" style="margin-top:18px"><h3>More resources</h3><ul>
+<li><a href="https://github.com/pieeg-club/PiEEG_XR_Hardware/blob/main/Docs/PiEEG_XR_Illustrated_Assembly_Guide.pdf"><i class="pdf">PDF</i><span>Illustrated Assembly Guide (DIY kit)<small>PDF | 12 pages · GitHub</small></span></a></li>
+<li><a href="https://doi.org/10.20944/preprints202606.0016.v1"><i class="pdf" style="background:#3b82f6">DOI</i><span>Scientific preprint: WebXR BCI platform<small>Preprints.org · June 2026</small></span></a></li>
+<li><a href="https://docs.pieeg.com/hardware/devices/PiEEG_XR/"><i class="pdf" style="background:#2a9d6a">WEB</i><span>Online docs &amp; DIY kit guide<small>docs.pieeg.com</small></span></a></li>
+<li><a href="https://www.pieeg.com/tutorials/run-pieeg-xr-meta-quest"><i class="pdf" style="background:#2a9d6a">WEB</i><span>Meta Quest setup tutorial<small>pieeg.com</small></span></a></li>
+</ul></div>
+</div>
+<div class="dp"><h3>▤ Technical Documentation</h3><ul><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-DS-001_PiEEG-XR_Product_Datasheet.pdf"><i class="pdf">PDF</i><span>PiEEG XR Product Datasheet<small>PDF | 517.05 kB · 3 pages · XR-DS-001</small></span></a></li><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-MD-002_PiEEG-XR_Mechanical_Assembly_Drawing.pdf"><i class="pdf">PDF</i><span>PiEEG XR Mechanical &amp; Assembly Drawing<small>PDF | 281.45 kB · 4 pages · XR-MD-002</small></span></a></li><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-PCB-003_PiEEG-XR_PCB_Manufacturing_Specification.pdf"><i class="pdf">PDF</i><span>PiEEG XR PCB &amp; Manufacturing Specification<small>PDF | 331.11 kB · 2 pages · XR-PCB-003</small></span></a></li><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-PIN-004_PiEEG-XR_Mask_Electrode_Connector_Guide.pdf"><i class="pdf">PDF</i><span>PiEEG XR Mask, Electrode &amp; Connector Guide<small>PDF | 373.42 kB · 3 pages · XR-PIN-004</small></span></a></li><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-QSG-005_PiEEG-XR_Quick_Start_Safety_Guide.pdf"><i class="pdf">PDF</i><span>PiEEG XR Quick Start &amp; Safety Guide<small>PDF | 385.41 kB · 3 pages · XR-QSG-005</small></span></a></li><li><a href="https://www.pieeg.com/docs/pieeg-xr/XR-SW-006_PiEEG-XR_Bluetooth_Interface_Software_Guide.pdf"><i class="pdf">PDF</i><span>PiEEG XR Bluetooth Interface &amp; Software Guide<small>PDF | 362.49 kB · 3 pages · XR-SW-006</small></span></a></li></ul>
+<a class="dbtn zip" href="https://www.pieeg.com/docs/pieeg-xr/PiEEG-XR_Documentation_Set.zip">⤓ Download all 6 documents <small>ZIP · 1.81 MB</small></a>
+<a class="dbtn gh" href="https://github.com/pieeg-club/PiEEG_XR_Hardware">Firmware, datasets &amp; manuals <small>GitHub</small></a>
+</div>
+</div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="band alt"><div class="wrap two">
+<div>
+<h2>Built in the open</h2>
+<p>PiEEG has shipped open hardware to customers in dozens of countries, with 2,100+ GitHub stars, a 1,000-member Discord, scientific publications, books and Udemy courses on brain-computer interfaces. Kickstarter lets us stay open source instead of building a closed product with locked data.</p>
+</div>
+<div>
+<h3>Risks, honestly</h3>
+<p class="mute">The prototype is tested and ready for production. Component shortages and shipping delays are real in electronics; we manage them with buffer stock, long-standing supplier relationships and our manufacturing partner Elecrow. Backers hear about any delay first. Packaging is plastic-free cardboard, and the mask, electrodes and board are replaceable and reusable.</p>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<a class="btn" href="https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing">Back PiEEG XR</a>
+<p style="margin-top:18px">pieeg@pieeg.com · <a href="https://discord.gg/Exx84C6zJ">Discord</a> · <a href="https://github.com/pieeg-club">GitHub</a> · <a href="https://www.youtube.com/@pieeg">YouTube</a> · <a href="https://www.pieeg.com/xr">pieeg.com/xr</a></p>
+<p>PiEEG XR is a research and developer device, not a medical device. Power only from a 5 V battery bank or the headset battery.</p>
+</div></footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

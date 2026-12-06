@@ -816,6 +816,158 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     faqs: COMMON_STORE_FAQS,
   },
   {
+    slug: "ironbci-16",
+    name: "IronBCI-16",
+    shortName: "IronBCI-16",
+    eyebrow: "16-Channel Wireless BLE 5 BCI",
+    badge: "Kickstarter · 16-Ch",
+    tagline: "16 channels of wireless EEG, EMG, ECG and EOG in a 50 mm stack, straight to your browser over Bluetooth.",
+    headline: "Back IronBCI-16 on Kickstarter",
+    summary:
+      "Two Texas Instruments ADS1299 converters read 16 channels at 24-bit precision, and an STM32WB55 streams them over Bluetooth LE 5. Two stacked 50 mm boards, battery powered, with dry or gel electrodes. Open it in PiEEG Cloud, the JavaScript SDK or Python.",
+    category: "wireless",
+    channelFilter: "16ch",
+    featured: true,
+    channels: "16 channels",
+    platform: "BLE 5 Wireless",
+    signals: ["EEG", "EMG", "ECG", "EOG"],
+    gradient: "from-cyan-500 to-blue-600",
+    accentText: "text-cyan-500",
+    heroImage: "/products/ironbci-16/ironbci16-front-cutout.webp",
+    gallery: [
+      {
+        src: "/products/ironbci-16/ironbci16-3d-thumb.png",
+        model3d: "/products/ironbci-16/3d/ironbci16-3d-board.html",
+        alt: "Interactive 3D model of the IronBCI-16 two-board stack",
+        caption: "Interactive 3D model — drag to rotate, tap Parts to open the stack and see the components",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-main.webp",
+        alt: "IronBCI-16 two-board wireless EEG stack",
+        caption: "IronBCI-16 — two stacked 50 mm boards, 16 channels over Bluetooth LE 5",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-board-overview.webp",
+        alt: "IronBCI-16 board overview: STM32WB55, chip antenna, Micro-USB, SWD, UART, I2C, isolated DC-DC and electrode headers",
+        caption: "What's on the board — STM32WB55 with BLE 5, 2 × ADS1299 underneath",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-key-features.webp",
+        alt: "IronBCI-16 key features: 16 channels, dual ADS1299, 250 SPS, Bluetooth LE 5, 1 µVpp noise, open software",
+        caption: "16 channels, dual ADS1299, 250 SPS, BLE 5, about 1 µVpp noise",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-wireless-data.webp",
+        alt: "Real 16-channel recording of chewing and blinking from IronBCI-16 over Bluetooth",
+        caption: "Real recording over Bluetooth: chewing and blinking on all 16 channels",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-electrodes.webp",
+        alt: "IronBCI-16 electrode connections: E1–E8, BIAS and REF on a 10-pin header, E9–E16 on an 8-pin header",
+        caption: "Electrode headers — E1–E8 + BIAS + REF, E9–E16, with a suggested 10-20 montage",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-dimensions.webp",
+        alt: "IronBCI-16 dimensions: 50 mm round boards, four 3 mm mounting holes",
+        caption: "Compact: Ø 50 mm, four Ø 3 mm mounting holes",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-eyes-open.webp",
+        alt: "Real 16-channel resting EEG recording with eyes open from IronBCI-16",
+        caption: "Real recording: resting EEG, eyes open — dataset on GitHub",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-in-hand.webp",
+        alt: "IronBCI-16 held in the palm of a hand outdoors",
+        caption: "Small enough to sit in your palm — and on a headband or cap",
+      },
+      {
+        src: "/products/ironbci-16/ironbci16-kickstarter-offer.webp",
+        alt: "IronBCI-16 Pro Kickstarter Super Early Bird offer",
+        caption: "IronBCI-16 Pro on Kickstarter — Super Early Bird for the first backers",
+      },
+    ],
+    price: null,
+    priceLabel: "From £250",
+    currency: "GBP",
+    sku: "IRONBCI-16",
+    availability: "Kickstarter",
+    kickstarterUrl: pieegXrKickstarterUrl("store_ironbci_16"),
+    hardwarePath: "/store/ironbci-16#ironbci16-guide",
+    storePath: "/store/ironbci-16",
+    githubUrl: "https://github.com/pieeg-club/IronBCI_16",
+    enclosureLinks: [],
+    keySpecs: [
+      { label: "Channels", value: "16 Channels", sublabel: "+ REF and BIAS" },
+      { label: "Resolution", value: "24-bit ADC", sublabel: "2 × TI ADS1299" },
+      { label: "Wireless", value: "BLE 5", sublabel: "STM32WB55 · 250 SPS" },
+      { label: "Noise", value: "≈ 1 µVpp", sublabel: "Dry or gel electrodes" },
+    ],
+    highlights: [
+      {
+        title: "16 Channels, No Cables",
+        description:
+          "Two ADS1299 chips sample all 16 channels together, and the STM32WB55 sends them over Bluetooth LE 5. The whole system runs from a power bank.",
+      },
+      {
+        title: "Opens in the Browser",
+        description:
+          "Connect from PiEEG Cloud in Chrome or Edge with Web Bluetooth: live view, filters, detectors and CSV recording, nothing to install.",
+      },
+      {
+        title: "Small, Open and Expandable",
+        description:
+          "Two 50 mm boards with UART, I²C and SWD headers, an on-board accelerometer and gyroscope, open firmware and a Python SDK with example datasets.",
+      },
+    ],
+    inTheBox: [
+      { qty: "1×", item: "IronBCI-16 two-board stack", detail: "ADC board (2 × ADS1299) + Bluetooth board (STM32WB55), assembled on standoffs" },
+      { qty: "1×", item: "Open-source firmware, Python SDK and datasets", detail: "github.com/pieeg-club/IronBCI_16" },
+      { qty: "1×", item: "PiEEG Cloud and JavaScript SDK support", detail: "Web Bluetooth, device id ironbci-16" },
+    ],
+    requirements: [
+      "5 V power bank and a Micro-USB cable (battery power only)",
+      "16 dry or gel electrodes with 2.54 mm connectors, plus 2 ear clips for REF and BIAS",
+      "EEG cap or headband",
+      "Chrome or Edge with Bluetooth LE, or Python 3.8+",
+    ],
+    recommendedWith: ["16ch-cap", "ironbci", "pieeg-xr"],
+    fullSpecs: [
+      { label: "Channels", value: "16 single-ended channels + Reference + Bias" },
+      { label: "ADC", value: "2 × TI ADS1299, 24-bit, 250 SPS per channel" },
+      { label: "Input Noise", value: "≈ 1.0 µVpp" },
+      { label: "MCU & Radio", value: "STM32WB55, Bluetooth LE 5, chip antenna" },
+      { label: "Motion Sensor", value: "LSM6DS3 accelerometer + gyroscope" },
+      { label: "Expansion", value: "UART, I²C and SWD headers" },
+      { label: "Power", value: "5 V Micro-USB from a power bank, isolated DC-DC" },
+      { label: "Dimensions", value: "Ø 50 mm, two stacked boards, 4 × Ø 3 mm holes" },
+      { label: "Software", value: "PiEEG Cloud, JavaScript SDK, Python SDK (bleak)" },
+      { label: "Availability", value: "IronBCI-16 Pro reward on the PiEEG XR Kickstarter (Ends 31 Dec)" },
+    ],
+    faqs: [
+      {
+        q: "How do I buy IronBCI-16?",
+        a: "IronBCI-16 is offered as the IronBCI-16 Pro reward in the PiEEG XR Kickstarter campaign. Back the campaign on Kickstarter and choose the IronBCI-16 Pro reward. Super Early Bird pricing is limited to the first backers.",
+      },
+      {
+        q: "What software does it work with?",
+        a: "PiEEG Cloud in Chrome or Edge (Web Bluetooth), the PiEEG JavaScript SDK with device 'ironbci-16', and the Python SDK in the IronBCI_16 GitHub repository for live plots and Excel or CSV recording.",
+      },
+      {
+        q: "How is it powered?",
+        a: "From a 5 V power bank on the Micro-USB socket. Never use a wall charger or a computer USB port while electrodes are on a person.",
+      },
+      {
+        q: "Which electrodes can I use?",
+        a: "Dry or gel electrodes with 2.54 mm connectors: E1–E8 on the 10-pin header with BIAS and REF, E9–E16 on the 8-pin header. Ear clips work well for REF and BIAS.",
+      },
+      {
+        q: "Is it a medical device?",
+        a: "No. IronBCI-16 is for research, education and engineering only, and is not certified for diagnosis or treatment.",
+      },
+    ],
+  },
+  {
     slug: "ironbci-32",
     name: "IronBCI-32",
     shortName: "IronBCI-32",

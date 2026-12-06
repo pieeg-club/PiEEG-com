@@ -59,6 +59,10 @@ export const STORE_EXTRAS: Record<string, StoreExtras> = {
     Docs: dynamic(() => import("@/components/octopus16-enclosure-store/Octopus16EnclosureDocs")),
     Media: dynamic(() => import("@/components/octopus16-enclosure-store/Octopus16EnclosureMedia"), { ssr: false }),
   },
+  "ironbci-16": {
+    Docs: dynamic(() => import("@/components/ironbci16-store/IronBCI16Docs")),
+    Guide: dynamic(() => import("@/components/ironbci16-store/IronBCI16StoreGuide")),
+  },
   ironbci: {
     Docs: dynamic(() => import("@/components/ironbci8-store/IronBCIDocs")),
     Guide: dynamic(() => import("@/components/ironbci8-store/IronBCIStoreGuide")),

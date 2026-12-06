@@ -40,7 +40,8 @@ export function KickstarterTopBar() {
     pathname === "/hardware/pieeg-xr" ||
     pathname === "/hardware/xr-16" ||
     pathname === "/store/pieeg-xr" ||
-    pathname === "/store/xr-16";
+    pathname === "/store/xr-16" ||
+    pathname === "/store/ironbci-16";
 
   return (
     <div

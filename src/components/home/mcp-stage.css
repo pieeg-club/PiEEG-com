@@ -743,3 +743,9 @@
     animation: none !important;
   }
 }
+
+/* Homepage only: no "Get started" steps (the PiEEG Agent page keeps them). */
+.plat-bench .mcp-star #mcp-start,
+.plat-bench .mcp-star a[href="#mcp-start"] {
+  display: none;
+}

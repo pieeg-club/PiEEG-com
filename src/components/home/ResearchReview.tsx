@@ -106,7 +106,8 @@ const accentStyles = {
   },
 } as const;
 
-export default function ResearchReview() {
+/** hidePartners: skip the partner carousel (the homepage shows the XR stories block instead). */
+export default function ResearchReview({ hidePartners = false }: { hidePartners?: boolean } = {}) {
   const [copied, setCopied] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -130,7 +131,7 @@ export default function ResearchReview() {
   }, [activeSlide, goToSlide]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (hidePartners || isPaused) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
@@ -138,7 +139,7 @@ export default function ResearchReview() {
       setActiveSlide((prev) => (prev + 1) % totalSlides);
     }, 7000);
     return () => window.clearInterval(timer);
-  }, [isPaused, totalSlides]);
+  }, [hidePartners, isPaused, totalSlides]);
 
   function handleTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -167,6 +168,7 @@ export default function ResearchReview() {
 
   return (
     <>
+    {!hidePartners && (
     <section
       id="from-partners"
       aria-labelledby="from-partners-title"
@@ -450,6 +452,7 @@ export default function ResearchReview() {
         </div>
       </div>
     </section>
+    )}
 
     <section
       id="research-review"

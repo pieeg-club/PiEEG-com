@@ -15,7 +15,18 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-const COMMUNITY_TABS = [
+type CommunityTab = {
+  id: string;
+  label: string;
+  href: string;
+  Icon: typeof Trophy;
+  badge?: string;
+  matchPrefix?: string;
+  exactMatch?: boolean;
+  external?: boolean;
+};
+
+const COMMUNITY_TABS: CommunityTab[] = [
   {
     id: "discussions",
     label: "Discussions",
@@ -51,9 +62,10 @@ const COMMUNITY_TABS = [
   {
     id: "kaggle",
     label: "Kaggle",
-    href: "https://www.kaggle.com/pieegbiolabplatform/code",
+    href: "/community/kaggle",
     Icon: Database,
-    external: true,
+    badge: "Aura EMG",
+    matchPrefix: "/community/kaggle",
   },
   {
     id: "open-ideas",
@@ -153,26 +165,9 @@ export function CommunitySubNav() {
   return (
     <div className="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-zinc-900/80 backdrop-blur-md">
       <div className="mx-auto max-w-450 px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 py-2.5 min-w-0">
-          {/* Left breadcrumb / label */}
-          <div className="flex items-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap shrink-0">
-            <Link
-              href="/"
-              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              Home
-            </Link>
-            <span className="text-zinc-300 dark:text-zinc-700">/</span>
-            <Link
-              href="/community"
-              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              Community Ecosystem
-            </Link>
-          </div>
-
+        <div className="flex items-center justify-center py-2.5 min-w-0">
           {/* Scrollable sub-navigation pills with edge fades & arrow controls */}
-          <div className="relative flex items-center min-w-0 flex-1 md:justify-end">
+          <div className="relative flex items-center justify-center min-w-0 max-w-full">
             {canScrollLeft && (
               <div className="absolute left-0 inset-y-0 z-10 flex items-center pr-4 bg-linear-to-r from-zinc-50 via-zinc-50/95 to-transparent dark:from-zinc-900 dark:via-zinc-900/95 pointer-events-none">
                 <button
@@ -189,7 +184,7 @@ export function CommunitySubNav() {
             <nav
               ref={navRef}
               aria-label="Community sections"
-              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5 min-w-0 max-w-full scroll-smooth"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5 min-w-0 max-w-full w-fit mx-auto scroll-smooth"
             >
               {COMMUNITY_TABS.map((tab) => {
                 const active = isTabActive(tab);

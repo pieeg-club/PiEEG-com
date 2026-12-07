@@ -11,7 +11,7 @@ import "./octopus-projects.css";
    (date, headline, text, optional image / video / links). Cards and dialogs update automatically.
    ===================================================================== */
 const CURRENT_STAGE = 1;
-const UPDATE_WHEN = "early December 2026"; // when the month-1 progress reports go live
+const UPDATE_WHEN = "28 December 2026"; // when the month-1 progress reports go live
 const CLOSES = ""; // e.g. "31 January 2027"; leave "" until decided
 const LIKES_OPEN = true; // set false to freeze likes and show the final result
 const FINAL = false; // set true when you publish the final results
@@ -715,8 +715,9 @@ export default function OctopusMakerProjects() {
               an Octopus 16 hardware grant for the audacity of their ideas—from
               brain-driven rovers and robotic arms to zero-calibration spellers
               and neural jazz. Explore their builds, cheer them on with a like,
-              and share their work—or pitch your own BCI idea to join the next
-              spotlight cohort.
+              and share their work. Round 2 will run on our new{" "}
+              <b style={{ color: "var(--text)" }}>EasyEXG</b> board—start date
+              coming soon.
             </p>
             <div className="chips3">
               <div>
@@ -725,7 +726,9 @@ export default function OctopusMakerProjects() {
               </div>
               <div>
                 <small>Live Demos</small>
-                <b>{anyProgress ? `${progressCount} of 5 in` : "~1 month"}</b>
+                <b className="nowrap-md">
+                  {anyProgress ? `${progressCount} of 5 in` : "28 December"}
+                </b>
               </div>
               <div>
                 <small>Community Cheers</small>
@@ -736,10 +739,6 @@ export default function OctopusMakerProjects() {
               <a className="pbtn grad" href="#results">
                 <HeartIcon />
                 Cheer the winners
-              </a>
-              <a className="pbtn apply-cta" href="#join">
-                <SparkleIcon />
-                Pitch your project for Round 2
               </a>
               <a className="p-link" href="#standings">
                 Leaderboard
@@ -843,17 +842,17 @@ export default function OctopusMakerProjects() {
               Octopus 16 hardware grant from a global pool of applicants. They
               are turning their concepts into real brain-computer interface
               prototypes right now, with live Month 1 demos arriving{" "}
-              <span>in {UPDATE_WHEN}</span>. Cheer for your favourites, share
+              <span>on {UPDATE_WHEN}</span>. Cheer for your favourites, share
               their cards to boost their visibility, or{" "}
               <a
-                href="#join"
+                href="#notify"
                 style={{
                   color: "var(--accent)",
                   fontWeight: 600,
                   textDecoration: "none",
                 }}
               >
-                pitch your own BCI application to be featured next →
+                get notified when Round 2 with EasyEXG launches →
               </a>
             </p>
           </div>
@@ -987,7 +986,7 @@ export default function OctopusMakerProjects() {
                         <div className="upd">
                           <div className="label">Live Build Status</div>
                           <p>
-                            Hardware shipped &amp; building now · Month 1 demo in{" "}
+                            Hardware shipped &amp; building now · Month 1 demo on{" "}
                             {UPDATE_WHEN}.
                           </p>
                         </div>
@@ -1149,16 +1148,16 @@ export default function OctopusMakerProjects() {
           <section className="block" id="how">
             <div className="sec-head">
               <h2>How the Maker Challenge works</h2>
-              <p>Celebrating bold BCI builders—and opening the door for yours.</p>
+              <p>How Cohort #1 was selected—and what happens next.</p>
             </div>
             <div className="how">
               <div className="panel">
                 <div className="k">1</div>
                 <h3>Pitch &amp; Win Hardware</h3>
                 <p>
-                  Makers pitch their boldest brain-computer interface ideas. The
-                  most exciting applications win a free Octopus 16 board and an
-                  official spot on this showcase page.
+                  Makers pitched their boldest brain-computer interface ideas.
+                  The most exciting applications won a free Octopus 16 board and
+                  an official spot on this showcase page.
                 </p>
               </div>
               <div className="panel">
@@ -1174,7 +1173,7 @@ export default function OctopusMakerProjects() {
                 <div className="k">3</div>
                 <h3>Follow the Live Builds</h3>
                 <p>
-                  In {UPDATE_WHEN}, each winner publishes their Month 1 demo,
+                  On {UPDATE_WHEN}, each winner publishes their Month 1 demo,
                   code, photos and videos right here—followed by the final
                   community showcase.
                 </p>
@@ -1183,8 +1182,8 @@ export default function OctopusMakerProjects() {
             <div className="rules">
               <span>5 selected winners in Cohort #1</span>
               <span>Cheer for as many projects as you want</span>
-              <span>Month 1 demos go live {UPDATE_WHEN}</span>
-              <span>Round 2 &amp; Community Showcase pitches open below</span>
+              <span>Month 1 demos go live on {UPDATE_WHEN}</span>
+              <span>Round 2 with EasyEXG: start date coming soon</span>
             </div>
           </section>
 
@@ -1244,67 +1243,76 @@ export default function OctopusMakerProjects() {
               <div className="panel join-showcase">
                 <div className="badge winner-pill" style={{ marginBottom: 14 }}>
                   <SparkleIcon />
-                  <span>Round 2 &amp; Community Spotlight</span>
+                  <span>Round 2 · Coming soon</span>
                 </div>
-                <h3>Want your BCI build featured here next?</h3>
+                <h3>Round 2 will be built on EasyEXG</h3>
                 <p>
-                  We don&apos;t just ship hardware—we spotlight the builders
-                  pushing open-source neurotech forward. Whether you&apos;re
-                  pitching a bold idea for our next{" "}
-                  <b style={{ color: "var(--text)" }}>free Octopus 16 grant cohort</b>{" "}
-                  or you&apos;ve already built an application with PiEEG that
-                  deserves the stage, we want to highlight your work.
+                  Our next Maker Projects round moves to{" "}
+                  <b style={{ color: "var(--text)" }}>EasyEXG</b>, our new
+                  open-source bio-signal sensor. One small board records muscle
+                  (EMG), heart (ECG), eye movement (EOG) and brain alpha (EEG)
+                  signals, and plugs into any microcontroller ADC: Arduino,
+                  ESP32, STM32 or Raspberry Pi Pico.
+                </p>
+                <p>
+                  <b style={{ color: "var(--text)" }}>
+                    The start date isn&apos;t set yet, and we&apos;re not taking
+                    submissions for Round 2 right now.
+                  </b>{" "}
+                  Subscribe below and we&apos;ll email you as soon as it
+                  launches.
                 </p>
 
                 <ul className="perks-list">
                   <li>
-                    <span className="perk-ic">🏆</span>
+                    <span className="perk-ic">⚡</span>
                     <div>
-                      <b>Official Winner Badge &amp; Showcase Card</b>
+                      <b>4 signals, 1 board</b>
                       <span>
-                        Get your project, engineering write-up, and GitHub /
-                        LinkedIn links featured permanently on this page.
+                        EMG, ECG, EOG and EEG from a single analog front end with
+                        a standard 3-lead electrode cable.
                       </span>
                     </div>
                   </li>
                   <li>
-                    <span className="perk-ic">⚡</span>
+                    <span className="perk-ic">🔌</span>
                     <div>
-                      <b>Free Octopus 16 Hardware Grant</b>
+                      <b>Works with any microcontroller</b>
                       <span>
-                        Selected Cohort #2 makers receive a 16-channel wireless
-                        Octopus 16 board shipped directly to their door.
+                        One analog output, powered from 3.3 V or 5 V: just three
+                        wires to your board.
                       </span>
                     </div>
                   </li>
                   <li>
                     <span className="perk-ic">📣</span>
                     <div>
-                      <b>Global BCI Community Amplification</b>
+                      <b>Showcase &amp; community spotlight</b>
                       <span>
-                        Your demos and breakthroughs are shared across our
-                        community channels, newsletter, and live cheerboard.
+                        Selected Round 2 builds get a showcase card on this page
+                        and are shared across our community channels.
                       </span>
                     </div>
                   </li>
                 </ul>
 
                 <div className="cta">
-                  <a
-                    className="btn solid"
-                    href="mailto:pieeg@pieeg.com?subject=Octopus%2016%20Maker%20Grant%20%2F%20Community%20Spotlight%20Pitch&body=Hi%20PiEEG%20team%2C%0A%0AI%27d%20love%20to%20pitch%20my%20BCI%20application%20for%20the%20Community%20Showcase%20%2F%20next%20Octopus%2016%20Maker%20Cohort!%0A%0A-%20Name%20%26%20Links%20(GitHub%20%2F%20LinkedIn%20%2F%20Website)%3A%20%0A-%20Project%20Title%3A%20%0A-%20One-sentence%20Pitch%3A%20%0A-%20How%20it%20works%20%2F%20Hardware%20used%3A%20"
-                  >
-                    Pitch your BCI project →
+                  <a className="btn solid" href="#notify">
+                    Notify me when Round 2 launches
                   </a>
-                  <Link className="btn" href="/hardware/octopus-16">
-                    Explore Octopus 16
+                  <Link className="btn" href="/store/easyexg">
+                    Explore EasyEXG
                   </Link>
                 </div>
               </div>
-              <div className="panel ph-panel">
+              <div
+                className="panel ph-panel"
+                style={{ background: "#000" }}
+              >
                 <img
-                  src="/community/octopus-challenge/bodyhacker-test.jpg"
-                  alt="Ildar Rakhmatulin holding Octopus 16 BodyHacker units for testing"
+                  src="/products/easyexg/easyexg-photo-1.webp"
+                  alt="EasyEXG bio-signal sensor board by PiEEG"
+                  style={{ objectFit: "contain" }}
                 />
               </div>
             </div>
@@ -1315,9 +1323,8 @@ export default function OctopusMakerProjects() {
                 <div className="label">Stay in the loop</div>
                 <h3>Get notified for the next Maker Projects round</h3>
                 <p>
-                  Want to know when applications open for the next batch of free
-                  Octopus 16 boards, or when Month 1 progress and final results
-                  go live? Subscribe below — we only send updates with your
+                  Want to know when Round 2 with EasyEXG launches, or when Month
+                  1 progress and final results go live? Subscribe below — we only send updates with your
                   explicit consent, and you can unsubscribe at any time.
                 </p>
               </div>
@@ -1336,7 +1343,7 @@ export default function OctopusMakerProjects() {
                     <p>
                       {notifyStatus === "already"
                         ? `We already have ${notifyEmail} registered for Maker Projects & PiEEG updates.`
-                        : `We'll send an email to ${notifyEmail} when Month 1 progress, final results and the next Maker Projects round go live.`}
+                        : `We'll send an email to ${notifyEmail} when Month 1 progress, final results and Round 2 with EasyEXG go live.`}
                     </p>
                   </div>
                 </div>

@@ -182,6 +182,7 @@ const secondaryTools: MegaMenuItem[] = [
   { href: "/news", label: "News", desc: "Updates & announcements", Icon: Newspaper, keywords: "blog articles press releases", pillars: ["research"] },
   { href: "/community/discussions", label: "Discussions", desc: "Technical Q&A forum", Icon: MessageSquare, keywords: "forum questions answers threads", pillars: ["research"] },
   { href: "/community/thingiverse-contest", label: "Thingiverse Contest", desc: "$1k headset challenge", Icon: Trophy, keywords: "thingiverse headset contest 3d print unibciheadset", pillars: ["hardware", "research"] },
+  { href: "/community/kaggle", label: "Kaggle EMG Challenge", desc: "Aura gesture competition", Icon: Trophy, keywords: "kaggle competition aura emg gesture machine learning calibration-free", pillars: ["research", "sdk-xr"] },
   { href: "/live", label: "Monthly Live", desc: "Neurotech stream & Q&A", Icon: Radio, keywords: "livestream youtube webinar talk", pillars: ["research"] },
   { href: "/community/open-ideas", label: "Open Ideas", desc: "16 open neurotech projects", Icon: Lightbulb, keywords: "contribute open source volunteer", pillars: ["research", "sdk-xr"] },
   { href: "/community/hackathons", label: "Hackathons", desc: "Student sponsorship & kits", Icon: Calendar, keywords: "university sponsor hardware grant", pillars: ["research"] },

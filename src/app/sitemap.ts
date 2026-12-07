@@ -22,6 +22,7 @@ const STATIC_ROUTES = [
   'community',
   'community/discussions',
   'community/thingiverse-contest',
+  'community/kaggle',
   'community/open-ideas',
   'community/hackathons',
   'contact',

@@ -2099,3 +2099,10 @@
     font-size: 11px;
   }
 }
+
+/* Keep the "Live Demos" date on one line on wider screens */
+@media (min-width: 768px) {
+  .octopus-maker-page .chips3 .nowrap-md {
+    white-space: nowrap;
+  }
+}

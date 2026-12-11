@@ -1,0 +1,167 @@
+/* Aura EMG store guide. Every rule is scoped to #aura-guide.
+   Same dark look as the IronBCI guides; fonts use the site's next/font Geist variables. */
+#aura-guide{
+  --bg:#050607; --panel:#0c0e12; --raise:#15181d;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+  --text:#eef0f3; --muted:#9aa2ad; --dim:#626973;
+  --accent:#5aa9ff;
+  --sig:#ffae42; --spi:#5aa9ff; --i2c:#2dd4bf; --ble:#b690ff; --pwr:#45dd8b;
+  --font:var(--font-geist-sans),'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:var(--font-geist-mono),'Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  background:var(--bg);color:var(--text);font-family:var(--font);font-size:15.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;padding:72px 0 96px
+}
+#aura-guide *{box-sizing:border-box}
+#aura-guide a{color:var(--accent);text-decoration:none}
+#aura-guide a:hover{text-decoration:underline}
+#aura-guide button{font:inherit;color:inherit}
+#aura-guide :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#aura-guide code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+#aura-guide .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+#aura-guide section{scroll-margin-top:90px}
+#aura-guide > .wrap > section{margin-bottom:96px}
+#aura-guide .ag-kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+#aura-guide .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:28px}
+#aura-guide .sec-head h2{font-size:clamp(38px,5vw,64px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0}
+#aura-guide .sec-head p{color:var(--muted);margin:0;max-width:52ch;font-size:16.5px}
+#aura-guide .ag-small{color:var(--muted);font-size:13px;margin:14px 0 0}
+
+/* ── schematic ── */
+#aura-guide .ag-sch{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+#aura-guide .ag-sch-svg{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;align-items:center;min-width:0}
+#aura-guide .aura-sch{width:100%;height:auto;display:block;font-family:var(--font)}
+#aura-guide .aura-sch .grp{fill:rgba(90,169,255,.035);stroke:rgba(90,169,255,.35);stroke-dasharray:6 5}
+#aura-guide .aura-sch .gl{font-size:11px;font-weight:800;letter-spacing:.1em;fill:#7fb2ff}
+#aura-guide .aura-sch .blk{cursor:pointer;outline:none}
+#aura-guide .aura-sch .blk rect{fill:var(--raise);stroke:var(--line2);stroke-width:1.4;transition:stroke .2s,fill .2s}
+#aura-guide .aura-sch .blk:hover rect,#aura-guide .aura-sch .blk:focus-visible rect{stroke:rgba(255,255,255,.45)}
+#aura-guide .aura-sch .bt{font-size:15px;font-weight:800;fill:var(--text)}
+#aura-guide .aura-sch .bs{font-size:12px;fill:var(--muted)}
+#aura-guide .aura-sch .w{fill:none;stroke-width:2.4;marker-end:url(#ah)}
+#aura-guide .aura-sch .ahm{fill:#8a93a0}
+#aura-guide .aura-sch .sig{stroke:var(--sig);fill:var(--sig)}
+#aura-guide .aura-sch .spi{stroke:var(--spi);fill:var(--spi)}
+#aura-guide .aura-sch .i2c{stroke:var(--i2c);fill:var(--i2c)}
+#aura-guide .aura-sch .ble{stroke:var(--ble);fill:var(--ble)}
+#aura-guide .aura-sch .pwr{stroke:var(--pwr);fill:var(--pwr)}
+#aura-guide .aura-sch path.w{fill:none}
+#aura-guide .aura-sch .wl{font-size:11px;font-weight:700;stroke:none}
+#aura-guide .aura-sch .note{font-size:11px;fill:var(--dim)}
+#aura-guide .sel-band [data-k=band] rect,#aura-guide .sel-cable [data-k=cable] rect,#aura-guide .sel-adc [data-k=adc] rect,
+#aura-guide .sel-ble [data-k=ble] rect,#aura-guide .sel-imu [data-k=imu] rect,#aura-guide .sel-pwr [data-k=pwr] rect,
+#aura-guide .sel-bat [data-k=bat] rect,#aura-guide .sel-host [data-k=host] rect{stroke:var(--accent);stroke-width:2.4;fill:#14202f}
+#aura-guide .ag-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column}
+#aura-guide .ag-panel-img{background:radial-gradient(ellipse at 50% 45%,#1b222c 0%,#0c0e12 70%);border-radius:14px;display:flex;align-items:center;justify-content:center;height:210px;margin-bottom:16px;padding:12px}
+#aura-guide .ag-panel-img img{max-height:100%;max-width:100%;object-fit:contain}
+#aura-guide .ag-panel h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+#aura-guide .ag-panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+#aura-guide .ag-panel li{margin:5px 0}
+#aura-guide .ag-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#aura-guide .ag-links a{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
+#aura-guide .ag-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:13px;color:var(--muted)}
+#aura-guide .ag-legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:currentColor}
+#aura-guide .ag-legend .sig::before{background:var(--sig)}#aura-guide .ag-legend .spi::before{background:var(--spi)}
+#aura-guide .ag-legend .i2c::before{background:var(--i2c)}#aura-guide .ag-legend .ble::before{background:var(--ble)}
+#aura-guide .ag-legend .pwr::before{background:var(--pwr)}
+
+/* ── wiring ── */
+#aura-guide .ag-wire{display:grid;grid-template-columns:220px 260px minmax(0,1fr);gap:18px;align-items:start}
+#aura-guide .ag-band{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px}
+#aura-guide .ag-band-body{fill:#15171b;stroke:var(--line2)}
+#aura-guide .ag-band-cap{font-size:10px;font-weight:800;letter-spacing:.14em;fill:var(--dim)}
+#aura-guide .ag-ct{cursor:pointer;outline:none}
+#aura-guide .ag-ct-ring{fill:#262a31;stroke:#3a404a;stroke-width:2;transition:all .2s}
+#aura-guide .ag-ct-snap{fill:#b9c0ca}
+#aura-guide .ag-ct-t{font-size:11px;font-weight:800;fill:var(--muted)}
+#aura-guide .ag-ref .ag-ct-ring,#aura-guide .ag-bias .ag-ct-ring{stroke:#2dd4bf}
+#aura-guide .ag-ct.on .ag-ct-ring{stroke:var(--sig);stroke-width:3.5;fill:#3a2a12}
+#aura-guide .ag-ct.on .ag-ct-t{fill:var(--text)}
+#aura-guide .ag-j33{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px}
+#aura-guide .ag-j33-h{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:2px 4px 8px}
+#aura-guide .ag-pin{display:flex;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:10px;padding:6px 10px;cursor:pointer;text-align:left}
+#aura-guide .ag-pin b{width:38px;font-family:var(--mono);font-size:13px}
+#aura-guide .ag-pin span:last-child{color:var(--muted);font-size:13px}
+#aura-guide .ag-pin-dot{width:12px;height:12px;border-radius:3px;background:#c9a24a;box-shadow:inset 0 0 0 2px #7a5e22;flex:none}
+#aura-guide .ag-pin.ref b,#aura-guide .ag-pin.bias b{color:#2dd4bf}
+#aura-guide .ag-pin:hover{background:rgba(255,255,255,.03)}
+#aura-guide .ag-pin.on{border-color:var(--sig);background:rgba(255,174,66,.08)}
+#aura-guide .ag-wire-info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+#aura-guide .ag-wire-info h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+#aura-guide .ag-wire-info p{color:var(--muted);margin:0 0 18px;min-height:3em}
+#aura-guide .ag-wire-info h4{margin:0 0 6px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#aura-guide .ag-wire-info ul{margin:0;padding-left:18px;font-size:14.5px}
+#aura-guide .ag-wire-info li{margin:5px 0}
+
+/* ── packet ── */
+#aura-guide .ag-pk{display:flex;gap:3px;height:58px}
+#aura-guide .ag-pk-f{flex-basis:0;border:0;border-radius:10px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 7px;font-family:var(--mono);font-size:11.5px;font-weight:700;color:#06080b;opacity:.78;transition:opacity .15s,transform .15s;min-width:0}
+#aura-guide .ag-pk-f span{white-space:nowrap;overflow:hidden}
+#aura-guide .ag-pk-f.imu{background:var(--i2c)}
+#aura-guide .ag-pk-f.emg{background:var(--sig)}
+#aura-guide .ag-pk-f.emg2{background:#ffc778}
+#aura-guide .ag-pk-f:hover,#aura-guide .ag-pk-f.on{opacity:1;transform:translateY(-3px)}
+#aura-guide .ag-pk-f.on{box-shadow:0 0 0 2px var(--text)}
+#aura-guide .ag-pk-read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;align-items:center}
+#aura-guide .ag-pk-read b{display:block;font-size:19px;letter-spacing:-.01em}
+#aura-guide .ag-pk-read span{color:var(--muted);font-size:14px}
+#aura-guide pre{max-width:100%;margin:0;background:#000;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:12.5px/1.55 var(--mono);color:#dfe6ef;overflow-x:auto;white-space:pre}
+
+/* ── steps ── */
+#aura-guide .ag-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+#aura-guide .ag-step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+#aura-guide .ag-step .num{width:44px;height:44px;border-radius:50%;background:var(--raise);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#aura-guide .ag-step-b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;min-width:0}
+#aura-guide .ag-step-b > *{min-width:0}
+#aura-guide .ag-step h3{margin:6px 0 8px;font-size:22px;letter-spacing:-.02em}
+#aura-guide .ag-step p{color:var(--muted);margin:0 0 12px}
+#aura-guide .ag-progress{font-weight:700;color:var(--pwr) !important}
+#aura-guide .ag-tick{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#aura-guide .ag-tick label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+#aura-guide .ag-tick input{accent-color:var(--pwr);margin-top:4px}
+#aura-guide .ag-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#aura-guide .ag-imgs.one{grid-template-columns:1fr}
+#aura-guide .ag-imgs img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;max-height:300px;object-fit:contain}
+#aura-guide .ag-imgs img.light{background:#fff}
+#aura-guide .ag-warn{background:rgba(255,90,116,.08);border:1px solid rgba(255,90,116,.35);border-radius:12px;padding:12px 14px;font-size:14px;color:#ffd0d8}
+#aura-guide .ag-warn b{color:#ff8a9e}
+#aura-guide .ag-note{background:rgba(90,169,255,.07);border:1px solid rgba(90,169,255,.25);border-radius:12px;padding:12px 14px;font-size:14px;color:#cfe3ff;align-self:center}
+#aura-guide .ag-table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 0}
+#aura-guide .ag-table th,#aura-guide .ag-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+#aura-guide .ag-table th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+#aura-guide .ag-table td.ok{color:var(--pwr);font-weight:800}
+#aura-guide .ag-table td.off{color:#ff8a9e;font-weight:800}
+#aura-guide .led{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+#aura-guide .led.o{background:#fb923c;box-shadow:0 0 8px #fb923c}
+#aura-guide .led.b{background:#60a5fa;box-shadow:0 0 8px #60a5fa}
+#aura-guide .ag-opts{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+#aura-guide .ag-opts li{margin:5px 0}
+#aura-guide .ag-code{font-size:12px}
+
+/* ── safety ── */
+#aura-guide .ag-safety{background:rgba(255,174,66,.06);border:1px solid rgba(255,174,66,.3);border-radius:20px;padding:22px 24px}
+#aura-guide .ag-safety h3{margin:0 0 8px;font-size:20px;color:var(--sig)}
+#aura-guide .ag-safety p{margin:0;color:#e9dcc7}
+
+@media (max-width:1024px){
+  #aura-guide .sec-head{grid-template-columns:minmax(0,1fr);gap:12px}
+  #aura-guide .ag-sch{grid-template-columns:minmax(0,1fr)}
+  #aura-guide .ag-wire{grid-template-columns:200px minmax(0,1fr)}
+  #aura-guide .ag-wire-info{grid-column:1 / -1}
+  #aura-guide .ag-step-b{grid-template-columns:minmax(0,1fr)}
+  #aura-guide .ag-pk-read{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  #aura-guide{padding:48px 0 64px}
+  #aura-guide .wrap{padding:0 16px}
+  #aura-guide .ag-sch-svg{overflow-x:auto;padding:10px}
+  #aura-guide .ag-sch-svg .aura-sch{min-width:640px}
+  #aura-guide .ag-wire{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  #aura-guide .ag-step{grid-template-columns:minmax(0,1fr);padding:18px}
+  #aura-guide .ag-pk{height:48px}
+  #aura-guide .ag-pk-f{font-size:9.5px}
+  #aura-guide .ag-pk-f.imu span{display:none}
+  #aura-guide .ag-pin{padding:6px 8px;gap:8px}
+  #aura-guide .ag-pin span:last-child{font-size:11.5px;white-space:nowrap}
+  #aura-guide .ag-pin b{width:30px}
+  #aura-guide .ag-j33{padding:10px}
+}

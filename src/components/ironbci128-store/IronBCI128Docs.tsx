@@ -13,9 +13,11 @@ const DOCS = [
   { file: "IRB128-DS-001_IronBCI-128_Preliminary_Product_Datasheet.pdf", name: "IronBCI-128 Preliminary Datasheet", size: "770.83 kB", pages: 2, code: "IRB128-DS-001" },
   { file: "IRB128-MD-002_IronBCI-128_Mechanical_Dimensional_Drawing.pdf", name: "IronBCI-128 Mechanical & Dimensional Drawing", size: "106.68 kB", pages: 2, code: "IRB128-MD-002" },
   { file: "IRB128-PCB-003_IronBCI-128_PCB_Technical_Information.pdf", name: "IronBCI-128 PCB Technical Information", size: "1.61 MB", pages: 3, code: "IRB128-PCB-003" },
+  { file: "IRB128-PIN-004_IronBCI-128_Connector_Pinout_Electrode_Guide.pdf", name: "IronBCI-128 Connector Pinout & Electrode Guide", size: "3.38 MB", pages: 7, code: "IRB128-PIN-004" },
+  { file: "IRB128-QSG-005_IronBCI-128_Quick_Start_Power_Service_Guide.pdf", name: "IronBCI-128 Quick Start, Power & Service Guide", size: "2.35 MB", pages: 5, code: "IRB128-QSG-005" },
 ];
 
-const ZIP = { file: "IronBCI-128_Preliminary_Documentation_Set.zip", size: "2.01 MB" };
+const ZIP = { file: "IronBCI-128_Preliminary_Documentation_Set.zip", size: "6.37 MB" };
 
 // "Request Information" opens an email to PiEEG with the subject and a short template filled in.
 const REQUEST_MAILTO = `mailto:pieeg@pieeg.com?subject=${encodeURIComponent("IronBCI-128 information request")}&body=${encodeURIComponent(

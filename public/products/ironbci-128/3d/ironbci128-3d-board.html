@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IronBCI-128 — Interactive 3D Board</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:#1b2230;
+    background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#eef1f6 60%,#dfe5ee 100%)}
+  #c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  #c:active{cursor:grabbing}
+  .hud,.hint{display:none}
+  .bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-wrap:nowrap;justify-content:center;gap:2px;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border:1px solid #dde2ea;border-radius:14px;padding:4px;box-shadow:0 6px 24px rgba(20,30,50,.08);max-width:calc(100% - 24px)}
+  .bar button{border:0;background:transparent;font:600 12px/1 inherit;font-family:inherit;color:#334;padding:7px 9px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .bar button:hover{background:#eef1f6}
+  .bar button.on{background:#1b2230;color:#fff}
+  .bar i{width:1px;background:#dde2ea;margin:4px 2px}
+  #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;color:#6b7585;transition:opacity .4s}
+  #load.done{opacity:0;pointer-events:none}
+  @media (max-width:520px){[data-v=front],[data-v=side]{display:none}.bar button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive 3D model of the IronBCI-128 board"></canvas>
+<div id="load">Loading 3D model…</div>
+<div class="hud"><h1>IronBCI-128</h1><p>128-channel EEG / BCI board · 3D model</p></div>
+<div class="bar" id="bar">
+  <button data-v="iso" class="on">3D</button>
+  <button data-v="top">Top</button>
+  <button data-v="bottom">Bottom</button>
+  <button data-v="front">Front</button>
+  <button data-v="side">Side</button>
+  <i></i>
+  <button data-t="spin">Spin</button>
+  <button data-t="parts" class="on">Parts</button>
+</div>
+<div class="hint">Drag to rotate · Scroll / pinch to zoom<br>Right-drag or two fingers to pan</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+
+/* ---------- board constants (mm, from Gerber Edge_Cuts / drill files) ---------- */
+if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+const T = 1.6, HT = T/2;                       // board thickness
+const OUT = [[-35,14.5],[-35,-14.5],[-14.5,-35],[14.5,-35],[35,-14.5],[35,14.5],[14.5,35],[-14.5,35]];
+const HOLES = [[-29.845,15.24],[-29.845,-15.24],[-15.24,29.845],[-15.24,-29.845],[15.24,29.845],[29.845,15.24]]; // Ø3.2 NPTH
+const HOLE_R = 1.6;
+
+/* coordinates measured on the Gerber renders (2048 px texture shown at 1932 px) */
+const K = 70/1932;
+function P(dx, dy, bottom=false){ let bx = dx*K-35, by = 35-dy*K; if(bottom) bx = -bx; return [bx, by]; }
+function ang(ddx, ddy, bottom=false){ return Math.atan2(-ddy, bottom ? -ddx : ddx); } // display-direction → board angle
+
+/* ---------- renderer / scene ---------- */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.minDistance = 60; controls.maxDistance = 420;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9c2de, 1.35));
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(35, 170, 55); key.castShadow = true;
+key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:400});
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xd9ccff, 1.6); rim.position.set(-60,-150,-40); scene.add(rim);
+const under = new THREE.DirectionalLight(0xffffff, 1.2); under.position.set(50,-160,60); scene.add(under);
+
+/* soft ground shadow */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.ShadowMaterial({opacity:.07}));
+ground.rotation.x = -Math.PI/2; ground.position.y = -16; ground.receiveShadow = true; scene.add(ground);
+
+const board = new THREE.Group(); scene.add(board);
+
+/* ---------- PCB body ---------- */
+function outlineShape(){
+  const s = new THREE.Shape(); OUT.forEach(([x,y],i)=> i? s.lineTo(x,y) : s.moveTo(x,y)); s.closePath();
+  HOLES.forEach(([x,y])=>{ const h=new THREE.Path(); h.absarc(x,y,HOLE_R,0,Math.PI*2,true); s.holes.push(h); });
+  return s;
+}
+function faceGeo(mirrorU){
+  const g = new THREE.ShapeGeometry(outlineShape(), 24);
+  const p = g.attributes.position, uv = g.attributes.uv;
+  for(let i=0;i<p.count;i++){ const u=(p.getX(i)+35)/70, v=(p.getY(i)+35)/70; uv.setXY(i, mirrorU?1-u:u, v); }
+  g.rotateX(-Math.PI/2); return g;            // board y → world -z
+}
+const edgeGeo = new THREE.ExtrudeGeometry(outlineShape(), {depth:T-0.06, bevelEnabled:false, curveSegments:24});
+edgeGeo.rotateX(-Math.PI/2); edgeGeo.translate(0,-HT+0.03,0);
+const edge = new THREE.Mesh(edgeGeo, new THREE.MeshStandardMaterial({color:0x3a1c5c, roughness:.7}));
+edge.castShadow = true; edge.receiveShadow = true; board.add(edge);
+
+const loader = new THREE.TextureLoader();
+function loadTex(url){ return new Promise((res,rej)=> loader.load(url, t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); res(t); }, undefined, rej)); }
+
+/* ---------- component helpers ---------- */
+const M = {
+  ic:   new THREE.MeshStandardMaterial({color:0x1c1b21, roughness:.55, metalness:.05}),
+  qfn:  new THREE.MeshStandardMaterial({color:0x2b2a31, roughness:.5}),
+  plas: new THREE.MeshStandardMaterial({color:0x141417, roughness:.65}),
+  gold: new THREE.MeshStandardMaterial({color:0xe2c27a, roughness:.28, metalness:1}),
+  tin:  new THREE.MeshStandardMaterial({color:0xcfd2d6, roughness:.3, metalness:1}),
+  lead: new THREE.MeshStandardMaterial({color:0xb9bcc2, roughness:.35, metalness:.9}),
+  oscB: new THREE.MeshStandardMaterial({color:0xe9e2cf, roughness:.6}),
+  ferr: new THREE.MeshStandardMaterial({color:0x2a2a2a, roughness:.8}),
+};
+const topParts = new THREE.Group(), botParts = new THREE.Group();
+topParts.position.y = HT; botParts.position.y = -HT; botParts.scale.y = -1;   // mirrored so "up" = away from board
+board.add(topParts, botParts);
+
+function place(obj, [x,y], rot=0, side=topParts){
+  obj.position.x = x; obj.position.z = -y; obj.rotation.y = rot;
+  obj.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } if(o.name==='label' && side===botParts) o.scale.x*=-1; });
+  side.add(obj); return obj;
+}
+function box(w,h,d,mat,y=h/2){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.y=y; return m; }
+function labelTex(lines, w=512, h=384, fg='#d8d8dc', bg='#1c1b21'){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+  g.fillStyle=bg; g.fillRect(0,0,w,h); g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle';
+  let fs=h/(lines.length+2); g.font=`600 ${fs}px ui-monospace,Menlo,Consolas,monospace`;
+  const mw=Math.max(...lines.map(l=>g.measureText(l).width)); if(mw>w*.86){ fs*=w*.86/mw; g.font=`600 ${fs}px ui-monospace,Menlo,Consolas,monospace`; }
+  lines.forEach((l,i)=> g.fillText(l, w/2, h/2+(i-(lines.length-1)/2)*fs*1.2));
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+}
+function chip(w,d,h,mat,label){
+  const g=new THREE.Group(); const b=box(w,h,d,mat); g.add(b);
+  if(label){ const t=new THREE.Mesh(new THREE.PlaneGeometry(w*.92,d*.92), new THREE.MeshStandardMaterial({map:labelTex(label),roughness:.6}));
+    t.rotation.x=-Math.PI/2; t.rotation.z = w<d ? Math.PI/2 : 0; if(w<d) t.scale.set(d/w,w/d,1); t.position.y=h+0.01; t.name='label'; g.add(t); }
+  return g;
+}
+/* gull-wing leads along both long sides (SOIC / LQFP) */
+function leads(g, n, pitch, along, span, h, sides){
+  const geo = new THREE.BoxGeometry(0.32,0.18,1.0);
+  const inst = new THREE.InstancedMesh(geo, M.lead, n*sides.length); let k=0; const o=new THREE.Object3D();
+  sides.forEach(s=>{ for(let i=0;i<n;i++){ const t=(i-(n-1)/2)*pitch;
+    if(s==='x+'||s==='x-'){ o.position.set(s==='x+'?span:-span, h, t); o.rotation.set(0,Math.PI/2,0); }
+    else { o.position.set(t, h, s==='z+'?span:-span); o.rotation.set(0,0,0); }
+    o.updateMatrix(); inst.setMatrixAt(k++, o.matrix); } });
+  g.add(inst);
+}
+function soic16w(label){ const g=chip(10.3,7.5,2.35,M.ic,label); leads(g,8,1.27,'x',4.4,0.25,['z+','z-']);
+  g.children[1] && (g.children[1].rotation.z=0); return g; }
+function lqfp144(label){ const g=chip(20,20,1.4,M.ic,label); leads(g,36,0.5,'x',10.5,0.2,['x+','x-','z+','z-']); return g; }
+
+/* pin header: rows×cols, pitch, vertical male pins */
+function header(cols, rows, pitch, bodyH, pinUp, female=false){
+  const g=new THREE.Group(); const L=cols*pitch, W=rows*pitch;
+  g.add(box(L, bodyH, W, M.plas));
+  if(female){
+    const hole=new THREE.MeshStandardMaterial({color:0x050505,roughness:1});
+    const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(pitch*.45,.02,pitch*.45),hole,cols*rows); const o=new THREE.Object3D(); let k=0;
+    for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){ o.position.set((c-(cols-1)/2)*pitch, bodyH+.01, (r-(rows-1)/2)*pitch); o.updateMatrix(); inst.setMatrixAt(k++,o.matrix); }
+    g.add(inst); return g;
+  }
+  const s = pitch<2 ? 0.4 : 0.64;
+  const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(s,pinUp,s), M.gold, cols*rows); const o=new THREE.Object3D(); let k=0;
+  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){ o.position.set((c-(cols-1)/2)*pitch, bodyH+pinUp/2-0.6, (r-(rows-1)/2)*pitch); o.updateMatrix(); inst.setMatrixAt(k++,o.matrix); }
+  g.add(inst); return g;
+}
+/* right-angle header: pins stick out along local +X, rows stacked in height */
+function raHeader(cols, levels, pitch=2.54, out=6.5){
+  const g=new THREE.Group(); const L=cols*pitch, H=levels*pitch;
+  g.add(box(2.5, H, L, M.plas));
+  const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(out+2.5,.64,.64), M.gold, cols*levels); const o=new THREE.Object3D(); let k=0;
+  for(let c=0;c<cols;c++)for(let l=0;l<levels;l++){ o.position.set((out)/2, pitch*(l+.5), (c-(cols-1)/2)*pitch); o.updateMatrix(); inst.setMatrixAt(k++,o.matrix); }
+  g.add(inst); return g;
+}
+function microUSB(){ // opening faces local +X
+  const g=new THREE.Group(); g.add(box(5.0,2.6,7.6,M.tin));
+  const mouth=box(.2,1.6,6.2,new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:1}),1.3); mouth.position.x=2.52; g.add(mouth); return g;
+}
+function tact(){ const g=new THREE.Group(); g.add(box(3.6,3.5,6.0,M.tin)); const b=box(1.2,1.2,2.6,M.plas,1.75); b.position.x=2.3; g.add(b); return g; }
+
+/* ---------- TOP side (Gerber F.*) ---------- */
+const hdr2x20 = [[965,125,0],[965,1805,0],[125,965,90],[1807,965,90]];
+hdr2x20.forEach(([x,y,r])=>{ place(header(20,2,1.27,1.5,4.2), P(x,y), r*Math.PI/180); });
+const qfnTop=[[825,335],[1105,335],[335,825],[335,1105],[1595,825],[1595,1105],[825,1595],[1105,1595]];
+qfnTop.forEach(([x,y])=> place(chip(5,5,0.8,M.qfn,['ADS131','M08']), P(x,y)));
+place(soic16w(['ADuM1402']), P(500,510), ang(1,-1));                          // U16 digital isolator
+{ const o=new THREE.Group(); o.add(box(5.2,1.5,7.2,M.oscB)); o.add(box(4.6,.1,6.6,M.tin,1.55)); place(o,P(965,965)); } // U7 oscillator
+place(header(4,2,1.27,4.4,0,true), P(503,965), Math.PI/2);                       // J303
+place(header(4,2,1.27,4.4,0,true), P(1428,965), Math.PI/2);                      // J301 ear clips
+place(header(4,2,1.27,4.4,0,true), P(965,1425), 0);                              // J302
+place(microUSB(), P(1600,330), ang(1,-1));                                       // J103 power USB
+[[1482,218],[1712,448],[448,1712],[218,1483]].forEach(([x,y])=> place(header(2,1,2.54,2.5,6),P(x,y),ang(1,-1)));  // 2-pin vertical
+place(raHeader(2,2), P(1787,1403), ang(1,1));                                    // J1
+place(raHeader(2,2), P(1407,1785), ang(1,1));                                    // J2
+place(raHeader(6,2), P(335,335), ang(-1,-1));                                    // J81 / J84
+place(tact(), P(1530,1705), ang(1,1)); place(tact(), P(1695,1540), ang(1,1));    // SW1 / SW2
+place(chip(3,2.5,.85,M.qfn), P(1490,1500), ang(1,-1));                           // U1 IMU
+place(chip(2.9,1.6,1.1,M.ic), P(1245,1260), ang(1,-1));                          // U22
+place(chip(2.9,1.6,1.1,M.ic), P(1265,650), ang(1,1));                            // U6
+place(chip(2.9,2.8,1.0,M.ic), P(965,505));                                       // U2
+place(chip(3.2,2.5,.8,M.tin), P(725,1190), ang(1,-1));                           // Y1
+place(chip(3.2,2.5,.8,M.tin), P(625,1290), ang(1,-1));                           // Y2
+
+/* ---------- BOTTOM side (Gerber B.*, mirrored render) ---------- */
+hdr2x20.forEach(([x,y,r])=>{ place(header(20,2,1.27,1.5,4.2), P(x,y,true), r*Math.PI/180, botParts); });
+qfnTop.forEach(([x,y])=> place(chip(5,5,0.8,M.qfn,['ADS131','M08']), P(x,y,true), 0, botParts));
+place(lqfp144(['STM32H743','ZIT6']), P(965,965,true), ang(1,1,true), botParts); // MCU
+{ const t=new THREE.Group(); t.add(box(9,5.2,9,M.ferr)); place(t,P(510,510,true),ang(1,1,true),botParts); }  // T1 transformer
+{ const sd=new THREE.Group(); sd.add(box(11.5,1.8,12,M.tin)); place(sd,P(1420,500,true),ang(1,-1,true),botParts); } // microSD
+place(soic16w(), P(1420,1420,true), ang(1,1,true), botParts);       // USB isolator
+place(soic16w(), P(470,1450,true), ang(1,-1,true), botParts);
+place(microUSB(), P(1600,1600,true), ang(1,1,true), botParts);                   // J99 data USB
+place(chip(6.5,3.5,1.6,M.ic), P(360,370,true), ang(1,1,true), botParts);         // U19
+place(chip(2.9,1.6,1.1,M.ic), P(655,1255,true), ang(1,-1,true), botParts);       // U8/U18
+
+/* ---------- load textures, then show ---------- */
+Promise.all([loadTex('tex/ironbci128-top.webp'), loadTex('tex/ironbci128-bottom.webp')]).then(([tTop,tBot])=>{
+  const mk = (map, back)=> new THREE.MeshStandardMaterial({map, roughness:.45, metalness:.08, transparent:false, alphaTest:.5, side: back?THREE.BackSide:THREE.FrontSide});
+  const top = new THREE.Mesh(faceGeo(false), mk(tTop,false)); top.position.y = HT+0.001; top.receiveShadow = true;
+  const bot = new THREE.Mesh(faceGeo(true),  mk(tBot,true));  bot.position.y = -HT-0.001; bot.receiveShadow = true;
+  board.add(top, bot);
+  document.getElementById('load').classList.add('done');
+  window.__ready = true;
+}).catch(e=>{ document.getElementById('load').textContent='Could not load board textures ('+e.message+')'; });
+
+/* ---------- views ---------- */
+const VIEWS = { iso:[78,88,104], top:[0,190,0.001], bottom:[0,-190,0.001], front:[0,22,185], side:[185,22,0] };
+let anim=null;
+function go(v, instant=false){
+  const to=new THREE.Vector3(...VIEWS[v]);
+  if(v==='bottom') camera.up.set(0,0,-1); else if(v==='top') camera.up.set(0,0,-1); else camera.up.set(0,1,0);
+  if(instant){ camera.position.copy(to); controls.target.set(0,0,0); controls.update(); return; }
+  anim={from:camera.position.clone(), to, t0:performance.now(), tf:controls.target.clone()};
+}
+const bar=document.getElementById('bar'); let spin=false;
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.v){ setOn(b); go(b.dataset.v); }
+  if(false){ bar.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b)); go(b.dataset.v); }
+  if(b.dataset.t==='spin'){ spin=!spin; b.classList.toggle('on',spin); }
+  if(b.dataset.t==='parts'){ const on=!topParts.visible; topParts.visible=botParts.visible=on; b.classList.toggle('on',on); }
+});
+function setOn(b){ bar.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b)); }
+controls.addEventListener('start',()=>{ anim=null; });
+
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
+  camera.fov = w<h ? 48 : 32; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize(); go('iso',true);
+
+/* frame(): exposed so the page can be tested without the RAF loop */
+function frame(now=performance.now()){
+  if(anim){ const k=Math.min(1,(now-anim.t0)/700), e=1-Math.pow(1-k,3);
+    camera.position.lerpVectors(anim.from,anim.to,e); controls.target.lerpVectors(anim.tf,new THREE.Vector3(),e); if(k>=1) anim=null; }
+  if(spin) board.rotation.y += 0.006;
+  controls.update(); renderer.render(scene,camera);
+}
+window.__frame=frame; window.__three={camera,controls,renderer,scene,board,THREE}; window.__go=(v)=>{go(v,true); setOn(bar.querySelector(`[data-v="${v}"]`));}; window.__parts=(on)=>{topParts.visible=botParts.visible=on;};
+if(!new URLSearchParams(location.search).has('test')) renderer.setAnimationLoop(()=>frame());
+</script>
+</body>
+</html>

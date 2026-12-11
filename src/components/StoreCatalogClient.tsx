@@ -35,7 +35,7 @@ import {
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
-import HardwareSelectorButton from "@/components/HardwareSelectorButton";
+import SetupFinder from "@/components/setup-finder/SetupFinder";
 
 const CATEGORY_ICONS: Record<StoreCategory, React.ReactNode> = {
   all: <ShoppingBag className="w-4 h-4" />,
@@ -337,8 +337,8 @@ export default function StoreCatalogClient() {
       {/* ── The Latest / Flagship Bento Shelf (shown when viewing All without search) ── */}
       {category === "all" && channelFilter === "all" && !searchQuery.trim() && (
         <section aria-labelledby="featured-shelf-heading">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 mb-8">
+            <div className="sm:flex-1 sm:min-w-[280px]">
               <h2
                 id="featured-shelf-heading"
                 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white"
@@ -349,9 +349,8 @@ export default function StoreCatalogClient() {
                 </span>
               </h2>
             </div>
-            <div className="shrink-0">
-              <HardwareSelectorButton />
-            </div>
+            {/* Setup Finder: slim bar here, expands into a full-width panel on the next line */}
+            <SetupFinder />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

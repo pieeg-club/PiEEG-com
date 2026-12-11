@@ -18,6 +18,12 @@ import type { ComponentType } from "react";
 type StoreExtras = { Docs?: ComponentType; Guide?: ComponentType; Media?: ComponentType; Buy?: ComponentType };
 
 export const STORE_EXTRAS: Record<string, StoreExtras> = {
+  // Upcoming product: subscribe form, documentation panel, and the schematic + how-to guide.
+  "aura-emg": {
+    Docs: dynamic(() => import("@/components/aura-emg-store/AuraEMGDocs")),
+    Guide: dynamic(() => import("@/components/aura-emg-store/AuraEMGStoreGuide")),
+    Buy: dynamic(() => import("@/components/aura-emg-store/AuraEMGSubscribe")),
+  },
   "ironbci-32": {
     Docs: dynamic(() => import("@/components/ironbci-32-store/IronBCI32Docs")),
     Guide: dynamic(() => import("@/components/ironbci-32-store/IronBCI32StoreGuide")),

@@ -1,6 +1,7 @@
 import { elecrowCatalog, formatUsd, type Availability } from "./elecrow-catalog";
 import { pieegXrKickstarterUrl } from "./kickstarter";
 import { enclosuresFor, type EnclosureLink } from "./thingiverse";
+import { auraEmgProduct } from "./aura-emg-product";
 
 export const SENDY_STORE_LIST_ID = "jsw5exWDIC1KbuAgvAoliQ";
 export const SITE_ORIGIN = "https://pieeg.com";
@@ -1179,6 +1180,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
   },
+  auraEmgProduct,
   {
     slug: "octopus-headband",
     name: "Octopus Headband",

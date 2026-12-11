@@ -35,7 +35,7 @@ import {
   type Answers,
   type Signal,
 } from "./finder-logic";
-import { SIGNAL_COLORS, paint } from "./signal-scope";
+import { BANNER_SIGNALS, SIGNAL_COLORS, bannerIndex, paint, paintBanner } from "./signal-scope";
 import SetupDemo from "./SetupDemo";
 import "./setup-finder.css";
 
@@ -94,6 +94,57 @@ function Scope({ signals, className, grid, line }: { signals: Signal[]; classNam
     };
   }, [grid, line]);
   return <canvas ref={ref} className={className} aria-hidden="true" />;
+}
+
+// ─── banner trace: brain → muscle → heart, slow motion ─────────────────────
+const BANNER_SPEED = 0.45; // < 1 = slower than real time
+function BannerWave() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, w = 0, h = 0, last = -1;
+    const fit = () => {
+      const r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = r.width;
+      h = r.height;
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(c);
+    fit();
+    const t0 = performance.now();
+    const loop = (now: number) => {
+      const t = still ? 1.6 : ((now - t0) / 1000) * BANNER_SPEED + 1.2;
+      if (w && h) paintBanner(ctx, w, h, t);
+      const i = bannerIndex(t);
+      if (i !== last) {
+        last = i;
+        setK(i);
+      }
+      if (!still) raf = requestAnimationFrame(loop);
+    };
+    const slow = still ? setInterval(() => loop(performance.now()), 300) : 0;
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (slow) clearInterval(slow);
+      ro.disconnect();
+    };
+  }, []);
+  const s = BANNER_SIGNALS[k];
+  return (
+    <div className="sf-bar-wave" aria-hidden="true">
+      <canvas ref={ref} />
+      <span style={{ color: SIGNAL_COLORS[s.id] }}>{s.label}</span>
+    </div>
+  );
 }
 
 // ─── head with electrodes ────────────────────────────────────────────────────
@@ -236,7 +287,6 @@ export default function SetupFinder() {
           understand(text, true);
         }}
       >
-        <Scope signals={answers.signals.length ? answers.signals : ["EEG"]} className="sf-bar-scope" line={1.4} />
         <label className="sf-bar-field">
           <span className="sf-bar-k">Not sure what you need?</span>
           <input
@@ -249,6 +299,7 @@ export default function SetupFinder() {
             aria-label="Tell us what you want to build"
           />
         </label>
+        <BannerWave />
         <button type="submit" className="sf-bar-go" aria-expanded={open} aria-controls="setup-finder-panel">
           <Wand2 className="w-4 h-4" />
           <span>Find my setup</span>

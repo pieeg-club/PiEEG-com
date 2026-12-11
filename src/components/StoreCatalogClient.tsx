@@ -337,20 +337,18 @@ export default function StoreCatalogClient() {
       {/* ── The Latest / Flagship Bento Shelf (shown when viewing All without search) ── */}
       {category === "all" && channelFilter === "all" && !searchQuery.trim() && (
         <section aria-labelledby="featured-shelf-heading">
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 mb-8">
-            <div className="sm:flex-1 sm:min-w-[280px]">
+          {/* Setup Finder banner, then the short Flagships heading */}
+          <div className="mb-8">
+            <SetupFinder />
+            <div className="flex items-baseline gap-3 mt-9">
               <h2
                 id="featured-shelf-heading"
                 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white"
               >
-                The Flagships.{" "}
-                <span className="text-zinc-400 dark:text-zinc-500 font-semibold">
-                  Take a look at what’s leading open-source neurotech right now.
-                </span>
+                Flagships
               </h2>
+              <span className="text-sm sm:text-base font-semibold text-zinc-400 dark:text-zinc-500">Our most popular boards</span>
             </div>
-            {/* Setup Finder: slim bar here, expands into a full-width panel on the next line */}
-            <SetupFinder />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

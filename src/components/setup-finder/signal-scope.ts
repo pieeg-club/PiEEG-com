@@ -3,8 +3,8 @@ import type { Signal } from "./finder-logic";
 
 export const SIGNAL_COLORS: Record<Signal, string> = {
   EEG: "#00bad6",
-  EMG: "#fb923c",
-  ECG: "#fb7185",
+  EMG: "#ff9a4d",
+  ECG: "#ff7a92",
   EOG: "#a78bfa",
 };
 
@@ -83,4 +83,65 @@ export function paint(ctx: CanvasRenderingContext2D, w: number, h: number, sigs:
     ctx.fill();
   });
   ctx.globalAlpha = 1;
+}
+
+/**
+ * Banner trace: one scrolling line that cycles brain → muscle → heart, each run in its own colour,
+ * fading out on the left. `speed` < 1 plays it in slow motion.
+ */
+export const BANNER_SIGNALS: { id: Signal; label: string }[] = [
+  { id: "EEG", label: "EEG · brain" },
+  { id: "EMG", label: "EMG · muscle" },
+  { id: "ECG", label: "ECG · heart" },
+];
+const BANNER_PER = 3.2; // signal-seconds per type
+
+export function bannerIndex(t: number): number {
+  return Math.floor(Math.max(0, t) / BANNER_PER) % BANNER_SIGNALS.length;
+}
+
+export function paintBanner(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  ctx.clearRect(0, 0, w, h);
+  const visible = 2.4; // seconds of signal across the width
+  const pps = w / visible, amp = h * 0.4;
+  let run = -1, ye = h / 2;
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  for (let px = 0; px <= w; px++) {
+    const tt = t - (w - px) / pps;
+    const k = bannerIndex(tt);
+    const sig = BANNER_SIGNALS[k].id;
+    const y = h / 2 - amp * (sig === "EMG" ? sample(sig, tt) * 1.05 : sample(sig, tt));
+    if (k !== run) {
+      if (run >= 0) {
+        ctx.lineTo(px, y);
+        ctx.stroke();
+      }
+      run = k;
+      ctx.strokeStyle = SIGNAL_COLORS[sig];
+      ctx.shadowColor = SIGNAL_COLORS[sig];
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(px, y);
+    } else ctx.lineTo(px, y);
+    ye = y;
+  }
+  ctx.stroke();
+  // fade the old end on the left
+  ctx.shadowBlur = 0;
+  ctx.globalCompositeOperation = "destination-out";
+  const fade = ctx.createLinearGradient(0, 0, w * 0.3, 0);
+  fade.addColorStop(0, "rgba(0,0,0,1)");
+  fade.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, w * 0.3, h);
+  ctx.globalCompositeOperation = "source-over";
+  // glowing pen
+  ctx.shadowColor = SIGNAL_COLORS[BANNER_SIGNALS[bannerIndex(t)].id];
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = "#e6fbff";
+  ctx.beginPath();
+  ctx.arc(w - 3, ye, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
 }

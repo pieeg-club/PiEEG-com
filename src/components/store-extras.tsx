@@ -30,6 +30,7 @@ export const STORE_EXTRAS: Record<string, StoreExtras> = {
   "ironbci-128": {
     Docs: dynamic(() => import("@/components/ironbci128-store/IronBCI128Docs")),
     Buy: dynamic(() => import("@/components/ironbci128-store/IronBCI128Subscribe")),
+    Guide: dynamic(() => import("@/components/ironbci128-store/IronBCI128StoreGuide")),
   },
   "ironbci-32-enclosure": {
     Docs: dynamic(() => import("@/components/ironbci32-enclosure-store/IronBCI32EnclosureDocs")),

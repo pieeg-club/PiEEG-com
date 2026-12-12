@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import ReviewsCarousel from "./ReviewsCarousel";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Pause, Play, Quote } from "lucide-react";
 
 const REVIEW_EMAIL = "pieeg@pieeg.com";
@@ -86,6 +87,16 @@ const reviews = [
     byline: "Vector Space Lab · Hungary",
     photo: "/home/testimonials/balazs.webp",
     position: "50% 18%",
+  },
+  {
+    tag: "Student project · PiEEG-16",
+    quote:
+      "The PiEEG-16 was the best option for this project because it’s affordable and completely open-source. This gave us full control over the hardware and allowed us to tailor it to our needs—every engineer’s dream.",
+    name: "Decoded Brain Project",
+    byline: "Pasadena City College, CA",
+    photo: "/home/testimonials/decoded-brain-avatar.webp",
+    position: "50% 50%",
+    href: "https://decodedbrain.org/",
   },
 ] as const;
 
@@ -472,45 +483,7 @@ export default function ResearchReview({ hidePartners = false }: { hidePartners?
           </h2>
         </div>
 
-        <div className="grid items-stretch gap-5 md:grid-cols-2">
-          {reviews.map((review) => (
-            <article
-              key={review.name}
-              className="flex flex-col rounded-2xl border border-zinc-200 bg-zinc-50/80 p-6 dark:border-zinc-800 dark:bg-zinc-900/50"
-            >
-              <Quote
-                className="mb-4 size-5 text-cyan-600 dark:text-cyan-400"
-                aria-hidden="true"
-              />
-              <blockquote className="flex-1 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {review.quote}
-              </blockquote>
-              <div className="mt-6 flex items-center gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
-                <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-zinc-200 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-700">
-                  <Image
-                    src={review.photo}
-                    alt=""
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                    style={{ objectPosition: review.position }}
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold tracking-tight">
-                    {review.name}
-                  </p>
-                  <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                    {review.byline}
-                  </p>
-                  <p className="mt-1 truncate text-[11px] font-medium uppercase tracking-[0.12em] text-cyan-700 dark:text-cyan-400">
-                    {review.tag}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ReviewsCarousel reviews={reviews} />
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 px-5 py-4 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900/40">
           <div>

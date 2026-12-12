@@ -45,3 +45,5 @@ next-env.d.ts
 
 .vercel
 tmp
+# PiEEG Academy rating (local development)
+/.data

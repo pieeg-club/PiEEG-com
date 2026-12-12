@@ -71,6 +71,7 @@ const navGroups = [
     { href: "/server", label: "Server" },
   ],
   [
+    { href: "/academy", label: "Academy" },
     { href: "/community", label: "Community" },
     { href: "/news", label: "News" },
     { href: "https://docs.pieeg.com", label: "Docs", external: true },
@@ -167,6 +168,7 @@ const megaMenuSections: MegaMenuSection[] = [
 
 const secondaryTools: MegaMenuItem[] = [
   { href: "/news/pieeg-atlas-3d-live-eeg", label: "PiEEG Atlas 3D", desc: "3D brain atlas with live EEG", Icon: Brain, exactMatch: true, badge: "New", keywords: "atlas 3d brain anatomy mri webxr heatmap", pillars: ["studio", "sdk-xr", "research"] },
+  { href: "/academy", label: "PiEEG Academy", desc: "Interactive EEG signal-processing course", Icon: GraduationCap, badge: "New", keywords: "course learn education signal processing filter tutorial lesson python notebook", pillars: ["studio", "research"] },
   { href: "https://1020.pieeg.com", label: "1020 Academy", desc: "Learn BCI with live data", Icon: School, external: true, keywords: "electrode placement montage 10-20 academy", pillars: ["studio", "research"] },
   { href: "https://cloud.pieeg.com/experiences/signal-lab", label: "Signal Lab", desc: "EEG DSP course on live stream", Icon: GraduationCap, external: true, keywords: "fft notch bandpass filter artifacts", pillars: ["studio", "research"] },
   { href: "https://ide.pieeg.com", label: "bioIDE", desc: "JavaScript against live EEG", Icon: Terminal, external: true, keywords: "code editor javascript scripting", pillars: ["studio", "sdk-xr"] },

@@ -1,104 +1,69 @@
-<img width="3810" height="1972" alt="image" src="https://github.com/user-attachments/assets/5f9ea975-93bf-49a0-bc2c-39fb9f3ff9c0" /> 
+# PiEEG Academy  /  v9
 
+**Extract the entire ZIP, then open [START.html](START.html) in a current desktop browser.** Keep the `public` folder beside it. The preview runs without a development server or a PiEEG device.
 
+## Choose a course
 
-# PiEEG Website
+| Course | Work | Estimated time |
+| --- | --- | --- |
+| EEG signal processing | Analyse an eight-channel IronBCI recording in 12 lessons, from samples and units to filtering, correlation and scalp maps. | 44 min |
+| ECG, EMG & EEG | Compare 15 simulated conditions across heart, muscle and brain signals. Inspect the Python example and compare its output with the live model. | 15 min |
 
-Welcome! This README is your **CMS dashboard**. Click any section below to open the corresponding folder and its guide.
+In the EEG course, switch between **Raw** and **Filtered** in the first lesson. The original lecture opens beside each lesson on wide screens, and above the exercise on smaller screens. Select **Full lecture** to jump between chapters.
 
----
+- Open **Lab notes** to record observations. **Export report** downloads a Markdown file with your notes, the current recording, filter settings, key measurements and completed lessons.
+- Progress, notes and submitted assessments use browser storage when available. Opening a different copy or using private browsing can start a separate session. Imported recordings are held in memory. Reopen a recording before exporting its measurements.
+- The recording, slides within the video, simulations, reference plots, quizzes and suggested answers are included locally. **Run** needs internet access to load the Python runtime and scientific packages on first use. The initial download is substantial. The notebook also includes saved results.
+- The preview includes lesson-specific questions with prepared answers. Open-ended chat uses the main PiEEG site's existing chat service and is available in the integrated course.
+- The simulation diagrams show electrode layouts. On the main site the module can also display the existing body artwork. Live traces and Python examples generate signals independently, so individual samples and estimates can differ.
 
-## 🚀 Live Campaign Banner (PiEEG XR Kickstarter)
+## Work with the data
 
-> Site-wide announcement bar, floating promo card, and campaign metadata.
+The [notebook](public/academy/signal-processing/Chapter_0-Visualisation.ipynb), [CSV](public/academy/signal-processing/ironbci-8ch-sample.csv) and [Excel workbook](public/academy/signal-processing/ironbci-8ch-sample.xlsx) are together in `public/academy/signal-processing`. Open Jupyter in that folder and run the notebook in order. For Colab, upload the notebook and add either recording to the runtime's working directory. The updated notebook replaces the personal drive paths in the original lecture.
 
-| Action | Location |
-|--------|----------|
-| 🎯 Update campaign URL, goal, end date, or snooze window | [src/lib/kickstarter.ts](src/lib/kickstarter.ts) |
-| 📣 Edit or disable the global top announcement bar | [src/components/KickstarterTopBar.tsx](src/components/KickstarterTopBar.tsx) |
-| 🎬 Edit the floating video promo card & mobile scroll pill | [src/components/HeroOctopusCard.tsx](src/components/HeroOctopusCard.tsx) |
+The 250 Hz recording has 7,120 samples per channel in the order Fz, Cz, Pz, T3, C3, Fp1, C4, T4. The course uses 4,500,000 / 16,777,215 µV per count for this particular recording. For your own file, verify the channel order, sample rate, reference, encoding and gain. Convert to microvolts before importing if your device uses a different scale.
 
----
+With the default filters, the largest absolute deflection outside the one-second edge margins is on Cz at 18.616 s, approximately −116.74 µV. The strongest pairwise correlation is between C3 and C4 at r ≈ 0.833. These are useful reproducibility checks. A waveform alone cannot establish the source of an event.
 
-## 📰 News Articles
+Each EEG coding lesson offers a Python script. For local use, also download **dataset.csv** from the line below the editor. Keep both files together. The three simulation scripts generate their own data and can be found in `public/academy/body-signals`.
 
-> Add, edit or remove news articles displayed on the `/news` page.
+## Integrate into the existing PiEEG site
 
-| Action | Location |
-|--------|----------|
-| ✏️ Add / Edit / Delete an article | [content/news/](content/news/) |
-| 🖼️ Upload a news image | [public/news-images/](public/news-images/) |
+This package follows the v8 Next.js App Router layout. The source is a module for the existing website. The preview above is independent of that website.
 
----
+1. Merge `src/app/academy`, `src/components/academy` and `public/academy` into the matching folders in the existing project. Keep the `@/` alias pointing at `src/`. The module uses React, Next.js, lucide-react and react-markdown.
+2. The supplied `src/components/Navbar.tsx` and `src/app/sitemap.ts` are unchanged from v8. If the site already links to the Academy, keep its current versions. Otherwise merge the Academy entries into your current files. These shared files depend on other modules in the main site.
+3. Run the site's normal production build and check the four routes below. Check live chat with the site's backend. The browser preview and its build files stay outside the main site.
 
-## 🛒 Product / Hardware Pages
+| Route | Page |
+| --- | --- |
+| `/academy` | Course catalogue |
+| `/academy/signal-processing` | Syllabus, downloads and full lecture |
+| `/academy/signal-processing/chapter-0` | EEG lessons. Append `?lesson=filter` for the filter designer. |
+| `/academy/body-signals` | ECG, EMG and EEG simulations |
 
-> Each sub-folder is one hardware product page on the website.
+The site version sends typed questions and lesson context to `POST /api/chat` using the existing `question` field. It expects `answer` and optional `sources` with `title` and `url`. The server implementation is external to the Academy module. Set `NEXT_PUBLIC_ACADEMY_PREVIEW=true` at build time for built-in questions and schematic diagrams only. The default site version looks for `/home/body-figure.png` and `/home/body-shirt.png` and falls back to the diagrams if either image is unavailable.
 
-| Action | Location |
-|--------|----------|
-| ➕ Add or update a product page | [src/app/hardware/](src/app/hardware/) |
-| 🖼️ Upload a product image | [public/products/](public/products/) |
+By default the Python runner uses Pyodide 0.26.4 from jsDelivr. To serve the distribution yourself, point `NEXT_PUBLIC_PYODIDE_URL` to the full matching distribution and package files, including a trailing slash.
 
-**Existing product pages:**
+### Rebuild the standalone preview after editing
 
-| Product | Folder |
-|---------|--------|
-| PiEEG | [src/app/hardware/pieeg/](src/app/hardware/pieeg/) |
-| PiEEG 16 | [src/app/hardware/pieeg-16/](src/app/hardware/pieeg-16/) |
-| PiEEG XR | [src/app/hardware/pieeg-xr/](src/app/hardware/pieeg-xr/) |
-| PiEEG XR-16 | [src/app/hardware/xr-16/](src/app/hardware/xr-16/) |
-| IronBCI | [src/app/hardware/ironbci/](src/app/hardware/ironbci/) |
-| IronBCI 32 | [src/app/hardware/ironbci-32/](src/app/hardware/ironbci-32/) |
-| MicroBCI | [src/app/hardware/microbci/](src/app/hardware/microbci/) |
-| ArduEEG | [src/app/hardware/ardeeg/](src/app/hardware/ardeeg/) |
-| JNeuralEEG | [src/app/hardware/jneeg/](src/app/hardware/jneeg/) |
-| EMG Kit | [src/app/hardware/emg-kit/](src/app/hardware/emg-kit/) |
-| 8-ch Wet Cap | [src/app/hardware/8ch-wet-cap/](src/app/hardware/8ch-wet-cap/) |
-| 8-ch Dry Cap | [src/app/hardware/8ch-dry-cap/](src/app/hardware/8ch-dry-cap/) |
-| 16-ch Cap | [src/app/hardware/16ch-cap/](src/app/hardware/16ch-cap/) |
-| 32-ch Wet Cap | [src/app/hardware/32ch-wet-cap/](src/app/hardware/32ch-wet-cap/) |
-| Conductive Gel | [src/app/hardware/conductive-gel/](src/app/hardware/conductive-gel/) |
+Use a recent Node.js and npm installation. From the extracted folder run the following commands.
 
----
-
-## 📄 Other Pages
-
-> Static pages of the website. Each folder contains a `page.tsx` file you can edit.
-
-| Page | Folder |
-|------|--------|
-| Home | [src/app/](src/app/) → `page.tsx` |
-| About | [src/app/about/](src/app/about/) |
-| Community | [src/app/community/](src/app/community/) |
-| Community Discussions | [src/app/community/discussions/](src/app/community/discussions/) |
-| Thingiverse Contest | [src/app/community/thingiverse-contest/](src/app/community/thingiverse-contest/) |
-| Contact | [src/app/contact/](src/app/contact/) |
-| Examples | [src/app/examples/](src/app/examples/) |
-| Explore | [src/app/explore/](src/app/explore/) |
-| Software | [src/app/software/](src/app/software/) |
-| Support | [src/app/support/](src/app/support/) |
-| Partnership | [src/app/partnership/](src/app/partnership/) |
-| Jobs | [src/app/job/](src/app/job/) |
-| Liability | [src/app/liability/](src/app/liability/) |
-
----
-
-## 🖼️ Global Images & Assets
-
-| Asset type | Folder |
-|------------|--------|
-| Product images | [public/products/](public/products/) |
-| News images | [public/news-images/](public/news-images/) |
-| Site-wide images (logo, hero…) | [public/](public/) |
-
----
-
-## 🚀 Run Locally
-
-```bash
-npm install
-npm run dev
+```sh
+cd preview-source
+npm ci
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to preview the site.
+This recreates `START.html` and `Preview-Licenses.txt`. The preview shares the Academy components and local assets. If editing simulation code, keep the Python files, embedded copies in `src/components/academy/body/scripts.ts` and reference plots in sync.
+
+## Sources and credits
+
+- Ildar Rakhmatulin and PiEEG supplied the lecture, IronBCI recording and original course materials. The lecture and both data files are unchanged.
+- The three cortical views are rendered from the FreeSurfer [fsaverage](https://surfer.nmr.mgh.harvard.edu/fswiki/FsAverage) template using the fsaverage5 pial surfaces distributed with [Nilearn](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.load_fsaverage.html). The template is an anatomical illustration, independent of the EEG recording.
+- Cover EEG traces show samples 4,000–4,939 of the supplied recording with the course filters and a separate scale for each row. The lesson plots use labelled units. ECG, EMG and EEG examples in the second course are synthetic.
+- Methods include [SciPy forward–backward filtering](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.filtfilt.html), [MNE units](https://mne.tools/stable/documentation/implementation.html#internal-representation-units) and [MNE artefact analysis](https://mne.tools/stable/auto_tutorials/preprocessing/10_preprocessing_overview.html).
+- Inter and IBM Plex Mono are included with their licences in `public/academy/atlas`. See [Preview-Licenses.txt](Preview-Licenses.txt) for the bundled preview software.
+
+For education and signal analysis. The examples do not provide clinical interpretation.

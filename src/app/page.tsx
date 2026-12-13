@@ -9,6 +9,7 @@ import WorldMap from "@/components/home/WorldMap";
 import PlatformBench from "@/components/home/PlatformBench";
 import GithubContributors from "@/components/home/GithubContributors";
 import ResearchReview from "@/components/home/ResearchReview";
+import StudioMenu from "@/components/home/StudioMenu";
 import HtmlBlock from "@/components/home/HtmlBlock";
 import * as xrStories from "@/components/home/blocks/xr-stories";
 import * as academiaBlock from "@/components/home/blocks/academia";
@@ -132,19 +133,7 @@ function HeroSection() {
               <Play className="w-4 h-4" />
               <span>Try Web BCI</span>
             </a>
-            <a
-              href="https://pieeg-studio.fly.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="BioData Studio — MNE and MOABB all together for everyone in the browser"
-              className="group relative flex items-center gap-2.5 h-12 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"
-            >
-              <FlaskConical className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
-              <span>BioData Studio</span>
-              <span className="inline-flex items-center rounded-full bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:text-zinc-900">
-                New
-              </span>
-            </a>
+            <StudioMenu />
             <a
               href="/hardware"
               className="flex items-center gap-2 h-12 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-6 text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"

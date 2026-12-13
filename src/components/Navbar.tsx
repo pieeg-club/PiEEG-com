@@ -71,7 +71,6 @@ const navGroups = [
     { href: "/server", label: "Server" },
   ],
   [
-    { href: "/academy", label: "Academy" },
     { href: "/community", label: "Community" },
     { href: "/news", label: "News" },
     { href: "https://docs.pieeg.com", label: "Docs", external: true },

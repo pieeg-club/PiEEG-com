@@ -9,9 +9,11 @@ export type Review = {
   readonly quote: string;
   readonly name: string;
   readonly byline: string;
-  readonly photo: string;
+  readonly photo?: string;
+  readonly initials?: string;
   readonly position: string;
   readonly href?: string;
+  readonly hrefLabel?: string;
 };
 
 /**
@@ -23,17 +25,22 @@ export default function ReviewsCarousel({ reviews }: { reviews: readonly Review[
   const total = reviews.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [narrow, setNarrow] = useState(false);
+  const [reach, setReach] = useState(2);
   const touchX = useRef<number | null>(null);
 
   const go = useCallback((i: number) => setActive(((i % total) + total) % total), [total]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setNarrow(mq.matches);
+    const wide = window.matchMedia("(min-width: 1280px)");
+    const mid = window.matchMedia("(min-width: 768px)");
+    const update = () => setReach(wide.matches ? 2 : mid.matches ? 1 : 0);
     update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    wide.addEventListener("change", update);
+    mid.addEventListener("change", update);
+    return () => {
+      wide.removeEventListener("change", update);
+      mid.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -53,7 +60,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: readonly Review[
 
   return (
     <div
-      className="-mx-6 overflow-x-clip px-6 py-3"
+      className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -71,23 +78,32 @@ export default function ReviewsCarousel({ reviews }: { reviews: readonly Review[
       <div className="grid grid-cols-1">
         {reviews.map((review, i) => {
           const off = offsetOf(i);
+          const dist = Math.abs(off);
           const middle = off === 0;
-          const side = Math.abs(off) === 1 && !narrow;
+          const shown = dist <= reach;
+          // position, size and fade for each distance from the middle card
+          const LAYOUT = [
+            { x: 0, scale: 1, opacity: 1 },
+            { x: 100, scale: 0.86, opacity: 0.55 },
+            { x: 188, scale: 0.74, opacity: 0.28 },
+          ];
+          const l = LAYOUT[Math.min(dist, 2)];
           return (
             <article
               key={review.name}
               aria-hidden={!middle}
-              onClick={side ? () => go(i) : undefined}
-              className={`col-start-1 row-start-1 mx-auto flex w-full max-w-[400px] flex-col rounded-2xl border p-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              onClick={!middle && shown ? () => go(i) : undefined}
+              className={`col-start-1 row-start-1 mx-auto flex w-[calc(100vw-3rem)] max-w-[360px] flex-col rounded-2xl border p-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                 middle
-                  ? "z-20 border-cyan-200 bg-white shadow-[0_22px_50px_-28px_rgba(8,47,73,0.3)] dark:border-cyan-900 dark:bg-zinc-900"
-                  : `border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900/50 ${side ? "z-10 cursor-pointer hover:opacity-70" : "pointer-events-none z-0"}`
+                  ? "z-30 border-cyan-200 bg-white shadow-[0_22px_50px_-28px_rgba(8,47,73,0.3)] dark:border-cyan-900 dark:bg-zinc-900"
+                  : `border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900/50 ${
+                      shown ? (dist === 1 ? "z-20" : "z-10") + " cursor-pointer hover:opacity-80" : "pointer-events-none z-0"
+                    }`
               }`}
               style={{
-                transform: middle
-                  ? "translateX(0) scale(1)"
-                  : `translateX(${Math.sign(off) * (side ? 98 : 160)}%) scale(0.82)`,
-                opacity: middle ? 1 : side ? 0.5 : 0,
+                width: reach === 2 ? "min(360px, 22vw)" : undefined,
+                transform: `translateX(${Math.sign(off) * (shown ? l.x : 260)}%) scale(${shown ? l.scale : 0.6})`,
+                opacity: shown ? l.opacity : 0,
               }}
             >
               <Quote className="mb-4 size-5 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
@@ -96,19 +112,25 @@ export default function ReviewsCarousel({ reviews }: { reviews: readonly Review[
               </blockquote>
               <div className="mt-6 flex items-center gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
                 <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-zinc-200 dark:ring-zinc-700">
-                  <Image
-                    src={review.photo}
-                    alt=""
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                    style={{ objectPosition: review.position }}
-                  />
+                  {review.photo ? (
+                    <Image
+                      src={review.photo}
+                      alt=""
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                      style={{ objectPosition: review.position }}
+                    />
+                  ) : (
+                    <span className="flex size-full items-center justify-center bg-linear-to-br from-cyan-50 to-cyan-100 text-sm font-semibold tracking-tight text-cyan-800 dark:from-cyan-950 dark:to-cyan-900 dark:text-cyan-200">
+                      {review.initials}
+                    </span>
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold tracking-tight">{review.name}</p>
                   <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">{review.byline}</p>
-                  <p className="mt-1 truncate text-[11px] font-medium uppercase tracking-[0.12em] text-cyan-700 dark:text-cyan-400">
+                  <p className="mt-1 text-[11px] font-medium uppercase leading-snug tracking-[0.12em] text-cyan-700 dark:text-cyan-400">
                     {review.tag}
                   </p>
                 </div>
@@ -121,7 +143,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: readonly Review[
                     onClick={(e) => e.stopPropagation()}
                     className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 no-underline transition-colors hover:border-cyan-500 hover:text-cyan-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-cyan-300"
                   >
-                    Visit
+                    {review.hrefLabel ?? "Visit"}
                     <ArrowUpRight className="size-3" aria-hidden="true" />
                   </a>
                 )}

@@ -98,6 +98,27 @@ const reviews = [
     position: "50% 50%",
     href: "https://decodedbrain.org/",
   },
+  {
+    tag: "EEG app · BrainFlow",
+    quote:
+      "On the hardware side, I'm mostly involved in software, and after building the headset, I found PiEEG to be a reliable and high-quality solution for EEG measurement.",
+    name: "Nick Gamb",
+    byline: "Founder · MindGarden",
+    initials: "NG",
+    position: "50% 50%",
+    href: "https://mindgardenai.com/blog/2024-09-27-building-an-advanced-real-time-eeg-analysis-app-with-python-and-brainflow/",
+    hrefLabel: "Read blog",
+  },
+  {
+    tag: "Plant signals · PiEEG",
+    quote: "Plants have been whispering forever. PiEEG is how I finally started listening.",
+    name: "Vedant Thakker",
+    byline: "Irvington High School",
+    photo: "/home/testimonials/vedant.webp",
+    position: "50% 35%",
+    href: "https://vedant28t.notion.site/Listening-to-Whispering-Greens-29f1f7334b6880a0ad2ff94b1e649bfa",
+    hrefLabel: "Read project",
+  },
 ] as const;
 
 const accentStyles = {

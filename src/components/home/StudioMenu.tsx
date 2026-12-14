@@ -63,15 +63,15 @@ export default function StudioMenu() {
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         title="BioData Studio and Brain Atlas"
-        className="relative flex items-center gap-2.5 h-12 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 pl-5 pr-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 group-hover:border-zinc-900 dark:group-hover:border-zinc-300 transition-colors duration-200 rounded-xl cursor-pointer"
+        className="relative flex items-center gap-2 h-9 border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm pl-3.5 pr-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 group-hover:border-zinc-300 dark:group-hover:border-zinc-700 transition-colors duration-200 rounded-full cursor-pointer"
       >
-        <FlaskConical className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
+        <FlaskConical className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
         <span>BioData Studio</span>
-        <span className="inline-flex items-center rounded-full bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:text-zinc-900">
+        <span className="inline-flex items-center rounded-full bg-zinc-900/10 dark:bg-zinc-100/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
           New
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 ${open ? "rotate-180" : ""}`}
+          className={`w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 transition-transform duration-200 group-hover:rotate-180 ${open ? "rotate-180" : ""}`}
         />
       </button>
 

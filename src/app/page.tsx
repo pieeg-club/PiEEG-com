@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Zap, Cpu, ExternalLink, Play, Radio, Copy, Check, Brain, Eye, Music, Sparkles, Globe, Webhook, BookOpen, Shield, Fingerprint, Mic, FlaskConical, Waves, User, Compass, ScanFace, Hand, Camera, Database, Gamepad2, PenTool, Lock, Orbit, VolumeX, Volume2, Glasses, CodeXml } from "lucide-react";
+import { ArrowRight, Zap, Cpu, ExternalLink, Play, Plus, Radio, Copy, Check, Brain, Eye, Music, Sparkles, Globe, Webhook, BookOpen, Shield, Fingerprint, Mic, FlaskConical, Waves, User, Compass, ScanFace, Hand, Camera, Database, Gamepad2, PenTool, Lock, Orbit, VolumeX, Volume2, Glasses, CodeXml } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
@@ -118,36 +118,46 @@ function HeroSection() {
 
           {/* Subheadline */}
           <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
-            Research-grade EEG, EMG &amp; ECG — streamed to your browser, decoded by AI, ready for VR.
-            No drivers. No lock-in.
+            Affordable EEG, EMG &amp; ECG hardware paired with a browser-native BCI studio.
+            Stream, decode with AI, and ship apps with no drivers or lock-in.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a
-              href="https://cloud.pieeg.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex items-center gap-2 h-12 bg-zinc-900 dark:bg-zinc-100 px-6 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors duration-200 rounded-xl"
-            >
-              <Play className="w-4 h-4" />
-              <span>Try Web BCI</span>
-            </a>
-            <StudioMenu />
-            <a
-              href="/hardware"
-              className="flex items-center gap-2 h-12 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-6 text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"
-            >
-              Shop Hardware <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://docs.pieeg.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 h-12 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-6 text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"
-            >
-              <BookOpen className="w-4 h-4" /> Docs
-            </a>
+          <div className="flex flex-col items-center gap-3 pt-1">
+            {/* Tier 1: Revenue (Hardware) + Build (+ New BCI App) */}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/hardware"
+                className="group relative flex items-center gap-2 h-12 bg-zinc-900 dark:bg-zinc-100 px-6 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 shadow-sm transition-colors duration-200 rounded-xl"
+              >
+                <Cpu className="w-4 h-4" />
+                <span>Shop Hardware</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+              <a
+                href="https://cloud.pieeg.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex items-center gap-2 h-12 border border-zinc-900/20 dark:border-zinc-100/25 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-6 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-900 dark:hover:border-zinc-300 transition-colors duration-200 rounded-xl"
+              >
+                <Plus className="w-4 h-4 stroke-[2.25]" />
+                <span>New BCI App</span>
+              </a>
+            </div>
+
+            {/* Tier 2: Secondary tools & documentation */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <StudioMenu />
+              <a
+                href="https://docs.pieeg.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 h-9 border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm px-3.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200 rounded-full"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+                <span>Docs</span>
+              </a>
+            </div>
           </div>
 
           {/* Capability strip */}

@@ -176,28 +176,27 @@ export default function DirectCheckoutDrawer({
     >
       <div className="relative w-full max-w-lg bg-white dark:bg-zinc-950 h-full flex flex-col shadow-2xl border-l border-zinc-200 dark:border-zinc-800 overflow-hidden">
         {/* ── Top Header ── */}
-        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/90 dark:bg-zinc-900/80">
+        <div className="px-5 py-4 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 bg-white dark:bg-zinc-950">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-orange-400">
-                PiEEG Direct Store
+              <h2
+                id="direct-checkout-title"
+                className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
+              >
+                Cart
+              </h2>
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
+                {cartSummary.totalUnits} {cartSummary.totalUnits === 1 ? "item" : "items"}
               </span>
-              {demoMode ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                  Demo Mode
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                  Stripe Verified
+              {demoMode && (
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                  Demo
                 </span>
               )}
             </div>
-            <h2
-              id="direct-checkout-title"
-              className="text-lg font-black tracking-tight text-zinc-900 dark:text-white"
-            >
-              Express Hardware Checkout
-            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Tracked worldwide shipping · Official PDF invoice included
+            </p>
           </div>
 
           <button

@@ -2678,6 +2678,12 @@ function availabilitySchemaIri(availability: StoreProduct["availability"]): stri
   return "https://schema.org/InStock";
 }
 
+/**
+ * Products not shown on the /store page list (their own product pages and the
+ * rest of the site stay as they are).
+ */
+export const HIDDEN_ON_STORE_PAGE = new Set<string>(["xr-16"]);
+
 export function buildStoreHubJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -2707,7 +2713,7 @@ export function buildStoreHubJsonLd() {
         isPartOf: { "@id": `${SITE_ORIGIN}/store#organization` },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: STORE_PRODUCTS.map((p, idx) => ({
+          itemListElement: STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug)).map((p, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
             url: `${SITE_ORIGIN}${p.storePath}`,

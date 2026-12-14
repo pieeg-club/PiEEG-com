@@ -23,6 +23,7 @@ import {
   Truck,
   Code2,
   Rocket,
+  CreditCard,
 } from "lucide-react";
 import {
   STORE_PRODUCTS,
@@ -35,6 +36,7 @@ import {
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
+import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
 
 const CATEGORY_ICONS: Record<StoreCategory, React.ReactNode> = {
@@ -95,6 +97,7 @@ export default function StoreCatalogClient() {
   const [category, setCategory] = useState<StoreCategory>("all");
   const [channelFilter, setChannelFilter] = useState<"all" | StoreProduct["channelFilter"]>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [directDrawerOpen, setDirectDrawerOpen] = useState(false);
 
   const featuredProducts = useMemo(() => {
     const flagshipSlugs = ["pieeg-16", "ironbci-32", "octobio-kit"];
@@ -258,16 +261,29 @@ export default function StoreCatalogClient() {
                       )}
                     </div>
 
-                    {/* Disabled Direct Store indicator button */}
-                    <button
-                      type="button"
-                      disabled
-                      title="Direct checkout on pieeg.com is launching soon"
-                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 text-zinc-400 dark:text-zinc-500 text-[11px] font-semibold cursor-not-allowed select-none"
-                    >
-                      <Lock className="w-3 h-3 text-cyan-500/70" />
-                      <span>Buy Direct on pieeg.com — Coming Soon</span>
-                    </button>
+                    {/* Direct Store action button (Active for IronBCI-32, Coming Soon for others) */}
+                    {product.directCheckout && isAvailable ? (
+                      <button
+                        type="button"
+                        onClick={() => setDirectDrawerOpen(true)}
+                        className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-orange-500/35 bg-orange-500/8 hover:bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        <CreditCard className="w-3.5 h-3.5 text-orange-500" />
+                        <span>
+                          Buy Direct via Stripe ({formatUsd(product.directPrice ?? product.price ?? 500)})
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        title="Direct checkout on pieeg.com is launching soon"
+                        className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 text-zinc-400 dark:text-zinc-500 text-[11px] font-semibold cursor-not-allowed select-none"
+                      >
+                        <Lock className="w-3 h-3 text-cyan-500/70" />
+                        <span>Buy Direct on pieeg.com - Coming Soon</span>
+                      </button>
+                    )}
                   </div>
                 </article>
               );
@@ -415,11 +431,21 @@ export default function StoreCatalogClient() {
                   </div>
 
                   <div className="flex items-center gap-2">
+                    {product.directCheckout && (
+                      <button
+                        type="button"
+                        onClick={() => setDirectDrawerOpen(true)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-linear-to-r from-red-500 to-orange-600 text-white font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-md cursor-pointer"
+                      >
+                        <CreditCard className="w-3.5 h-3.5" />
+                        Buy Direct
+                      </button>
+                    )}
                     <Link
                       href={product.storePath}
                       className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-cyan-400 hover:text-zinc-950 transition-colors shadow-md"
                     >
-                      Buy
+                      {product.directCheckout ? "Details" : "Buy"}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -682,6 +708,11 @@ export default function StoreCatalogClient() {
           ))}
         </div>
       </section>
+
+      <DirectCheckoutDrawer
+        open={directDrawerOpen}
+        onClose={() => setDirectDrawerOpen(false)}
+      />
     </div>
   );
 }

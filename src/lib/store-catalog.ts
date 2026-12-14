@@ -66,6 +66,9 @@ export interface StoreProduct {
   currency: string;
   sku: string | null;
   availability: Availability | "Kickstarter" | "ComingSoon";
+  directCheckout?: boolean;
+  directPrice?: number;
+  weightGrams?: number;
   elecrowUrl?: string;
   kickstarterUrl?: string;
   hardwarePath: string;
@@ -1026,6 +1029,9 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("ironbci-32"),
+    directCheckout: true,
+    directPrice: 500,
+    weightGrams: 100,
     hardwarePath: "/hardware/ironbci-32",
     storePath: "/store/ironbci-32",
     githubUrl: "https://github.com/pieeg-club/ironbci-32",
@@ -1070,9 +1076,21 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       { label: "Sampling Rate", value: "512 SPS per channel across all 32 channels" },
       { label: "Software Integration", value: "BrainFlow integrated, Python, C++, MNE-Python" },
       { label: "Pin Pitch", value: "2.54 mm standard headers" },
+      { label: "Parcel Weight", value: "100 g" },
       { label: "SKU", value: "PIA24025P" },
     ],
-    faqs: COMMON_STORE_FAQS,
+    faqs: [
+      {
+        q: "Should I order Direct on pieeg.com or through Elecrow?",
+        a: "Both ship the exact same factory-tested IronBCI-32 hardware worldwide with tracked DHL, FedEx, UPS, or Economy Air. Ordering Direct on pieeg.com gives you express Stripe checkout (Apple Pay, Google Pay, card) with no account required, automatic VAT/Tax ID support, and an instant Edinburgh UK commercial PDF invoice for university or corporate reimbursement.",
+      },
+      {
+        q: "How are shipping costs and taxes calculated for Direct Checkout?",
+        a: "Shipping is quoted live based on exact parcel weight (100 g for IronBCI-32, plus any optional accessories) and your destination country. Applicable taxes are calculated automatically at checkout via Stripe Tax, and institutions can enter their VAT or Tax ID directly.",
+      },
+      COMMON_STORE_FAQS[2],
+      COMMON_STORE_FAQS[3],
+    ],
   },
   {
     slug: "ironbci-128",

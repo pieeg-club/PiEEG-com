@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -129,7 +130,7 @@ export default function DirectCheckoutDrawer({
     };
   }, [open, country, cartSummary.totalWeightGrams]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const selectedRate = rates.find((r) => r.id === selectedRateId) || rates[0] || null;
   const preTaxTotal = cartSummary.subtotalUsd + (selectedRate?.priceUsd || 0);
@@ -162,9 +163,10 @@ export default function DirectCheckoutDrawer({
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-9999 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+      style={{ zIndex: 2147483647 }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="direct-checkout-title"
@@ -597,6 +599,7 @@ export default function DirectCheckoutDrawer({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

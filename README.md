@@ -67,3 +67,12 @@ This recreates `START.html` and `Preview-Licenses.txt`. The preview shares the A
 - Inter and IBM Plex Mono are included with their licences in `public/academy/atlas`. See [Preview-Licenses.txt](Preview-Licenses.txt) for the bundled preview software.
 
 For education and signal analysis. The examples do not provide clinical interpretation.
+
+## Direct Store Stripe Checkout (`IronBCI-32`)
+
+`IronBCI-32` (`/store/ironbci-32` and `/store`) includes express direct checkout powered by `PiEEG-rest-backend` (`/v1/stripe/*`) alongside the official Elecrow partner listing:
+
+- **Zero Secrets on Frontend (Vercel)**: `pieeg-com` holds no Stripe keys. All shipping quotes, Stripe Checkout session creation, order verification, and webhook handling run on `PiEEG-rest-backend` (`NEXT_PUBLIC_API_URL`, defaulting to `https://pieeg-cloud.fly.dev`).
+- **Express Checkout Drawer**: Supports `IronBCI-32` (`100g`, SKU `PIA24025P`) plus optional 1-click lab companions (`IronBCI-32 Enclosure`, `500g`; `32-Channel Wet EEG Cap Kit`, `350g`), quoting live Elecrow `dropshipping=1` pass-through carrier rates.
+- **Demo Mode (No Keys Needed)**: Until `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are added to `PiEEG-rest-backend`, checkout runs in interactive Demo Mode (`/store/checkout/demo` -> `/store/checkout/success`).
+

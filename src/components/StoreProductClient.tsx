@@ -23,6 +23,7 @@ import {
   Sparkles,
   HelpCircle,
   ArrowRight,
+  CreditCard,
 } from "lucide-react";
 import {
   getStoreProduct,
@@ -31,6 +32,7 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
+import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
 import { STORE_EXTRAS } from "@/components/store-extras";
 
@@ -42,8 +44,10 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
   const [showVideo, setShowVideo] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [directDrawerOpen, setDirectDrawerOpen] = useState<boolean>(false);
 
   const isAvailable = product.availability === "InStock";
+  const hasDirectCheckout = Boolean(product.directCheckout && isAvailable);
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
   const isKickstarter = product.availability === "Kickstarter";
@@ -134,7 +138,16 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
               <span className="text-sm font-black text-zinc-900 dark:text-white hidden xs:inline">
                 {priceDisplay}
               </span>
-              {isAvailable && product.elecrowUrl ? (
+              {hasDirectCheckout ? (
+                <button
+                  type="button"
+                  onClick={() => setDirectDrawerOpen(true)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-linear-to-r ${product.gradient} text-white text-xs font-bold shadow-sm hover:opacity-90 transition-opacity cursor-pointer`}
+                >
+                  <CreditCard className="w-3.5 h-3.5" />
+                  Buy Direct
+                </button>
+              ) : isAvailable && product.elecrowUrl ? (
                 <a
                   href={product.elecrowUrl}
                   target="_blank"
@@ -408,6 +421,70 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
               {/* Upcoming products replace the purchase box with their own subscribe form */}
               {ProductBuy ? (
                 <ProductBuy />
+              ) : hasDirectCheckout ? (
+              /* ── DIRECT STRIPE CHECKOUT PRIMARY + ELECROW SECONDARY ── */
+              <div className="rounded-3xl border-2 border-zinc-900/10 dark:border-white/10 bg-white dark:bg-zinc-900/50 p-5 sm:p-6 space-y-3.5 shadow-lg shadow-zinc-900/5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Express Direct Order
+                  </span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Instant PDF Tax Invoice
+                  </span>
+                </div>
+
+                {/* PRIMARY CTA: Direct Checkout via Stripe */}
+                <button
+                  type="button"
+                  onClick={() => setDirectDrawerOpen(true)}
+                  className={`w-full flex items-center justify-between px-5 sm:px-6 py-4 rounded-2xl bg-linear-to-r ${product.gradient} text-white font-bold text-base shadow-xl hover:opacity-95 hover:scale-[1.01] transition-all duration-200 cursor-pointer`}
+                >
+                  <span className="flex items-center gap-3">
+                    <CreditCard className="w-5 h-5 shrink-0" />
+                    <span className="text-left">
+                      <span className="block leading-tight">Buy Direct on pieeg.com</span>
+                      <span className="block text-[11px] font-medium text-white/85">
+                        Apple Pay · Google Pay · Card · Live Shipping Quote
+                      </span>
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-1.5 text-sm font-black bg-black/20 px-3 py-1.5 rounded-xl shrink-0">
+                    {priceDisplay}
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </button>
+
+                {/* SECONDARY CTA: Official Elecrow Partner Listing */}
+                {product.elecrowUrl && (
+                  <a
+                    href={product.elecrowUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 transition-colors"
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <ShoppingCart className="w-4 h-4 text-zinc-500 shrink-0" />
+                      <span>
+                        <span className="block text-sm font-bold">
+                          Also Available on Elecrow
+                        </span>
+                        <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
+                          Order via your existing Elecrow account
+                        </span>
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-300 shrink-0">
+                      Elecrow
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                )}
+
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center pt-0.5">
+                  Sold by PiEEG (Edinburgh, UK) · Dispatched worldwide with DHL, FedEx, UPS &amp; Tracked Air
+                </p>
+              </div>
               ) : (
               /* ── DUAL PURCHASE ACTION BOX (Elecrow + Disabled Direct Store + Sendy Waitlist) ── */
               <div className="rounded-3xl border-2 border-zinc-900/10 dark:border-white/10 bg-white dark:bg-zinc-900/50 p-5 sm:p-6 space-y-4 shadow-lg shadow-zinc-900/5">
@@ -861,7 +938,16 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {isAvailable && product.elecrowUrl ? (
+            {hasDirectCheckout ? (
+              <button
+                type="button"
+                onClick={() => setDirectDrawerOpen(true)}
+                className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-linear-to-r ${product.gradient} text-white font-bold text-xs shadow-md cursor-pointer`}
+              >
+                <CreditCard className="w-3.5 h-3.5" />
+                Buy Direct
+              </button>
+            ) : isAvailable && product.elecrowUrl ? (
               <a
                 href={product.elecrowUrl}
                 target="_blank"
@@ -892,6 +978,14 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
           </div>
         </div>
       </div>
+
+      {hasDirectCheckout && (
+        <DirectCheckoutDrawer
+          open={directDrawerOpen}
+          onClose={() => setDirectDrawerOpen(false)}
+          elecrowUrl={product.elecrowUrl}
+        />
+      )}
     </div>
   );
 }

@@ -269,7 +269,9 @@ export default function StoreCatalogClient() {
                         className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-orange-500/35 bg-orange-500/8 hover:bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <CreditCard className="w-3.5 h-3.5 text-orange-500" />
-                        <span>Buy Direct via Stripe · Instant Shipping Quote</span>
+                        <span>
+                          Buy Direct via Stripe ({formatUsd(product.directPrice ?? product.price ?? 500)})
+                        </span>
                       </button>
                     ) : (
                       <button

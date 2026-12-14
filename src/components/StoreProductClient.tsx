@@ -31,6 +31,7 @@ import {
   SITE_ORIGIN,
   type StoreProduct,
 } from "@/lib/store-catalog";
+import { formatUsd } from "@/lib/elecrow-catalog";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
@@ -52,6 +53,8 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
   const isKickstarter = product.availability === "Kickstarter";
   const priceDisplay = getStoreProductPriceDisplay(product);
+  const directPriceDisplay =
+    typeof product.directPrice === "number" ? formatUsd(product.directPrice) : priceDisplay;
 
   const companionProducts = product.recommendedWith
     .map((slug) => getStoreProduct(slug))
@@ -450,7 +453,7 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                     </span>
                   </span>
                   <span className="flex items-center gap-1.5 text-sm font-black bg-black/20 px-3 py-1.5 rounded-xl shrink-0">
-                    {priceDisplay}
+                    {directPriceDisplay}
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </button>
@@ -475,7 +478,7 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                       </span>
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-300 shrink-0">
-                      Elecrow
+                      {priceDisplay} on Elecrow
                       <ExternalLink className="w-3.5 h-3.5" />
                     </span>
                   </a>

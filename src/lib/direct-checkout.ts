@@ -16,7 +16,7 @@ export const DIRECT_CHECKOUT_CATALOG: Record<string, DirectCheckoutItemCatalog> 
     name: "IronBCI-32 (32-Channel Research EEG System)",
     shortLabel: "IronBCI-32 Board",
     sku: "PIA24025P",
-    unitPriceUsd: 480,
+    unitPriceUsd: 500,
     weightGrams: 100,
     image: "/products/ironbci-32.png",
     isPrimary: true,

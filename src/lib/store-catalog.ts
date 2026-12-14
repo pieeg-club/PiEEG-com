@@ -67,6 +67,7 @@ export interface StoreProduct {
   sku: string | null;
   availability: Availability | "Kickstarter" | "ComingSoon";
   directCheckout?: boolean;
+  directPrice?: number;
   weightGrams?: number;
   elecrowUrl?: string;
   kickstarterUrl?: string;
@@ -1029,6 +1030,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ],
     ...catalogInfo("ironbci-32"),
     directCheckout: true,
+    directPrice: 500,
     weightGrams: 100,
     hardwarePath: "/hardware/ironbci-32",
     storePath: "/store/ironbci-32",

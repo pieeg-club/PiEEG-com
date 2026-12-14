@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Cpu, Code, ChevronRight, ExternalLink, Package, Tag, BookOpen, GraduationCap } from "lucide-react";
+import { ArrowRight, Cpu, Code, ChevronRight, ExternalLink, Package, Tag, BookOpen, GraduationCap, ShoppingBag } from "lucide-react";
 import ProductsGrid from "@/components/ProductsGrid";
 import HardwareSelectorButton from "@/components/HardwareSelectorButton";
 import HeroVideo from "@/components/HeroVideo";
@@ -416,55 +416,63 @@ export default function ProductsPage() {
           </h1>
 
           {/* Sub-headline */}
-          <p className="text-lg sm:text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
-            Eight platforms. Five accessories. One mission — make brain-computer interfaces
-            accessible, open, and beautiful.
+          <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-8">
+            Open-source EEG, EMG &amp; ECG boards from 8 to 32 channels for Raspberry Pi, Arduino,
+            Jetson, STM32, and VR. Pick a board, plug in, and start streaming.
           </p>
 
           {/* CTA buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
-            <HardwareSelectorButton />
-            <Link
-              href="/store"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold hover:bg-zinc-700 dark:hover:bg-zinc-100 transition-all shadow-lg hover:shadow-xl hover:-translate-y-px"
-            >
-              Visit Store
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="#hardware"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 backdrop-blur-sm transition-all hover:-translate-y-px"
-            >
-              Explore Products
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="#bulk-orders"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-sm font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 backdrop-blur-sm transition-all hover:-translate-y-px"
-            >
-              <GraduationCap className="w-4 h-4" />
-              Bulk &amp; Academic (5+ · Save up to 20%)
-            </Link>
-            <Link
-              href="#accessories"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 backdrop-blur-sm transition-all hover:-translate-y-px"
-            >
-              Accessories
-              <Package className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/support"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 backdrop-blur-sm transition-all hover:-translate-y-px"
-            >
-              Documentation
-              <ExternalLink className="w-4 h-4" />
-            </Link>
+          <div className="flex flex-col items-center gap-3 mb-14">
+            {/* Tier 1: Primary buy path + guided selector */}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/store"
+                className="group inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-semibold hover:bg-zinc-700 dark:hover:bg-zinc-200 shadow-sm transition-colors duration-200"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Visit Store</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+              <HardwareSelectorButton />
+            </div>
+
+            {/* Tier 2: Bulk pricing, on-page sections & docs */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <Link
+                href="#bulk-orders"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 backdrop-blur-sm text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors duration-200"
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Bulk &amp; Academic (5+ · Save up to 20%)</span>
+              </Link>
+              <Link
+                href="#hardware"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200"
+              >
+                <span>Explore Products</span>
+                <ChevronRight className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+              </Link>
+              <Link
+                href="#accessories"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200"
+              >
+                <Package className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+                <span>Accessories</span>
+              </Link>
+              <Link
+                href="/support"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+                <span>Documentation</span>
+              </Link>
+            </div>
           </div>
 
           {/* Stats row */}
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center">
             {[
-              { value: "10", label: "Hardware Platforms" },
+              { value: String(hardwareProducts.length), label: "Hardware Platforms" },
               { value: "32", label: "Channels Max" },
               { value: "24-bit", label: "ADC Resolution" },
               { value: "MIT", label: "Open-Source SDK" },

@@ -7,7 +7,6 @@ import {
   ShoppingBag,
   ArrowRight,
   Sparkles,
-  CheckCircle2,
   Cpu,
   Wifi,
   Glasses,
@@ -20,11 +19,10 @@ import {
   ShieldCheck,
   Truck,
   Code2,
-  Rocket,
-  CreditCard,
 } from "lucide-react";
 import {
-  STORE_PRODUCTS,
+  STORE_PRODUCTS as ALL_STORE_PRODUCTS,
+  HIDDEN_ON_STORE_PAGE,
   STORE_CATEGORIES,
   STORE_BUNDLES,
   getStoreProduct,
@@ -35,8 +33,10 @@ import {
 import { formatUsd } from "@/lib/elecrow-catalog";
 import { IRONBCI32_COMPANION_SLUGS } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
-import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
+
+// The /store page lists every product except the hidden ones (PiEEG XR-16).
+const STORE_PRODUCTS = ALL_STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug));
 
 const DIRECT_COMPANION_SET = new Set<string>(IRONBCI32_COMPANION_SLUGS);
 
@@ -104,13 +104,6 @@ export default function StoreCatalogClient() {
   const [channelFilter, setChannelFilter] = useState<"all" | StoreProduct["channelFilter"]>("all");
   const [directOnly, setDirectOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [directDrawerOpen, setDirectDrawerOpen] = useState(false);
-  const [directInitialAddon, setDirectInitialAddon] = useState<string | undefined>(undefined);
-
-  const openDirectDrawer = (addonSlug?: string) => {
-    setDirectInitialAddon(addonSlug);
-    setDirectDrawerOpen(true);
-  };
 
   const directEligibleCount = useMemo(
     () => STORE_PRODUCTS.filter(isDirectEligible).length,
@@ -142,9 +135,7 @@ export default function StoreCatalogClient() {
 
   const renderCard = (product: StoreProduct) => {
               const isAvailable = product.availability === "InStock";
-              const isKickstarter = product.availability === "Kickstarter";
               const isDirectPrimary = Boolean(product.directCheckout && isAvailable);
-              const isDirectCompanion = Boolean(!isDirectPrimary && isAvailable && DIRECT_COMPANION_SET.has(product.slug));
 
               return (
                 <article
@@ -243,73 +234,14 @@ export default function StoreCatalogClient() {
                       </Link>
                     </div>
 
-                    {/* Store page CTA. Products on sale show only "View in Store" (bought from the product page);
-                        upcoming products keep a second button: Kickstarter, Get Notified or Coming Soon. */}
-                    <div className={`grid grid-cols-1 gap-2 ${isAvailable && product.elecrowUrl ? "" : "sm:grid-cols-2"}`}>
-                      <Link
-                        href={product.storePath}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs sm:text-sm hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors shadow-xs"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5" />
-                        View in Store
-                      </Link>
-
-                      {isAvailable && product.elecrowUrl ? null : isKickstarter && product.kickstarterUrl ? (
-                        <a
-                          href={product.kickstarterUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-linear-to-r ${product.gradient} text-white font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-xs`}
-                        >
-                          <Rocket className="w-3.5 h-3.5" />
-                          Kickstarter
-                        </a>
-                      ) : product.hardwarePath === `${product.storePath}#subscribe` ? (
-                        <Link
-                          href={product.hardwarePath}
-                          className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-linear-to-r ${product.gradient} text-white font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-xs`}
-                        >
-                          Get Notified
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-500 font-bold text-xs sm:text-sm cursor-not-allowed"
-                        >
-                          Coming Soon
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Direct Store action (shown only on products with active direct checkout so they stand out cleanly) */}
-                    {isDirectPrimary ? (
-                      <button
-                        type="button"
-                        onClick={() => openDirectDrawer()}
-                        className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <CreditCard className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
-                          <span>Buy Direct · {formatUsd(product.directPrice ?? product.price ?? 500)}</span>
-                        </span>
-                        <span className="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500">
-                          PDF invoice
-                        </span>
-                      </button>
-                    ) : isDirectCompanion ? (
-                      <button
-                        type="button"
-                        onClick={() => openDirectDrawer(product.slug)}
-                        className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                          <span>Add to IronBCI-32 Direct Cart</span>
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                      </button>
-                    ) : null}
+                    {/* Every card has one action: the product's store page (buying happens there) */}
+                    <Link
+                      href={product.storePath}
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs sm:text-sm hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors shadow-xs"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" />
+                      View in Store
+                    </Link>
                   </div>
                 </article>
               );
@@ -483,33 +415,13 @@ export default function StoreCatalogClient() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {product.directCheckout ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => openDirectDrawer()}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-zinc-200 transition-colors shadow-md cursor-pointer"
-                        >
-                          <CreditCard className="w-3.5 h-3.5" />
-                          Buy Direct
-                        </button>
-                        <Link
-                          href={product.storePath}
-                          className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-full border border-white/15 bg-white/5 text-zinc-200 font-semibold text-xs sm:text-sm hover:bg-white/10 transition-colors"
-                        >
-                          Details
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </>
-                    ) : (
-                      <Link
-                        href={product.storePath}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-cyan-400 hover:text-zinc-950 transition-colors shadow-md"
-                      >
-                        Buy
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
+                    <Link
+                      href={product.storePath}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-cyan-400 hover:text-zinc-950 transition-colors shadow-md"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" />
+                      View in Store
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -775,12 +687,6 @@ export default function StoreCatalogClient() {
           ))}
         </div>
       </section>
-
-      <DirectCheckoutDrawer
-        open={directDrawerOpen}
-        onClose={() => setDirectDrawerOpen(false)}
-        initialAddonSlug={directInitialAddon}
-      />
     </div>
   );
 }

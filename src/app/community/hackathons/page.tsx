@@ -41,6 +41,38 @@ export const metadata: Metadata = {
   },
 };
 
+const HACKATHON_KITS = [
+  {
+    name: "EasyEXG",
+    tagline: "1-channel EMG/ECG/EEG for first demos",
+    image: "/products/easyexg/easyexg-board-cutout.png",
+    alt: "EasyEXG single-channel biosignal board",
+    href: "/store/easyexg",
+  },
+  {
+    name: "Octopus 16",
+    tagline: "16-channel wireless dry EEG",
+    image: "/products/octopus16.png",
+    alt: "PiEEG Octopus 16 wireless 16-channel EEG board",
+    href: "/hardware/octopus-16",
+  },
+  {
+    name: "PiEEG-8",
+    tagline: "8-channel EEG shield for Raspberry Pi",
+    image: "/products/pieeg.png",
+    alt: "PiEEG-8 EEG shield on a Raspberry Pi",
+    href: "/hardware/pieeg",
+  },
+];
+
+const HACK_THE_NEST_BROUGHT = [
+  "PiEEG boards to record real EEG",
+  "Workshops on EEG basics, signal processing and BCIs",
+  "On-site help from first idea to final demo",
+  "A PiEEG challenge built around our hardware",
+  "A Kaggle competition on real EEG data",
+];
+
 const SPONSORSHIP_PILLARS = [
   {
     title: "Open-Source BCI Hardware",
@@ -212,49 +244,156 @@ export default function HackathonsPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl">
-                <div className="bg-white p-4 sm:p-6 flex items-center justify-center">
-                  <Image
-                    src="/community/octopus-challenge/octopus-overview.jpg"
-                    alt="PiEEG Octopus 16 — 16-channel wireless dry-electrode EEG for hackathons"
-                    width={1063}
-                    height={1038}
-                    priority
-                    className="w-full max-w-sm h-auto object-contain"
-                  />
-                </div>
-                <div className="p-5 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800">
-                  <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">
-                    <span>Flagship Hackathon Sensor</span>
-                    <span>16-Ch Dry EEG · BLE</span>
-                  </div>
-                  <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-                    Built for 36-Hour Builds: Octopus 16
-                  </h2>
-                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-3">
-                    Coin-sized, wireless, 16 spring-loaded dry electrodes—no
-                    conductive gel, no tangled wires. Put it on a headband and
-                    stream 24-bit EEG straight into the browser or Python in
-                    minutes.
+              <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl">
+                <div className="px-5 pt-5 pb-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">
+                    Hardware we bring
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    From a first heartbeat to 16-channel BCI
+                  </h2>
+                </div>
+                <div className="grid grid-cols-3 gap-2 px-3 pb-3">
+                  {HACKATHON_KITS.map((kit) => (
                     <Link
-                      href="/hardware/octopus-16"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
+                      key={kit.name}
+                      href={kit.href}
+                      className="group flex flex-col items-center text-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60 p-2.5 sm:p-3 hover:border-cyan-400 dark:hover:border-cyan-700 transition-colors"
                     >
-                      <span>Explore Octopus 16 specs</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <div className="relative w-full aspect-square mb-2">
+                        <Image
+                          src={kit.image}
+                          alt={kit.alt}
+                          fill
+                          sizes="(min-width: 1024px) 140px, 30vw"
+                          priority
+                          className="object-contain transition-transform group-hover:scale-105"
+                        />
+                      </div>
+                      <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                        {kit.name}
+                      </span>
+                      <span className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
+                        {kit.tagline}
+                      </span>
                     </Link>
-                    <Link
-                      href="/community"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
-                    >
-                      <span>See Cohort #1 builds →</span>
-                    </Link>
-                  </div>
+                  ))}
+                </div>
+                <div className="px-5 py-4 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-2">
+                    We pick the mix for your event: quick biosignal demos with
+                    EasyEXG, wireless dry-electrode EEG with Octopus 16, and
+                    research-grade Raspberry Pi EEG with PiEEG.
+                  </p>
+                  <Link
+                    href="/store"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
+                  >
+                    <span>See all PiEEG hardware</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== HACKATHONS WE SUPPORTED ========== */}
+      <section className="py-14 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="title-section mb-3">Hackathons We Supported</h2>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              Real events, real brain signals. Here is where PiEEG hardware and
+              our team have been, and what&apos;s next.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {/* Hack the Nest 2026 */}
+            <article className="lg:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-sm">
+              <div className="flex flex-col sm:flex-row">
+                <div className="sm:w-44 shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 p-5 bg-zinc-900 dark:bg-zinc-800 text-white text-center">
+                  <span className="text-xs font-bold uppercase tracking-widest opacity-80">Nov</span>
+                  <span className="text-4xl font-black leading-none">14–15</span>
+                  <span className="text-sm font-semibold opacity-90">2026</span>
+                </div>
+                <div className="p-6 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Supported
+                    </span>
+                    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                      Sponsor · Major League Hacking event
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-bold mb-1">Hack the Nest 2026</h3>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
+                    Eastern Michigan University, Ypsilanti, Michigan · In person
+                  </p>
+                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                    PiEEG sponsored Hack the Nest alongside OpenAI, IBM, NASA,
+                    g.tec, Logitech, Kawasaki Robotics, ElevenLabs, Red Bull and
+                    many more. In the <strong className="text-zinc-900 dark:text-zinc-100">Mind and Machine</strong>{" "}
+                    category, led by g.tec with PiEEG, teams built
+                    brain-computer interface projects with real brain signals.
+                  </p>
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-zinc-700 dark:text-zinc-300 mb-5">
+                    {HACK_THE_NEST_BROUGHT.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 mb-5 text-sm">
+                    <span><strong className="text-lg font-black text-zinc-900 dark:text-zinc-100">24 h</strong> <span className="text-zinc-500 dark:text-zinc-400">of building</span></span>
+                    <span><strong className="text-lg font-black text-zinc-900 dark:text-zinc-100">500</strong> <span className="text-zinc-500 dark:text-zinc-400">hacker places</span></span>
+                    <span><strong className="text-lg font-black text-zinc-900 dark:text-zinc-100">102</strong> <span className="text-zinc-500 dark:text-zinc-400">projects submitted</span></span>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href="https://www.mlh.com/events/hack-the-nest-96"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900 hover:opacity-90 transition-opacity"
+                    >
+                      <span>Event on MLH</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href="https://hackthenest.tech/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-colors"
+                    >
+                      <span>hackthenest.tech</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Next event */}
+            <article className="rounded-2xl border-2 border-dashed border-cyan-300 dark:border-cyan-800 bg-cyan-50/50 dark:bg-cyan-950/20 p-6 flex flex-col">
+              <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white dark:bg-zinc-900 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800 mb-4">
+                <Sparkles className="w-3.5 h-3.5" /> Next
+              </span>
+              <h3 className="text-2xl font-bold mb-2">Coming soon</h3>
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                Our next hackathon will be announced here soon. Organizing a
+                neurotech, BCI or biomedical event? Your hackathon could be next.
+              </p>
+              <a
+                href={APPLY_MAILTO}
+                className="mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900 hover:opacity-90 transition-opacity"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Apply for sponsorship</span>
+              </a>
+            </article>
           </div>
         </div>
       </section>

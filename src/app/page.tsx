@@ -124,10 +124,9 @@ function HeroSection() {
 
           {/* CTAs */}
           <div className="flex flex-col items-center gap-3 pt-1">
-            {/* Tier 1: Revenue (Hardware) + Build (+ New BCI App) */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/hardware"
+                href="/store"
                 className="group relative flex items-center gap-2 h-12 bg-zinc-900 dark:bg-zinc-100 px-6 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 shadow-sm transition-colors duration-200 rounded-xl"
               >
                 <Cpu className="w-4 h-4" />

@@ -9,7 +9,7 @@ featured: true
 tags: ["PiEEG", "OpenBCI", "Emotiv", "Muse", "EEG", "Comparison"]
 faqs:
   - question: "Is PiEEG a good alternative to OpenBCI?"
-    answer: "Yes. PiEEG-8, PiEEG-16 and IronBCI use the same TI ADS1299 24-bit converter as the OpenBCI Cyton, and both are open source. PiEEG-16 costs $390 for 16 channels, compared with $2,499 for the 16-channel Cyton + Daisy, and samples up to 16 kSPS instead of 125 SPS."
+    answer: "Yes. PiEEG-8, PiEEG-16 and IronBCI use the same TI ADS1299 24-bit converter as the OpenBCI Cyton, and both are open source. PiEEG-16 costs $590 for 16 channels, compared with $2,499 for the 16-channel Cyton + Daisy, and samples up to 16 kSPS instead of 125 SPS."
   - question: "Can I get raw EEG data from PiEEG without a licence?"
     answer: "Yes. Every PiEEG device streams raw samples through free, open-source tools in Python, the browser, Lab Streaming Layer and BrainFlow. There is no paid tier for raw data."
   - question: "Is there a public PiEEG EEG dataset?"

@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "updatedAt": "2026-09-22T23:18:51.534Z",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
   "products": {
     "pieeg": {
       "name": "PiEEG-8",
@@ -9,7 +9,7 @@
       "path": "/hardware/pieeg",
       "elecrowUrl": "https://www.elecrow.com/pieeg.html",
       "sku": "CQA240229P1",
-      "price": 350,
+      "price": 425,
       "currency": "USD",
       "availability": "InStock"
     },
@@ -20,7 +20,7 @@
       "path": "/hardware/pieeg-16",
       "elecrowUrl": "https://www.elecrow.com/pieeg-16.html",
       "sku": "CQA240229G16",
-      "price": 450,
+      "price": 590,
       "currency": "USD",
       "availability": "InStock"
     },
@@ -31,7 +31,7 @@
       "path": "/hardware/pieeg-24",
       "elecrowUrl": "https://www.elecrow.com/pieeg-24.html",
       "sku": "PIA40215P",
-      "price": 590,
+      "price": 740,
       "currency": "USD",
       "availability": "InStock"
     },

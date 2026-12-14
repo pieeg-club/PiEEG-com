@@ -32,6 +32,7 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
+import { IRONBCI32_COMPANION_SLUGS } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
@@ -49,6 +50,11 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
 
   const isAvailable = product.availability === "InStock";
   const hasDirectCheckout = Boolean(product.directCheckout && isAvailable);
+  const isDirectCompanion = Boolean(
+    !hasDirectCheckout &&
+      isAvailable &&
+      (IRONBCI32_COMPANION_SLUGS as readonly string[]).includes(product.slug)
+  );
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
   const isKickstarter = product.availability === "Kickstarter";
@@ -396,7 +402,11 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                       ? "Subscribe to hear first"
                       : isKickstarter
                         ? "Campaign ends 31 Dec"
-                        : "Fulfilled worldwide via Elecrow"}
+                        : hasDirectCheckout
+                          ? "Direct checkout live · Also on Elecrow"
+                          : isDirectCompanion
+                            ? "Ships direct with IronBCI-32 or standalone on Elecrow"
+                            : "Fulfilled worldwide via Elecrow"}
                   </p>
                 </div>
               </div>
@@ -551,28 +561,49 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                   </button>
                 )}
 
-                {/* BUTTON 2: Buy Direct on pieeg.com (Disabled as requested) */}
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-100/70 dark:bg-zinc-900/90 text-zinc-400 dark:text-zinc-500 cursor-not-allowed select-none"
-                >
-                  <span className="flex items-center gap-3 text-left">
-                    <Lock className="w-4 h-4 text-cyan-500/70 shrink-0" />
-                    <span>
-                      <span className="block text-sm font-bold text-zinc-500 dark:text-zinc-400">
-                        Buy Direct on pieeg.com
-                      </span>
-                      <span className="block text-[11px] text-zinc-400 dark:text-zinc-500">
-                        Direct checkout without leaving our website
+                {/* BUTTON 2: Buy Direct on pieeg.com (Active bundle option for IronBCI-32 companions, Coming Soon otherwise) */}
+                {isDirectCompanion ? (
+                  <button
+                    type="button"
+                    onClick={() => setDirectDrawerOpen(true)}
+                    className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span>
+                        <span className="block text-sm font-bold">
+                          Bundle with IronBCI-32 Direct Checkout
+                        </span>
+                        <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
+                          Ships together in one parcel · Stripe, Apple Pay &amp; instant PDF invoice
+                        </span>
                       </span>
                     </span>
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20 shrink-0">
-                    Coming Soon
-                  </span>
-                </button>
+                    <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-100/70 dark:bg-zinc-900/90 text-zinc-400 dark:text-zinc-500 cursor-not-allowed select-none"
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <Lock className="w-4 h-4 text-cyan-500/70 shrink-0" />
+                      <span>
+                        <span className="block text-sm font-bold text-zinc-500 dark:text-zinc-400">
+                          Buy Direct on pieeg.com
+                        </span>
+                        <span className="block text-[11px] text-zinc-400 dark:text-zinc-500">
+                          Direct checkout without leaving our website
+                        </span>
+                      </span>
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20 shrink-0">
+                      Coming Soon
+                    </span>
+                  </button>
+                )}
 
                 {/* Inline Sendy Waitlist for Direct Store (List ID: jsw5exWDIC1KbuAgvAoliQ) */}
                 <StoreDirectWaitlist productName={product.name} compact />
@@ -982,11 +1013,12 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
         </div>
       </div>
 
-      {hasDirectCheckout && (
+      {(hasDirectCheckout || isDirectCompanion) && (
         <DirectCheckoutDrawer
           open={directDrawerOpen}
           onClose={() => setDirectDrawerOpen(false)}
           elecrowUrl={product.elecrowUrl}
+          initialAddonSlug={isDirectCompanion ? product.slug : undefined}
         />
       )}
     </div>

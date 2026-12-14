@@ -578,6 +578,12 @@ export default function ProductsPage() {
                   <p className="text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 mb-3">
                     {accessory.specs}
                   </p>
+                  {accessory.id === "32ch-wet-cap" && (
+                    <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 mb-3">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      Direct add-on with IronBCI-32
+                    </p>
+                  )}
                   <div className="flex items-center gap-2">
                     <Link
                       href={accessory.href}

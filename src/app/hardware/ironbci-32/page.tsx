@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ExternalLink, Code2 as GitHubIcon, Shield, ShoppingCart } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
+import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 import { enclosuresFor } from "@/lib/thingiverse";
 import IronBCI32Guide from "./IronBCI32Guide";
 
@@ -44,24 +45,32 @@ export default function IronBCI32ProductPage() {
 
               <ProductPrice productId="ironbci-32" />
 
-              <div className="flex flex-wrap gap-4 mb-8">
+              <div className="flex flex-wrap gap-3 mb-4">
+                <DirectCheckoutButton
+                  label="Buy Direct"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold shadow-lg transition-all cursor-pointer"
+                />
                 <Link
                   href="/store/ironbci-32"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-linear-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white font-bold shadow-lg transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-lg bg-linear-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white font-bold shadow-lg transition-all"
                 >
                   <ShoppingCart className="w-5 h-5" />
-                  Buy in Store
+                  View in Store
                 </Link>
                 <a
                   href="https://github.com/pieeg-club/ironbci-32"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border-2 border-zinc-900 dark:border-zinc-100 hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 font-bold transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-lg border-2 border-zinc-900 dark:border-zinc-100 hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 font-bold transition-all"
                 >
                   <GitHubIcon className="w-5 h-5" />
                   GitHub
                 </a>
               </div>
+              <p className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                Direct checkout on pieeg.com · Stripe, Apple Pay &amp; instant PDF invoice
+              </p>
               <EnclosureLinks links={enclosuresFor("ironbci-32")} className="mb-8 -mt-4" />
             </div>
             

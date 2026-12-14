@@ -7,7 +7,6 @@ import {
   ShoppingBag,
   ExternalLink,
   ArrowRight,
-  Lock,
   Sparkles,
   CheckCircle2,
   Cpu,
@@ -35,9 +34,17 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
+import { IRONBCI32_COMPANION_SLUGS } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
+
+const DIRECT_COMPANION_SET = new Set<string>(IRONBCI32_COMPANION_SLUGS);
+
+function isDirectEligible(product: StoreProduct): boolean {
+  if (product.availability !== "InStock") return false;
+  return Boolean(product.directCheckout || DIRECT_COMPANION_SET.has(product.slug));
+}
 
 const CATEGORY_ICONS: Record<StoreCategory, React.ReactNode> = {
   all: <ShoppingBag className="w-4 h-4" />,
@@ -96,8 +103,20 @@ const CHANNEL_FILTERS: { id: "all" | StoreProduct["channelFilter"]; label: strin
 export default function StoreCatalogClient() {
   const [category, setCategory] = useState<StoreCategory>("all");
   const [channelFilter, setChannelFilter] = useState<"all" | StoreProduct["channelFilter"]>("all");
+  const [directOnly, setDirectOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [directDrawerOpen, setDirectDrawerOpen] = useState(false);
+  const [directInitialAddon, setDirectInitialAddon] = useState<string | undefined>(undefined);
+
+  const openDirectDrawer = (addonSlug?: string) => {
+    setDirectInitialAddon(addonSlug);
+    setDirectDrawerOpen(true);
+  };
+
+  const directEligibleCount = useMemo(
+    () => STORE_PRODUCTS.filter(isDirectEligible).length,
+    []
+  );
 
   const featuredProducts = useMemo(() => {
     const flagshipSlugs = ["pieeg-16", "ironbci-32", "octobio-kit"];
@@ -108,6 +127,7 @@ export default function StoreCatalogClient() {
 
   const filteredProducts = useMemo(() => {
     return STORE_PRODUCTS.filter((p) => {
+      if (directOnly && !isDirectEligible(p)) return false;
       if (category !== "all" && p.category !== category) return false;
       if (channelFilter !== "all" && p.channelFilter !== channelFilter) return false;
       if (searchQuery.trim()) {
@@ -117,18 +137,24 @@ export default function StoreCatalogClient() {
       }
       return true;
     });
-  }, [category, channelFilter, searchQuery]);
+  }, [category, channelFilter, directOnly, searchQuery]);
 
-  const showSections = category === "all" && channelFilter === "all" && !searchQuery.trim();
+  const showSections = category === "all" && channelFilter === "all" && !directOnly && !searchQuery.trim();
 
   const renderCard = (product: StoreProduct) => {
               const isAvailable = product.availability === "InStock";
               const isKickstarter = product.availability === "Kickstarter";
+              const isDirectPrimary = Boolean(product.directCheckout && isAvailable);
+              const isDirectCompanion = Boolean(!isDirectPrimary && isAvailable && DIRECT_COMPANION_SET.has(product.slug));
 
               return (
                 <article
                   key={product.slug}
-                  className="group flex flex-col rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/40 transition-all duration-300"
+                  className={`group flex flex-col rounded-3xl border bg-white dark:bg-zinc-950 overflow-hidden hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:shadow-black/40 transition-all duration-300 ${
+                    isDirectPrimary
+                      ? "border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600"
+                      : "border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700"
+                  }`}
                 >
                   {/* Top Header inside card */}
                   <div className="p-6 pb-3">
@@ -136,7 +162,12 @@ export default function StoreCatalogClient() {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                         {product.platform}
                       </span>
-                      {product.badge ? (
+                      {isDirectPrimary ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-800">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          Direct on pieeg.com
+                        </span>
+                      ) : product.badge ? (
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-linear-to-r ${product.gradient}`}
                         >
@@ -261,29 +292,34 @@ export default function StoreCatalogClient() {
                       )}
                     </div>
 
-                    {/* Direct Store action button (Active for IronBCI-32, Coming Soon for others) */}
-                    {product.directCheckout && isAvailable ? (
+                    {/* Direct Store action (shown only on products with active direct checkout so they stand out cleanly) */}
+                    {isDirectPrimary ? (
                       <button
                         type="button"
-                        onClick={() => setDirectDrawerOpen(true)}
-                        className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-orange-500/35 bg-orange-500/8 hover:bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold transition-colors cursor-pointer"
+                        onClick={() => openDirectDrawer()}
+                        className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-bold transition-colors cursor-pointer"
                       >
-                        <CreditCard className="w-3.5 h-3.5 text-orange-500" />
-                        <span>
-                          Buy Direct via Stripe ({formatUsd(product.directPrice ?? product.price ?? 500)})
+                        <span className="inline-flex items-center gap-2">
+                          <CreditCard className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
+                          <span>Buy Direct · {formatUsd(product.directPrice ?? product.price ?? 500)}</span>
+                        </span>
+                        <span className="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500">
+                          PDF invoice
                         </span>
                       </button>
-                    ) : (
+                    ) : isDirectCompanion ? (
                       <button
                         type="button"
-                        disabled
-                        title="Direct checkout on pieeg.com is launching soon"
-                        className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 text-zinc-400 dark:text-zinc-500 text-[11px] font-semibold cursor-not-allowed select-none"
+                        onClick={() => openDirectDrawer(product.slug)}
+                        className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        <Lock className="w-3 h-3 text-cyan-500/70" />
-                        <span>Buy Direct on pieeg.com - Coming Soon</span>
+                        <span className="inline-flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                          <span>Add to IronBCI-32 Direct Cart</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </article>
               );
@@ -346,12 +382,33 @@ export default function StoreCatalogClient() {
                 </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setDirectOnly((v) => !v)}
+              aria-pressed={directOnly}
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                directOnly
+                  ? "bg-zinc-900 text-white border-zinc-900 shadow-xs"
+                  : "bg-white text-zinc-700 border-zinc-200 hover:border-zinc-300 hover:text-zinc-950"
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>Direct checkout</span>
+              <span
+                className={`text-[11px] font-bold tabular-nums ${
+                  directOnly ? "text-zinc-400" : "text-zinc-400"
+                }`}
+              >
+                {directEligibleCount}
+              </span>
+            </button>
           </div>
         </div>
       </section>
 
       {/* ── The Latest / Flagship Bento Shelf (shown when viewing All without search) ── */}
-      {category === "all" && channelFilter === "all" && !searchQuery.trim() && (
+      {category === "all" && channelFilter === "all" && !directOnly && !searchQuery.trim() && (
         <section aria-labelledby="featured-shelf-heading">
           {/* Setup Finder banner, then the short Flagships heading */}
           <div className="mb-8">
@@ -383,13 +440,18 @@ export default function StoreCatalogClient() {
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-400">
                       {product.eyebrow}
                     </span>
-                    {product.badge && (
+                    {product.directCheckout ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/8 border border-white/15 text-zinc-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        Direct checkout
+                      </span>
+                    ) : product.badge ? (
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-linear-to-r ${product.gradient} text-white`}
                       >
                         {product.badge}
                       </span>
-                    )}
+                    ) : null}
                   </div>
 
                   <Link href={product.storePath} className="block group/title">
@@ -431,23 +493,33 @@ export default function StoreCatalogClient() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {product.directCheckout && (
-                      <button
-                        type="button"
-                        onClick={() => setDirectDrawerOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-linear-to-r from-red-500 to-orange-600 text-white font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-md cursor-pointer"
+                    {product.directCheckout ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openDirectDrawer()}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-zinc-200 transition-colors shadow-md cursor-pointer"
+                        >
+                          <CreditCard className="w-3.5 h-3.5" />
+                          Buy Direct
+                        </button>
+                        <Link
+                          href={product.storePath}
+                          className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-full border border-white/15 bg-white/5 text-zinc-200 font-semibold text-xs sm:text-sm hover:bg-white/10 transition-colors"
+                        >
+                          Details
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </>
+                    ) : (
+                      <Link
+                        href={product.storePath}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-cyan-400 hover:text-zinc-950 transition-colors shadow-md"
                       >
-                        <CreditCard className="w-3.5 h-3.5" />
-                        Buy Direct
-                      </button>
+                        Buy
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     )}
-                    <Link
-                      href={product.storePath}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-bold text-xs sm:text-sm hover:bg-cyan-400 hover:text-zinc-950 transition-colors shadow-md"
-                    >
-                      {product.directCheckout ? "Details" : "Buy"}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
                   </div>
                 </div>
               </div>
@@ -464,11 +536,15 @@ export default function StoreCatalogClient() {
               id="catalog-grid-heading"
               className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white"
             >
-              {category === "all"
-                ? "All Models & Accessories."
-                : `${STORE_CATEGORIES.find((c) => c.id === category)?.label}.`}{" "}
+              {directOnly
+                ? "Direct Checkout."
+                : category === "all"
+                  ? "All Models & Accessories."
+                  : `${STORE_CATEGORIES.find((c) => c.id === category)?.label}.`}{" "}
               <span className="text-zinc-400 dark:text-zinc-500 font-semibold">
-                Choose your platform.
+                {directOnly
+                  ? "Order on pieeg.com with Stripe, Apple Pay, and instant PDF invoice."
+                  : "Choose your platform."}
               </span>
             </h2>
           </div>
@@ -490,6 +566,7 @@ export default function StoreCatalogClient() {
               onClick={() => {
                 setCategory("all");
                 setChannelFilter("all");
+                setDirectOnly(false);
                 setSearchQuery("");
               }}
               className="px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold cursor-pointer"
@@ -712,6 +789,7 @@ export default function StoreCatalogClient() {
       <DirectCheckoutDrawer
         open={directDrawerOpen}
         onClose={() => setDirectDrawerOpen(false)}
+        initialAddonSlug={directInitialAddon}
       />
     </div>
   );

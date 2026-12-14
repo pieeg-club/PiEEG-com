@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ExternalLink, Rocket, ShoppingCart, ChevronRight, GraduationCap } from "lucide-react";
+import { ArrowRight, CreditCard, ExternalLink, Rocket, ShoppingCart, ChevronRight, GraduationCap } from "lucide-react";
 import { ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
+import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
+import { DIRECT_CHECKOUT_CATALOG } from "@/lib/direct-checkout";
 import type { EnclosureLink } from "@/lib/thingiverse";
 
 interface Product {
@@ -41,30 +43,36 @@ const FILTERS = [
   { id: "wireless", label: "Wireless" },
   { id: "8ch", label: "8 Ch" },
   { id: "16ch+", label: "16+ Ch" },
+  { id: "direct", label: "Direct" },
 ];
 
 export default function ProductsGrid({ products }: ProductsGridProps) {
   const [filter, setFilter] = useState<string>("all");
+  const [directDrawerOpen, setDirectDrawerOpen] = useState<boolean>(false);
 
   const filteredProducts = products.filter((product) => {
     if (filter === "all") return true;
+    if (filter === "direct") return Boolean(DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary);
     return product.categories.includes(filter);
   });
 
   return (
     <>
       {/* Filter bar */}
-      <div className="flex items-center gap-1 mb-10 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 w-fit mx-auto">
+      <div className="flex flex-wrap items-center justify-center gap-1 mb-10 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 w-fit mx-auto">
         {FILTERS.map((f) => (
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
-            className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
+            className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer ${
               filter === f.id
                 ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm"
                 : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
             }`}
           >
+            {f.id === "direct" && (
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            )}
             {f.label}
           </button>
         ))}
@@ -123,9 +131,17 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
               {/* Name + tagline */}
               <div className="mb-4">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 mb-1">
-                    {product.name}
-                  </h3>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                      {product.name}
+                    </h3>
+                    {DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary && (
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        Direct
+                      </span>
+                    )}
+                  </div>
                   {product.priceLabel ? (
                     <p className="text-sm font-black tracking-tight text-zinc-500 dark:text-zinc-400">
                       {product.priceLabel}
@@ -194,6 +210,16 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                     <span>{product.purchaseLabel ?? "Kickstarter"}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-75" />
                   </a>
+                ) : DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary ? (
+                  <button
+                    type="button"
+                    onClick={() => setDirectDrawerOpen(true)}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-bold transition-all cursor-pointer"
+                    aria-label={`Buy ${product.name} Direct on pieeg.com`}
+                  >
+                    <CreditCard className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+                    Buy Direct
+                  </button>
                 ) : (
                   <Link
                     href={`/store/${product.id}`}
@@ -236,6 +262,11 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
           </article>
         ))}
       </div>
+
+      <DirectCheckoutDrawer
+        open={directDrawerOpen}
+        onClose={() => setDirectDrawerOpen(false)}
+      />
     </>
   );
 }

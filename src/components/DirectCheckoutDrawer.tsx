@@ -41,18 +41,31 @@ interface DirectCheckoutDrawerProps {
   open: boolean;
   onClose: () => void;
   elecrowUrl?: string;
+  initialAddonSlug?: string;
 }
 
 export default function DirectCheckoutDrawer({
   open,
   onClose,
   elecrowUrl = "https://www.elecrow.com/ironbci-32.html",
+  initialAddonSlug,
 }: DirectCheckoutDrawerProps) {
   const [boardQty, setBoardQty] = useState<number>(1);
   const [addonQtys, setAddonQtys] = useState<Record<string, number>>({
     "ironbci-32-enclosure": 0,
     "32ch-wet-cap": 0,
   });
+
+  // Pre-select a companion add-on when the drawer is opened from its card or product page
+  useEffect(() => {
+    if (!open || !initialAddonSlug) return;
+    if ((IRONBCI32_COMPANION_SLUGS as readonly string[]).includes(initialAddonSlug)) {
+      setAddonQtys((prev) => ({
+        ...prev,
+        [initialAddonSlug]: Math.max(1, prev[initialAddonSlug] || 0),
+      }));
+    }
+  }, [open, initialAddonSlug]);
 
   const [country, setCountry] = useState<string>("GB");
   const [rates, setRates] = useState<ShippingOptionQuote[]>([]);

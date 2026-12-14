@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ShoppingBag,
-  ExternalLink,
   ArrowRight,
   Sparkles,
   CheckCircle2,
@@ -244,8 +243,9 @@ export default function StoreCatalogClient() {
                       </Link>
                     </div>
 
-                    {/* Primary Store Page CTA + Quick Elecrow Link */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {/* Store page CTA. Products on sale show only "View in Store" (bought from the product page);
+                        upcoming products keep a second button: Kickstarter, Get Notified or Coming Soon. */}
+                    <div className={`grid grid-cols-1 gap-2 ${isAvailable && product.elecrowUrl ? "" : "sm:grid-cols-2"}`}>
                       <Link
                         href={product.storePath}
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs sm:text-sm hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors shadow-xs"
@@ -254,17 +254,7 @@ export default function StoreCatalogClient() {
                         View in Store
                       </Link>
 
-                      {isAvailable && product.elecrowUrl ? (
-                        <a
-                          href={product.elecrowUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-linear-to-r ${product.gradient} text-white font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-xs`}
-                        >
-                          Buy on Elecrow
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      ) : isKickstarter && product.kickstarterUrl ? (
+                      {isAvailable && product.elecrowUrl ? null : isKickstarter && product.kickstarterUrl ? (
                         <a
                           href={product.kickstarterUrl}
                           target="_blank"

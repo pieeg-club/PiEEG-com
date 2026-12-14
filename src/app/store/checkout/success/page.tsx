@@ -23,6 +23,7 @@ import {
   formatMoneyUsd,
   type CompletedOrderReceipt,
 } from "@/lib/direct-checkout";
+import { trackStripePurchase } from "@/lib/analytics";
 
 function CheckoutSuccessInner() {
   const searchParams = useSearchParams();
@@ -53,6 +54,12 @@ function CheckoutSuccessInner() {
       })
       .finally(() => setLoading(false));
   }, [sessionId, demoReceipt]);
+
+  useEffect(() => {
+    if (receipt) {
+      trackStripePurchase(receipt);
+    }
+  }, [receipt]);
 
   const elecrowFulfillmentText = useMemo(() => {
     if (!receipt) return "";

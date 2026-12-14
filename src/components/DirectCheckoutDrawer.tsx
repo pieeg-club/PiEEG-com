@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,6 +35,7 @@ import {
   startDirectCheckout,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
+import { trackDirectViewCart, trackStripeBeginCheckout } from "@/lib/analytics";
 
 interface DirectCheckoutDrawerProps {
   open: boolean;
@@ -64,6 +65,7 @@ export default function DirectCheckoutDrawer({
   const [demoMode, setDemoMode] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const trackedOpenRef = useRef<boolean>(false);
 
   // Detect buyer's country + check whether live Stripe keys are configured on backend
   useEffect(() => {
@@ -98,6 +100,20 @@ export default function DirectCheckoutDrawer({
   }, [boardQty, addonQtys]);
 
   const cartSummary = useMemo(() => normalizeDirectCart(cartItems), [cartItems]);
+
+  // Track GA4 view_cart once per drawer open when live Stripe checkout is active
+  useEffect(() => {
+    if (!open) {
+      trackedOpenRef.current = false;
+      return;
+    }
+    if (demoMode || trackedOpenRef.current) return;
+    trackedOpenRef.current = true;
+    trackDirectViewCart({
+      lines: cartSummary.lines,
+      valueUsd: cartSummary.subtotalUsd,
+    });
+  }, [open, demoMode, cartSummary.lines, cartSummary.subtotalUsd]);
 
   // Fetch live Elecrow dropshipping rates from backend whenever open, country, or total weight changes
   useEffect(() => {
@@ -156,6 +172,15 @@ export default function DirectCheckoutDrawer({
         shippingOptionId: selectedRate?.id,
         poReference: poReference.trim() || undefined,
       });
+      if (data.mode === "stripe") {
+        trackStripeBeginCheckout({
+          lines: cartSummary.lines,
+          valueUsd: preTaxTotal,
+          shippingUsd: selectedRate?.priceUsd,
+          shippingTier: selectedRate?.label,
+          country,
+        });
+      }
       window.location.href = data.url;
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Unable to start checkout");

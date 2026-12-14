@@ -24,7 +24,9 @@ import {
   fetchDirectOrderStatus,
   fetchDirectShippingRates,
   formatMoneyUsd,
+  getCachedDirectShippingRates,
   getCountryName,
+  seedDirectShippingRatesCache,
   type DemoCheckoutSessionPayload,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
@@ -80,6 +82,15 @@ function DemoStripeCheckoutInner() {
         setCountry(s.country);
         setRates(s.rates);
         setSelectedRateId(s.selectedShippingId || s.rates[0]?.id || "");
+        if (Array.isArray(s.rates) && s.rates.length > 0) {
+          seedDirectShippingRatesCache({
+            country: s.country,
+            weightGrams: s.totalWeightGrams,
+            currency: "USD",
+            source: s.rateSource,
+            rates: s.rates,
+          });
+        }
         if (s.poReference) setPoReference(s.poReference);
         if (s.customerEmail) setEmail(s.customerEmail);
 
@@ -113,6 +124,12 @@ function DemoStripeCheckoutInner() {
   const handleCountryChange = async (nextCountry: string) => {
     setCountry(nextCountry);
     if (!session) return;
+    const cached = getCachedDirectShippingRates(nextCountry, session.totalWeightGrams);
+    if (cached && Array.isArray(cached.rates)) {
+      setRates(cached.rates);
+      setSelectedRateId(cached.rates[0]?.id || "");
+      return;
+    }
     setLoadingRates(true);
     try {
       const data = await fetchDirectShippingRates(nextCountry, session.totalWeightGrams);

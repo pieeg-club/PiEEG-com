@@ -435,6 +435,194 @@ export function formatMoneyUsd(amount: number): string {
 export const DIRECT_API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "https://pieeg-cloud.fly.dev";
 
+const SHIPPING_CACHE_STORAGE_KEY = "pieeg_direct_shipping_cache_v1";
+const STORE_CONFIG_CACHE_STORAGE_KEY = "pieeg_direct_store_config_v1";
+const SHIPPING_PREFS_STORAGE_KEY = "pieeg_direct_shipping_prefs_v1";
+
+const LIVE_SHIPPING_CACHE_TTL_MS = 15 * 60 * 1000;
+const FALLBACK_SHIPPING_CACHE_TTL_MS = 60 * 1000;
+const STORE_CONFIG_CACHE_TTL_MS = 15 * 60 * 1000;
+const STORE_CONFIG_FALLBACK_TTL_MS = 60 * 1000;
+const MAX_SHIPPING_CACHE_ENTRIES = 30;
+
+interface CachedShippingEntry {
+  data: ShippingQuoteResult;
+  expiresAt: number;
+  updatedAt: number;
+}
+
+interface CachedStoreConfigEntry {
+  demoMode: boolean;
+  expiresAt: number;
+}
+
+export interface DirectShippingPreferences {
+  country?: string;
+  selectedRateId?: string;
+  poReference?: string;
+}
+
+const shippingQuoteMemoryCache = new Map<string, CachedShippingEntry>();
+const inFlightShippingRequests = new Map<string, Promise<ShippingQuoteResult>>();
+let storeConfigMemoryCache: CachedStoreConfigEntry | null = null;
+let inFlightStoreConfigRequest: Promise<{ demoMode: boolean }> | null = null;
+
+function normalizeShippingCacheParams(country: string, weightGrams: number): {
+  country: string;
+  weightGrams: number;
+  key: string;
+} {
+  const normalizedCountry = country.trim().toUpperCase();
+  const normalizedWeight = Math.max(100, Math.round(Number(weightGrams) || 100));
+  return {
+    country: normalizedCountry,
+    weightGrams: normalizedWeight,
+    key: `${normalizedCountry}:${normalizedWeight}`,
+  };
+}
+
+function readSessionStorageJson<T>(key: string): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return null;
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionStorageJson(key: string, value: unknown): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+function isValidShippingCacheEntry(entry: unknown, now: number): entry is CachedShippingEntry {
+  if (!entry || typeof entry !== "object") return false;
+  const candidate = entry as Partial<CachedShippingEntry>;
+  return (
+    typeof candidate.expiresAt === "number" &&
+    candidate.expiresAt > now &&
+    Boolean(candidate.data) &&
+    Array.isArray(candidate.data?.rates) &&
+    candidate.data.rates.length > 0
+  );
+}
+
+export function getCachedDirectShippingRates(
+  country: string,
+  weightGrams: number
+): ShippingQuoteResult | null {
+  const { key } = normalizeShippingCacheParams(country, weightGrams);
+  const now = Date.now();
+
+  const memEntry = shippingQuoteMemoryCache.get(key);
+  if (memEntry) {
+    if (memEntry.expiresAt > now) {
+      return memEntry.data;
+    }
+    shippingQuoteMemoryCache.delete(key);
+  }
+
+  const stored = readSessionStorageJson<Record<string, CachedShippingEntry>>(
+    SHIPPING_CACHE_STORAGE_KEY
+  );
+  if (!stored || typeof stored !== "object") return null;
+
+  const entry = stored[key];
+  if (isValidShippingCacheEntry(entry, now)) {
+    shippingQuoteMemoryCache.set(key, entry);
+    return entry.data;
+  }
+
+  return null;
+}
+
+export function seedDirectShippingRatesCache(data: ShippingQuoteResult): void {
+  if (!data || !Array.isArray(data.rates) || data.rates.length === 0) return;
+  const { country, weightGrams, key } = normalizeShippingCacheParams(
+    data.country,
+    data.weightGrams
+  );
+  const now = Date.now();
+  const ttl =
+    data.source === "live" ? LIVE_SHIPPING_CACHE_TTL_MS : FALLBACK_SHIPPING_CACHE_TTL_MS;
+  const entry: CachedShippingEntry = {
+    data: {
+      ...data,
+      country,
+      weightGrams,
+    },
+    expiresAt: now + ttl,
+    updatedAt: now,
+  };
+
+  shippingQuoteMemoryCache.set(key, entry);
+
+  const stored =
+    readSessionStorageJson<Record<string, CachedShippingEntry>>(SHIPPING_CACHE_STORAGE_KEY) || {};
+  const nextStored: Record<string, CachedShippingEntry> = {};
+
+  for (const [k, v] of Object.entries(stored)) {
+    if (isValidShippingCacheEntry(v, now)) {
+      nextStored[k] = v;
+    }
+  }
+  nextStored[key] = entry;
+
+  const keys = Object.keys(nextStored);
+  if (keys.length > MAX_SHIPPING_CACHE_ENTRIES) {
+    keys
+      .sort((a, b) => (nextStored[a].updatedAt || 0) - (nextStored[b].updatedAt || 0))
+      .slice(0, keys.length - MAX_SHIPPING_CACHE_ENTRIES)
+      .forEach((oldestKey) => {
+        delete nextStored[oldestKey];
+      });
+  }
+
+  writeSessionStorageJson(SHIPPING_CACHE_STORAGE_KEY, nextStored);
+}
+
+export function getCachedShippingPreferences(): DirectShippingPreferences {
+  const stored = readSessionStorageJson<DirectShippingPreferences>(SHIPPING_PREFS_STORAGE_KEY);
+  if (!stored || typeof stored !== "object") return {};
+
+  const result: DirectShippingPreferences = {};
+  if (typeof stored.country === "string" && isValidCountryCode(stored.country)) {
+    result.country = stored.country.trim().toUpperCase();
+  }
+  if (typeof stored.selectedRateId === "string" && stored.selectedRateId.length <= 64) {
+    result.selectedRateId = stored.selectedRateId;
+  }
+  if (typeof stored.poReference === "string" && stored.poReference.length <= 80) {
+    result.poReference = stored.poReference;
+  }
+  return result;
+}
+
+export function saveCachedShippingPreferences(patch: DirectShippingPreferences): void {
+  const current = getCachedShippingPreferences();
+  const next: DirectShippingPreferences = { ...current };
+
+  if (patch.country !== undefined) {
+    if (isValidCountryCode(patch.country)) {
+      next.country = patch.country.trim().toUpperCase();
+    }
+  }
+  if (patch.selectedRateId !== undefined) {
+    next.selectedRateId = patch.selectedRateId.slice(0, 64);
+  }
+  if (patch.poReference !== undefined) {
+    next.poReference = patch.poReference.slice(0, 80);
+  }
+
+  writeSessionStorageJson(SHIPPING_PREFS_STORAGE_KEY, next);
+}
+
 export interface DemoCheckoutSessionPayload {
   sessionId: string;
   createdAt: number;
@@ -504,46 +692,113 @@ function decodeClientDemoPayload<T>(token: string): T | null {
   }
 }
 
-export async function fetchDirectStoreConfig(): Promise<{ demoMode: boolean }> {
-  try {
-    const res = await fetch(`${DIRECT_API_BASE_URL}/v1/stripe/config`);
-    if (res.ok) {
-      const data = await res.json();
-      return { demoMode: Boolean(data.demoMode) };
+export async function fetchDirectStoreConfig(options?: {
+  forceRefresh?: boolean;
+}): Promise<{ demoMode: boolean }> {
+  const now = Date.now();
+  if (!options?.forceRefresh) {
+    if (storeConfigMemoryCache && storeConfigMemoryCache.expiresAt > now) {
+      return { demoMode: storeConfigMemoryCache.demoMode };
     }
-  } catch {
-    // Offline / pre-deploy fallback
+    const stored = readSessionStorageJson<CachedStoreConfigEntry>(STORE_CONFIG_CACHE_STORAGE_KEY);
+    if (stored && typeof stored.demoMode === "boolean" && stored.expiresAt > now) {
+      storeConfigMemoryCache = stored;
+      return { demoMode: stored.demoMode };
+    }
   }
-  return { demoMode: true };
+
+  if (inFlightStoreConfigRequest) {
+    return inFlightStoreConfigRequest;
+  }
+
+  const request = (async () => {
+    try {
+      const res = await fetch(`${DIRECT_API_BASE_URL}/v1/stripe/config`);
+      if (res.ok) {
+        const data = await res.json();
+        const entry: CachedStoreConfigEntry = {
+          demoMode: Boolean(data.demoMode),
+          expiresAt: Date.now() + STORE_CONFIG_CACHE_TTL_MS,
+        };
+        storeConfigMemoryCache = entry;
+        writeSessionStorageJson(STORE_CONFIG_CACHE_STORAGE_KEY, entry);
+        return { demoMode: entry.demoMode };
+      }
+    } catch {
+      // Offline / pre-deploy fallback
+    }
+
+    const fallbackEntry: CachedStoreConfigEntry = {
+      demoMode: true,
+      expiresAt: Date.now() + STORE_CONFIG_FALLBACK_TTL_MS,
+    };
+    storeConfigMemoryCache = fallbackEntry;
+    writeSessionStorageJson(STORE_CONFIG_CACHE_STORAGE_KEY, fallbackEntry);
+    return { demoMode: true };
+  })().finally(() => {
+    inFlightStoreConfigRequest = null;
+  });
+
+  inFlightStoreConfigRequest = request;
+  return request;
 }
 
 export async function fetchDirectShippingRates(
   country: string,
-  weightGrams: number
+  weightGrams: number,
+  options?: { forceRefresh?: boolean }
 ): Promise<ShippingQuoteResult> {
-  try {
-    const res = await fetch(`${DIRECT_API_BASE_URL}/v1/stripe/shipping-quote`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ country, weightGrams }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.rates) && data.rates.length > 0) {
-        return data as ShippingQuoteResult;
-      }
+  const normalized = normalizeShippingCacheParams(country, weightGrams);
+
+  if (!options?.forceRefresh) {
+    const cached = getCachedDirectShippingRates(normalized.country, normalized.weightGrams);
+    if (cached) {
+      return cached;
     }
-  } catch {
-    // Fallback below if backend not yet deployed
   }
 
-  return {
-    country: country.toUpperCase(),
-    weightGrams,
-    currency: "USD",
-    source: "fallback",
-    rates: buildFallbackDropshipRates(weightGrams, country),
-  };
+  const existing = inFlightShippingRequests.get(normalized.key);
+  if (existing) {
+    return existing;
+  }
+
+  const request = (async (): Promise<ShippingQuoteResult> => {
+    try {
+      const res = await fetch(`${DIRECT_API_BASE_URL}/v1/stripe/shipping-quote`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          country: normalized.country,
+          weightGrams: normalized.weightGrams,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.rates) && data.rates.length > 0) {
+          const quote = data as ShippingQuoteResult;
+          seedDirectShippingRatesCache(quote);
+          return quote;
+        }
+      }
+    } catch {
+      // Fallback below if backend not yet deployed
+    }
+
+    const fallbackQuote: ShippingQuoteResult = {
+      country: normalized.country,
+      weightGrams: normalized.weightGrams,
+      currency: "USD",
+      source: "fallback",
+      rates: buildFallbackDropshipRates(normalized.weightGrams, normalized.country),
+    };
+    seedDirectShippingRatesCache(fallbackQuote);
+    return fallbackQuote;
+  })().finally(() => {
+    inFlightShippingRequests.delete(normalized.key);
+  });
+
+  inFlightShippingRequests.set(normalized.key, request);
+  return request;
 }
 
 export async function startDirectCheckout(params: {

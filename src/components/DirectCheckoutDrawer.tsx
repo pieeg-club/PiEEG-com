@@ -31,7 +31,10 @@ import {
   fetchDirectShippingRates,
   fetchDirectStoreConfig,
   formatMoneyUsd,
+  getCachedDirectShippingRates,
+  getCachedShippingPreferences,
   normalizeDirectCart,
+  saveCachedShippingPreferences,
   startDirectCheckout,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
@@ -68,6 +71,7 @@ export default function DirectCheckoutDrawer({
   }, [open, initialAddonSlug]);
 
   const [country, setCountry] = useState<string>("GB");
+  const [countryReady, setCountryReady] = useState<boolean>(false);
   const [rates, setRates] = useState<ShippingOptionQuote[]>([]);
   const [selectedRateId, setSelectedRateId] = useState<string>("");
   const [rateSource, setRateSource] = useState<"live" | "fallback">("live");
@@ -80,13 +84,33 @@ export default function DirectCheckoutDrawer({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const trackedOpenRef = useRef<boolean>(false);
 
-  // Detect buyer's country + check whether live Stripe keys are configured on backend
+  // Restore session shipping preferences or detect buyer's country + fetch cached store config
   useEffect(() => {
-    setCountry(detectDefaultCountryClient());
+    const prefs = getCachedShippingPreferences();
+    setCountry(prefs.country || detectDefaultCountryClient());
+    if (prefs.selectedRateId) {
+      setSelectedRateId(prefs.selectedRateId);
+    }
+    if (prefs.poReference) {
+      setPoReference(prefs.poReference);
+      setShowLabFields(true);
+    }
+    setCountryReady(true);
+
     fetchDirectStoreConfig()
       .then((cfg) => setDemoMode(cfg.demoMode))
       .catch(() => {});
   }, []);
+
+  // Persist shipping preferences for the browser session across drawer reopens and page navigations
+  useEffect(() => {
+    if (!countryReady) return;
+    saveCachedShippingPreferences({
+      country,
+      selectedRateId,
+      poReference,
+    });
+  }, [countryReady, country, selectedRateId, poReference]);
 
   // Lock page scroll & handle Escape key while drawer is open
   useEffect(() => {
@@ -128,36 +152,53 @@ export default function DirectCheckoutDrawer({
     });
   }, [open, demoMode, cartSummary.lines, cartSummary.subtotalUsd]);
 
-  // Fetch live Elecrow dropshipping rates from backend whenever open, country, or total weight changes
+  // Serve cached session shipping rates immediately, or debounce uncached backend quotes
   useEffect(() => {
-    if (!open) return;
+    if (!open || !countryReady) return;
+
+    const cached = getCachedDirectShippingRates(country, cartSummary.totalWeightGrams);
+    if (cached) {
+      const nextRates: ShippingOptionQuote[] = Array.isArray(cached.rates) ? cached.rates : [];
+      setRates(nextRates);
+      setRateSource(cached.source === "fallback" ? "fallback" : "live");
+      setSelectedRateId((prev) =>
+        nextRates.some((r) => r.id === prev) ? prev : nextRates[0]?.id || ""
+      );
+      setErrorMsg(null);
+      setLoadingRates(false);
+      return;
+    }
+
     let cancelled = false;
     setLoadingRates(true);
     setErrorMsg(null);
 
-    fetchDirectShippingRates(country, cartSummary.totalWeightGrams)
-      .then((data) => {
-        if (cancelled) return;
-        const nextRates: ShippingOptionQuote[] = Array.isArray(data.rates) ? data.rates : [];
-        setRates(nextRates);
-        setRateSource(data.source === "fallback" ? "fallback" : "live");
-        setSelectedRateId((prev) =>
-          nextRates.some((r) => r.id === prev) ? prev : nextRates[0]?.id || ""
-        );
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setErrorMsg("Could not refresh live shipping quote. Please try again.");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingRates(false);
-      });
+    const timer = window.setTimeout(() => {
+      fetchDirectShippingRates(country, cartSummary.totalWeightGrams)
+        .then((data) => {
+          if (cancelled) return;
+          const nextRates: ShippingOptionQuote[] = Array.isArray(data.rates) ? data.rates : [];
+          setRates(nextRates);
+          setRateSource(data.source === "fallback" ? "fallback" : "live");
+          setSelectedRateId((prev) =>
+            nextRates.some((r) => r.id === prev) ? prev : nextRates[0]?.id || ""
+          );
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setErrorMsg("Could not refresh live shipping quote. Please try again.");
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingRates(false);
+        });
+    }, 250);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [open, country, cartSummary.totalWeightGrams]);
+  }, [open, countryReady, country, cartSummary.totalWeightGrams]);
 
   if (!open || typeof document === "undefined") return null;
 

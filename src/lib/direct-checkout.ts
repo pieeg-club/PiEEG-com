@@ -1,50 +1,105 @@
+import { STORE_PRODUCTS, type StoreProduct } from "@/lib/store-catalog";
+
 export interface DirectCheckoutItemCatalog {
   slug: string;
   name: string;
+  displayName: string;
   shortLabel: string;
   sku: string;
   unitPriceUsd: number;
   weightGrams: number;
   image: string;
   isPrimary?: boolean;
+  companions?: string[];
+  elecrowUrl?: string;
+  storePath: string;
+  hardwarePath: string;
+  githubUrl?: string;
   tagline: string;
 }
 
-export const DIRECT_CHECKOUT_CATALOG: Record<string, DirectCheckoutItemCatalog> = {
-  "ironbci-32": {
-    slug: "ironbci-32",
-    name: "IronBCI-32 (32-Channel Research EEG System)",
-    shortLabel: "IronBCI-32 Board",
-    sku: "PIA24025P",
-    unitPriceUsd: 500,
-    weightGrams: 100,
-    image: "/products/ironbci-32.png",
-    isPrimary: true,
-    tagline: "4x AD7771 24-bit ADCs · STM32H7 · Native BrainFlow SDK",
-  },
-  "ironbci-32-enclosure": {
-    slug: "ironbci-32-enclosure",
-    name: "IronBCI-32 3D-Printed PLA Enclosure",
-    shortLabel: "PLA Case + M2.5 Screws",
-    sku: "PIA40214P",
-    unitPriceUsd: 40,
-    weightGrams: 500,
-    image: "/products/ironbci-32-enclosure/enclosure-closed.png",
-    tagline: "Custom octagonal PLA case with side header windows",
-  },
-  "32ch-wet-cap": {
-    slug: "32ch-wet-cap",
-    name: "32-Channel Wet EEG Cap Kit (Ag/AgCl)",
-    shortLabel: "32-Ch Wet EEG Cap Kit",
-    sku: "PIA24026P",
-    unitPriceUsd: 580,
-    weightGrams: 350,
-    image: "/products/cap32-wet.webp",
-    tagline: "32 sintered Ag/AgCl wet electrodes + 2 ear-clip references (2.54 mm)",
-  },
-};
+function toDirectItem(
+  product: StoreProduct,
+  isPrimary: boolean
+): DirectCheckoutItemCatalog | null {
+  const price = isPrimary
+    ? (product.directPrice ?? (typeof product.price === "number" ? product.price : null))
+    : (typeof product.price === "number" ? product.price : null);
+  if (typeof price !== "number" || !product.sku) return null;
 
-export const IRONBCI32_COMPANION_SLUGS = ["ironbci-32-enclosure", "32ch-wet-cap"] as const;
+  return {
+    slug: product.slug,
+    name: product.name,
+    displayName: product.name,
+    shortLabel: product.shortName || product.name,
+    sku: product.sku,
+    unitPriceUsd: price,
+    weightGrams: product.weightGrams ?? 100,
+    image: product.heroImage,
+    isPrimary,
+    companions: isPrimary ? product.directCompanions : undefined,
+    elecrowUrl: product.elecrowUrl,
+    storePath: product.storePath,
+    hardwarePath: product.hardwarePath,
+    githubUrl: product.githubUrl,
+    tagline: product.tagline,
+  };
+}
+
+// Single source of truth: derived automatically from STORE_PRODUCTS.
+// To enable Buy Direct for a new product, set `directCheckout: true` (plus `directPrice`,
+// `weightGrams`, and optional `directCompanions`) on its entry in `src/lib/store-catalog.ts`.
+const productBySlug = new Map(STORE_PRODUCTS.map((p) => [p.slug, p]));
+const catalogMap: Record<string, DirectCheckoutItemCatalog> = {};
+const companionToPrimaryMap = new Map<string, string>();
+
+for (const product of STORE_PRODUCTS) {
+  if (!product.directCheckout) continue;
+  const primaryItem = toDirectItem(product, true);
+  if (!primaryItem) continue;
+  catalogMap[product.slug] = primaryItem;
+
+  for (const compSlug of product.directCompanions ?? []) {
+    if (!companionToPrimaryMap.has(compSlug)) {
+      companionToPrimaryMap.set(compSlug, product.slug);
+    }
+    if (!catalogMap[compSlug]) {
+      const compProduct = productBySlug.get(compSlug);
+      const compItem = compProduct ? toDirectItem(compProduct, false) : null;
+      if (compItem) {
+        catalogMap[compSlug] = compItem;
+      }
+    }
+  }
+}
+
+export const DIRECT_CHECKOUT_CATALOG: Record<string, DirectCheckoutItemCatalog> = catalogMap;
+
+export function getDirectCompanions(primarySlug: string): DirectCheckoutItemCatalog[] {
+  const slugs = DIRECT_CHECKOUT_CATALOG[primarySlug]?.companions ?? [];
+  return slugs
+    .map((slug) => DIRECT_CHECKOUT_CATALOG[slug])
+    .filter((item): item is DirectCheckoutItemCatalog => Boolean(item));
+}
+
+export function getDirectPrimaryForCompanion(
+  companionSlug: string
+): DirectCheckoutItemCatalog | undefined {
+  const primarySlug = companionToPrimaryMap.get(companionSlug);
+  return primarySlug ? DIRECT_CHECKOUT_CATALOG[primarySlug] : undefined;
+}
+
+export function isDirectCompanionSlug(slug: string): boolean {
+  return companionToPrimaryMap.has(slug);
+}
+
+export function getPrimaryDirectProduct(
+  lines?: Array<{ slug: string }>
+): DirectCheckoutItemCatalog | undefined {
+  if (!Array.isArray(lines)) return undefined;
+  const match = lines.find((l) => Boolean(DIRECT_CHECKOUT_CATALOG[l.slug]?.isPrimary));
+  return match ? DIRECT_CHECKOUT_CATALOG[match.slug] : undefined;
+}
 
 export interface CartLineInput {
   slug: string;

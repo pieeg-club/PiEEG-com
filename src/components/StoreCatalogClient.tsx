@@ -31,18 +31,16 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
-import { IRONBCI32_COMPANION_SLUGS } from "@/lib/direct-checkout";
+import { isDirectCompanionSlug } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
 
 // The /store page lists every product except the hidden ones (PiEEG XR-16).
 const STORE_PRODUCTS = ALL_STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug));
 
-const DIRECT_COMPANION_SET = new Set<string>(IRONBCI32_COMPANION_SLUGS);
-
 function isDirectEligible(product: StoreProduct): boolean {
   if (product.availability !== "InStock") return false;
-  return Boolean(product.directCheckout || DIRECT_COMPANION_SET.has(product.slug));
+  return Boolean(product.directCheckout || isDirectCompanionSlug(product.slug));
 }
 
 const CATEGORY_ICONS: Record<StoreCategory, React.ReactNode> = {

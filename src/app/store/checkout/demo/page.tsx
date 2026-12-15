@@ -26,6 +26,7 @@ import {
   formatMoneyUsd,
   getCachedDirectShippingRates,
   getCountryName,
+  getPrimaryDirectProduct,
   seedDirectShippingRatesCache,
   type DemoCheckoutSessionPayload,
   type ShippingOptionQuote,
@@ -228,15 +229,19 @@ function DemoStripeCheckoutInner() {
         </h1>
         <p className="text-sm text-zinc-500">{loadError}</p>
         <Link
-          href="/store/ironbci-32"
+          href="/store"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to IronBCI-32
+          Back to Store
         </Link>
       </div>
     );
   }
+
+  const primaryProduct = getPrimaryDirectProduct(session.lines);
+  const backHref = primaryProduct?.storePath || "/store";
+  const backLabel = primaryProduct ? `Back to ${primaryProduct.displayName}` : "Back to Store";
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
@@ -256,8 +261,9 @@ function DemoStripeCheckoutInner() {
         <div className="lg:col-span-5 space-y-6">
           <div className="flex items-center justify-between">
             <Link
-              href="/store/ironbci-32"
+              href={backHref}
               className="inline-flex items-center gap-2 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              aria-label={backLabel}
             >
               <ArrowLeft className="w-4 h-4" />
               PiEEG Official Store (Edinburgh, UK)

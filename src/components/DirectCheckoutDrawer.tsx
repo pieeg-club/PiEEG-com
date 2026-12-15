@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import {
   DIRECT_CHECKOUT_CATALOG,
-  IRONBCI32_COMPANION_SLUGS,
   SHIPPING_COUNTRIES,
   detectDefaultCountryClient,
   fetchDirectShippingRates,
@@ -33,6 +32,7 @@ import {
   formatMoneyUsd,
   getCachedDirectShippingRates,
   getCachedShippingPreferences,
+  getDirectCompanions,
   normalizeDirectCart,
   saveCachedShippingPreferences,
   startDirectCheckout,
@@ -43,6 +43,7 @@ import { trackDirectViewCart, trackStripeBeginCheckout } from "@/lib/analytics";
 interface DirectCheckoutDrawerProps {
   open: boolean;
   onClose: () => void;
+  primarySlug?: string;
   elecrowUrl?: string;
   initialAddonSlug?: string;
 }
@@ -50,25 +51,34 @@ interface DirectCheckoutDrawerProps {
 export default function DirectCheckoutDrawer({
   open,
   onClose,
-  elecrowUrl = "https://www.elecrow.com/ironbci-32.html",
+  primarySlug = "ironbci-32",
+  elecrowUrl,
   initialAddonSlug,
 }: DirectCheckoutDrawerProps) {
-  const [boardQty, setBoardQty] = useState<number>(1);
-  const [addonQtys, setAddonQtys] = useState<Record<string, number>>({
-    "ironbci-32-enclosure": 0,
-    "32ch-wet-cap": 0,
-  });
+  const primarySpec =
+    DIRECT_CHECKOUT_CATALOG[primarySlug] || DIRECT_CHECKOUT_CATALOG["ironbci-32"];
+  const companions = useMemo(
+    () => getDirectCompanions(primarySpec.slug),
+    [primarySpec.slug]
+  );
+  const resolvedElecrowUrl = elecrowUrl || primarySpec.elecrowUrl;
+  const primaryDisplayName = primarySpec.displayName || primarySpec.shortLabel;
 
-  // Pre-select a companion add-on when the drawer is opened from its card or product page
+  const [boardQty, setBoardQty] = useState<number>(1);
+  const [addonQtys, setAddonQtys] = useState<Record<string, number>>({});
+
+  // Reset quantities when switching primary product, and pre-select companion add-on when opened from its card/page
   useEffect(() => {
-    if (!open || !initialAddonSlug) return;
-    if ((IRONBCI32_COMPANION_SLUGS as readonly string[]).includes(initialAddonSlug)) {
-      setAddonQtys((prev) => ({
-        ...prev,
-        [initialAddonSlug]: Math.max(1, prev[initialAddonSlug] || 0),
-      }));
+    setBoardQty(1);
+    const nextAddons: Record<string, number> = {};
+    for (const item of companions) {
+      nextAddons[item.slug] = 0;
     }
-  }, [open, initialAddonSlug]);
+    if (initialAddonSlug && companions.some((c) => c.slug === initialAddonSlug)) {
+      nextAddons[initialAddonSlug] = 1;
+    }
+    setAddonQtys(nextAddons);
+  }, [primarySpec.slug, companions, open, initialAddonSlug]);
 
   const [country, setCountry] = useState<string>("GB");
   const [countryReady, setCountryReady] = useState<boolean>(false);
@@ -128,13 +138,13 @@ export default function DirectCheckoutDrawer({
   }, [open, onClose]);
 
   const cartItems = useMemo(() => {
-    const items = [{ slug: "ironbci-32", quantity: boardQty }];
-    for (const slug of IRONBCI32_COMPANION_SLUGS) {
-      const q = addonQtys[slug] || 0;
-      if (q > 0) items.push({ slug, quantity: q });
+    const items = [{ slug: primarySpec.slug, quantity: boardQty }];
+    for (const item of companions) {
+      const q = addonQtys[item.slug] || 0;
+      if (q > 0) items.push({ slug: item.slug, quantity: q });
     }
     return items;
-  }, [boardQty, addonQtys]);
+  }, [primarySpec.slug, companions, boardQty, addonQtys]);
 
   const cartSummary = useMemo(() => normalizeDirectCart(cartItems), [cartItems]);
 
@@ -204,7 +214,6 @@ export default function DirectCheckoutDrawer({
 
   const selectedRate = rates.find((r) => r.id === selectedRateId) || rates[0] || null;
   const preTaxTotal = cartSummary.subtotalUsd + (selectedRate?.priceUsd || 0);
-  const primarySpec = DIRECT_CHECKOUT_CATALOG["ironbci-32"];
 
   const popularCountries = SHIPPING_COUNTRIES.filter((c) => c.popular);
   const otherCountries = SHIPPING_COUNTRIES.filter((c) => !c.popular);
@@ -305,7 +314,7 @@ export default function DirectCheckoutDrawer({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-black text-sm sm:text-base text-zinc-900 dark:text-white truncate">
-                    IronBCI-32
+                    {primaryDisplayName}
                   </h3>
                   <span className="font-black text-base text-zinc-900 dark:text-white shrink-0">
                     {formatMoneyUsd(primarySpec.unitPriceUsd * boardQty)}
@@ -324,7 +333,7 @@ export default function DirectCheckoutDrawer({
                       type="button"
                       onClick={() => setBoardQty((q) => Math.max(1, q - 1))}
                       disabled={boardQty <= 1}
-                      aria-label="Decrease IronBCI-32 quantity"
+                      aria-label={`Decrease ${primaryDisplayName} quantity`}
                       className="p-1.5 text-zinc-600 dark:text-zinc-300 disabled:opacity-35 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-l-xl cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
@@ -335,7 +344,7 @@ export default function DirectCheckoutDrawer({
                     <button
                       type="button"
                       onClick={() => setBoardQty((q) => Math.min(20, q + 1))}
-                      aria-label="Increase IronBCI-32 quantity"
+                      aria-label={`Increase ${primaryDisplayName} quantity`}
                       className="p-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-r-xl cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -371,8 +380,8 @@ export default function DirectCheckoutDrawer({
               <span className="text-[11px] text-zinc-400">Combined parcel rate</span>
             </div>
             <div className="space-y-2">
-              {IRONBCI32_COMPANION_SLUGS.map((slug) => {
-                const item = DIRECT_CHECKOUT_CATALOG[slug];
+              {companions.map((item) => {
+                const slug = item.slug;
                 const qty = addonQtys[slug] || 0;
                 const active = qty > 0;
                 return (
@@ -655,15 +664,17 @@ export default function DirectCheckoutDrawer({
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
               Apple Pay · Google Pay · Card · PDF Tax Invoice
             </span>
-            <a
-              href={elecrowUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white underline underline-offset-2"
-            >
-              Or buy on Elecrow
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            {resolvedElecrowUrl && (
+              <a
+                href={resolvedElecrowUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white underline underline-offset-2"
+              >
+                Or buy on Elecrow
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
           </div>
 
           {demoMode && (

@@ -68,12 +68,15 @@ This recreates `START.html` and `Preview-Licenses.txt`. The preview shares the A
 
 For education and signal analysis. The examples do not provide clinical interpretation.
 
-## Direct Store Stripe Checkout (`IronBCI-32`)
+## Direct Store Stripe Checkout (`IronBCI-32`, `PiEEG-16`)
 
-`IronBCI-32` (`/store/ironbci-32` and `/store`) includes express direct checkout powered by `PiEEG-rest-backend` (`/v1/stripe/*`) alongside the official Elecrow partner listing:
+`IronBCI-32` (`/store/ironbci-32`) and `PiEEG-16` (`/store/pieeg-16`) include express direct checkout powered by `PiEEG-rest-backend` (`/v1/stripe/*`) alongside the official Elecrow partner listings:
 
 - **Zero Secrets on Frontend (Vercel)**: `pieeg-com` holds no Stripe keys. All shipping quotes, Stripe Checkout session creation, order verification, and webhook handling run on `PiEEG-rest-backend` (`NEXT_PUBLIC_API_URL`, defaulting to `https://pieeg-cloud.fly.dev`).
-- **Express Checkout Drawer**: Supports `IronBCI-32` (`100g`, SKU `PIA24025P`) plus optional 1-click lab companions (`IronBCI-32 Enclosure`, `500g`; `32-Channel Wet EEG Cap Kit`, `350g`), quoting live Elecrow `dropshipping=1` pass-through carrier rates.
+- **Single-Source-of-Truth Catalog**: `src/lib/direct-checkout.ts` derives its direct catalog and companion add-ons automatically from `STORE_PRODUCTS` in `src/lib/store-catalog.ts`. To enable Buy Direct for another product:
+  1. Add `directCheckout: true`, `directPrice`, `weightGrams`, and optional `directCompanions` on the product in `src/lib/store-catalog.ts` (and `weightGrams` on its companions).
+  2. Add the matching SKU/price/weight entry in `DIRECT_STORE_CATALOG` in `PiEEG-rest-backend/src/services/stripe.service.ts`.
+- **Express Checkout Drawer**: Supports `IronBCI-32` (`100g`, SKU `PIA24025P`, companions: `IronBCI-32 Enclosure` `500g`, `32-Channel Wet EEG Cap Kit` `350g`) and `PiEEG-16` (`100g`, SKU `CQA240229G16`, companions: `PiEEG Pi 5 Enclosure` `500g`, `16-Channel EEG Cap` `250g`), quoting live Elecrow `dropshipping=1` pass-through carrier rates.
 - **Client-Side Session Caching**: Shipping quotes (keyed by country and parcel weight), store config (`/v1/stripe/config`), and selected shipping details (country, carrier, PO reference) are cached in memory and `sessionStorage` with TTL, in-flight request deduplication, and 250 ms debouncing on uncached cart changes to avoid repeated backend calls within a session.
 - **Demo Mode (No Keys Needed)**: Until `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are added to `PiEEG-rest-backend`, checkout runs in interactive Demo Mode (`/store/checkout/demo` -> `/store/checkout/success`).
 - **Conversion Tracking (GA4 + Google Ads)**: Live Stripe sessions emit GA4 `view_cart`, `begin_checkout`, and deduplicated `purchase` events plus a Google Ads `conversion` event on `/store/checkout/success` (Demo Mode orders are excluded). Set `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_SEND_TO` to use a dedicated Google Ads conversion label for Stripe purchases; otherwise it defaults to `AW-18467963184/NK-nCKfm5oIdELCCm-ZE`.

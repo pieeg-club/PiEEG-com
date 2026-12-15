@@ -32,7 +32,7 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
-import { IRONBCI32_COMPANION_SLUGS } from "@/lib/direct-checkout";
+import { getDirectPrimaryForCompanion } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
@@ -50,11 +50,11 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
 
   const isAvailable = product.availability === "InStock";
   const hasDirectCheckout = Boolean(product.directCheckout && isAvailable);
-  const isDirectCompanion = Boolean(
-    !hasDirectCheckout &&
-      isAvailable &&
-      (IRONBCI32_COMPANION_SLUGS as readonly string[]).includes(product.slug)
-  );
+  const directCompanionPrimary =
+    !hasDirectCheckout && isAvailable
+      ? getDirectPrimaryForCompanion(product.slug)
+      : undefined;
+  const isDirectCompanion = Boolean(directCompanionPrimary);
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
   const isKickstarter = product.availability === "Kickstarter";
@@ -404,8 +404,8 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                         ? "Campaign ends 31 Dec"
                         : hasDirectCheckout
                           ? "Direct checkout live · Also on Elecrow"
-                          : isDirectCompanion
-                            ? "Ships direct with IronBCI-32 or standalone on Elecrow"
+                          : directCompanionPrimary
+                            ? `Ships direct with ${directCompanionPrimary.displayName} or standalone on Elecrow`
                             : "Fulfilled worldwide via Elecrow"}
                   </p>
                 </div>
@@ -561,8 +561,8 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                   </button>
                 )}
 
-                {/* BUTTON 2: Buy Direct on pieeg.com (Active bundle option for IronBCI-32 companions, Coming Soon otherwise) */}
-                {isDirectCompanion ? (
+                {/* BUTTON 2: Buy Direct on pieeg.com (Active bundle option for direct companions, Coming Soon otherwise) */}
+                {directCompanionPrimary ? (
                   <button
                     type="button"
                     onClick={() => setDirectDrawerOpen(true)}
@@ -572,7 +572,7 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                       <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>
                         <span className="block text-sm font-bold">
-                          Bundle with IronBCI-32 Direct Checkout
+                          Bundle with {directCompanionPrimary.displayName} Direct Checkout
                         </span>
                         <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
                           Ships together in one parcel · Stripe, Apple Pay &amp; instant PDF invoice
@@ -1013,12 +1013,13 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
         </div>
       </div>
 
-      {(hasDirectCheckout || isDirectCompanion) && (
+      {(hasDirectCheckout || directCompanionPrimary) && (
         <DirectCheckoutDrawer
           open={directDrawerOpen}
           onClose={() => setDirectDrawerOpen(false)}
-          elecrowUrl={product.elecrowUrl}
-          initialAddonSlug={isDirectCompanion ? product.slug : undefined}
+          primarySlug={hasDirectCheckout ? product.slug : directCompanionPrimary?.slug}
+          elecrowUrl={hasDirectCheckout ? product.elecrowUrl : directCompanionPrimary?.elecrowUrl}
+          initialAddonSlug={directCompanionPrimary ? product.slug : undefined}
         />
       )}
     </div>

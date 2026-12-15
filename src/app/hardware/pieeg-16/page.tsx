@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ExternalLink, ShoppingCart } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
+import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 import PiEEG16Guide from "./PiEEG16Guide";
 
 export const metadata: Metadata = {
@@ -100,24 +101,33 @@ export default function PiEEG16ProductPage() {
               {/* Price comes from the Elecrow catalog (src/data/elecrow-catalog.json) */}
               <ProductPrice productId="pieeg-16" variant="onDark" />
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 mb-4">
+                <DirectCheckoutButton
+                  primarySlug="pieeg-16"
+                  label="Buy Direct"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-base shadow-2xl transition-all duration-200 cursor-pointer"
+                />
                 <Link
                   href="/store/pieeg-16"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-base shadow-2xl hover:opacity-90 hover:scale-[1.02] transition-all duration-200"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-base shadow-2xl hover:opacity-90 hover:scale-[1.02] transition-all duration-200"
                 >
                   <ShoppingCart className="w-5 h-5" />
-                  Buy in Store
+                  View in Store
                 </Link>
                 <a
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl border border-white/20 bg-white/5 text-white hover:bg-white/10 font-bold text-base transition-all duration-200"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl border border-white/20 bg-white/5 text-white hover:bg-white/10 font-bold text-base transition-all duration-200"
                 >
                   GitHub
                   <ExternalLink className="w-4 h-4 opacity-60" />
                 </a>
               </div>
+              <p className="inline-flex items-center gap-2 text-xs text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                Direct checkout on pieeg.com · Stripe, Apple Pay &amp; instant PDF invoice
+              </p>
             </div>
 
             {/* Right: product image */}

@@ -21,6 +21,7 @@ import {
 import {
   fetchDirectOrderStatus,
   formatMoneyUsd,
+  getPrimaryDirectProduct,
   type CompletedOrderReceipt,
 } from "@/lib/direct-checkout";
 import { trackStripePurchase } from "@/lib/analytics";
@@ -116,14 +117,19 @@ function CheckoutSuccessInner() {
         </h1>
         <p className="text-sm text-zinc-500">{error}</p>
         <Link
-          href="/store/ironbci-32"
+          href="/store"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-sm"
         >
-          Return to IronBCI-32 Store Page
+          Return to Store
         </Link>
       </div>
     );
   }
+
+  const primaryProduct = getPrimaryDirectProduct(receipt.lines);
+  const primaryName = primaryProduct?.displayName || receipt.lines[0]?.shortLabel || "PiEEG";
+  const hardwarePath = primaryProduct?.hardwarePath || "/hardware";
+  const githubUrl = primaryProduct?.githubUrl || "https://github.com/pieeg-club";
 
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-10 sm:py-16">
@@ -144,7 +150,7 @@ function CheckoutSuccessInner() {
 
           <div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
-              Thank you, {receipt.customerName.split(" ")[0]}! Your IronBCI-32 order is in.
+              Thank you, {receipt.customerName.split(" ")[0]}! Your {primaryName} order is in.
             </h1>
             <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2 leading-relaxed">
               Confirmation and your commercial invoice receipt are sent to{" "}
@@ -254,21 +260,21 @@ function CheckoutSuccessInner() {
           {/* While You Wait: Prepare Your Lab Setup */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
-              href="/hardware/ironbci-32"
+              href={hardwarePath}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity"
             >
               <BookOpen className="w-4 h-4" />
-              Open IronBCI-32 Interactive Setup Guide
+              Open {primaryName} Interactive Setup Guide
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://github.com/pieeg-club/ironbci-32"
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 font-bold text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             >
               <Code2 className="w-4 h-4 text-cyan-500" />
-              BrainFlow & Firmware GitHub
+              {primaryName} SDK &amp; GitHub
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

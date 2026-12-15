@@ -69,6 +69,8 @@ export interface StoreProduct {
   directCheckout?: boolean;
   directPrice?: number;
   weightGrams?: number;
+  /** Companion add-on slugs offered in the Direct Checkout drawer for this primary product. */
+  directCompanions?: string[];
   elecrowUrl?: string;
   kickstarterUrl?: string;
   hardwarePath: string;
@@ -550,6 +552,10 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("pieeg-16"),
+    directCheckout: true,
+    directPrice: 610,
+    weightGrams: 100,
+    directCompanions: ["pieeg-pi5-enclosure", "16ch-cap"],
     hardwarePath: "/hardware/pieeg-16",
     storePath: "/store/pieeg-16",
     githubUrl: "https://github.com/pieeg-club/PiEEG-16",
@@ -595,9 +601,21 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       { label: "Programmable Gain", value: "1, 2, 4, 6, 8, 12, 24" },
       { label: "Host Platform", value: "Raspberry Pi 4 / Raspberry Pi 5" },
       { label: "Software", value: "MIT Open-Source Python SDK, PiEEG Server, BrainFlow / MNE ready" },
+      { label: "Parcel Weight", value: "100 g" },
       { label: "SKU", value: "CQA240229G16" },
     ],
-    faqs: COMMON_STORE_FAQS,
+    faqs: [
+      {
+        q: "Should I order Direct on pieeg.com or through Elecrow?",
+        a: "Both ship the exact same factory-tested PiEEG-16 hardware worldwide with tracked DHL, FedEx, UPS, or Economy Air. Ordering Direct on pieeg.com gives you express Stripe checkout (Apple Pay, Google Pay, card) with no account required, automatic VAT/Tax ID support, and an instant Edinburgh UK commercial PDF invoice for university or corporate reimbursement.",
+      },
+      {
+        q: "How are shipping costs and taxes calculated for Direct Checkout?",
+        a: "Shipping is quoted live based on exact parcel weight (100 g for PiEEG-16, plus any optional accessories) and your destination country. Applicable taxes are calculated automatically at checkout via Stripe Tax, and institutions can enter their VAT or Tax ID directly.",
+      },
+      COMMON_STORE_FAQS[2],
+      COMMON_STORE_FAQS[3],
+    ],
   },
   {
     slug: "pieeg-24",
@@ -1032,6 +1050,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     directCheckout: true,
     directPrice: 500,
     weightGrams: 100,
+    directCompanions: ["ironbci-32-enclosure", "32ch-wet-cap"],
     hardwarePath: "/hardware/ironbci-32",
     storePath: "/store/ironbci-32",
     githubUrl: "https://github.com/pieeg-club/ironbci-32",
@@ -2042,6 +2061,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("16ch-cap"),
+    weightGrams: 250,
     hardwarePath: "/hardware/16ch-cap",
     storePath: "/store/16ch-cap",
     enclosureLinks: [],
@@ -2116,6 +2136,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("32ch-wet-cap"),
+    weightGrams: 350,
     hardwarePath: "/hardware/32ch-wet-cap",
     storePath: "/store/32ch-wet-cap",
     enclosureLinks: [],
@@ -2445,6 +2466,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("pieeg-pi5-enclosure"),
+    weightGrams: 500,
     hardwarePath: "/hardware/pieeg",
     storePath: "/store/pieeg-pi5-enclosure",
     githubUrl: "https://github.com/pieeg-club/PiEEG-8",
@@ -2549,6 +2571,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("ironbci-32-enclosure"),
+    weightGrams: 500,
     hardwarePath: "/hardware/ironbci-32",
     storePath: "/store/ironbci-32-enclosure",
     enclosureLinks: [],

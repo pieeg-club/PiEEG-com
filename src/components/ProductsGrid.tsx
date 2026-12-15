@@ -48,7 +48,7 @@ const FILTERS = [
 
 export default function ProductsGrid({ products }: ProductsGridProps) {
   const [filter, setFilter] = useState<string>("all");
-  const [directDrawerOpen, setDirectDrawerOpen] = useState<boolean>(false);
+  const [activeDirectSlug, setActiveDirectSlug] = useState<string | null>(null);
 
   const filteredProducts = products.filter((product) => {
     if (filter === "all") return true;
@@ -213,7 +213,7 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                 ) : DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary ? (
                   <button
                     type="button"
-                    onClick={() => setDirectDrawerOpen(true)}
+                    onClick={() => setActiveDirectSlug(product.id)}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-bold transition-all cursor-pointer"
                     aria-label={`Buy ${product.name} Direct on pieeg.com`}
                   >
@@ -264,8 +264,9 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
       </div>
 
       <DirectCheckoutDrawer
-        open={directDrawerOpen}
-        onClose={() => setDirectDrawerOpen(false)}
+        open={Boolean(activeDirectSlug)}
+        onClose={() => setActiveDirectSlug(null)}
+        primarySlug={activeDirectSlug ?? undefined}
       />
     </>
   );

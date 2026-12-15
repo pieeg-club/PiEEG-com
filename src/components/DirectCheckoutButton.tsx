@@ -6,6 +6,7 @@ import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 
 interface DirectCheckoutButtonProps {
   label?: string;
+  primarySlug?: string;
   initialAddonSlug?: string;
   elecrowUrl?: string;
   className?: string;
@@ -13,6 +14,7 @@ interface DirectCheckoutButtonProps {
 
 export default function DirectCheckoutButton({
   label = "Buy Direct",
+  primarySlug = "ironbci-32",
   initialAddonSlug,
   elecrowUrl,
   className = "",
@@ -33,6 +35,7 @@ export default function DirectCheckoutButton({
       <DirectCheckoutDrawer
         open={open}
         onClose={() => setOpen(false)}
+        primarySlug={primarySlug}
         elecrowUrl={elecrowUrl}
         initialAddonSlug={initialAddonSlug}
       />

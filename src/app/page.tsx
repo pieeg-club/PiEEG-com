@@ -122,41 +122,35 @@ function HeroSection() {
             Stream, decode with AI, and ship apps with no drivers or lock-in.
           </p>
 
-          {/* CTAs */}
-          <div className="flex flex-col items-center gap-3 pt-1">
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/store"
-                className="group relative flex items-center gap-2 h-12 bg-zinc-900 dark:bg-zinc-100 px-6 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 shadow-sm transition-colors duration-200 rounded-xl"
-              >
-                <Cpu className="w-4 h-4" />
-                <span>Shop Hardware</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-              <a
-                href="https://cloud.pieeg.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex items-center gap-2 h-12 border border-zinc-900/20 dark:border-zinc-100/25 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-6 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-900 dark:hover:border-zinc-300 transition-colors duration-200 rounded-xl"
-              >
-                <Plus className="w-4 h-4 stroke-[2.25]" />
-                <span>New BCI App</span>
-              </a>
-            </div>
-
-            {/* Tier 2: Secondary tools & documentation */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <StudioMenu />
-              <a
-                href="https://docs.pieeg.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 h-9 border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm px-3.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200 rounded-full"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
-                <span>Docs</span>
-              </a>
-            </div>
+          {/* CTAs — one row on tablet/desktop, a tidy 2-column grid on phones */}
+          <div className="grid w-full max-w-sm grid-cols-2 gap-2.5 pt-1 sm:flex sm:w-auto sm:max-w-none sm:flex-nowrap sm:items-center sm:justify-center sm:gap-3">
+            <Link
+              href="/store"
+              className="group relative col-span-2 order-1 sm:order-none flex justify-center shrink-0 items-center gap-2 h-12 whitespace-nowrap bg-zinc-900 dark:bg-zinc-100 px-5 lg:px-6 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 shadow-sm transition-colors duration-200 rounded-xl"
+            >
+              <Cpu className="w-4 h-4" />
+              <span>Shop Hardware</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="https://cloud.pieeg.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="order-2 sm:order-none flex justify-center shrink-0 items-center gap-2 h-12 whitespace-nowrap border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 lg:px-5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 shadow-2xs hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"
+            >
+              <Plus className="w-4 h-4 stroke-[2.25]" />
+              <span>New BCI App</span>
+            </a>
+            <StudioMenu className="col-span-2 order-4 sm:order-none" />
+            <a
+              href="https://docs.pieeg.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="order-3 sm:order-none flex justify-center shrink-0 items-center gap-2 h-12 whitespace-nowrap border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 lg:px-5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 shadow-2xs hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors duration-200 rounded-xl"
+            >
+              <BookOpen className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
+              <span>Docs</span>
+            </a>
           </div>
 
           {/* Capability strip */}

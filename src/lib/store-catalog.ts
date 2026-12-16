@@ -72,6 +72,8 @@ export interface StoreProduct {
   /** Companion add-on slugs offered in the Direct Checkout drawer for this primary product. */
   directCompanions?: string[];
   elecrowUrl?: string;
+  /** AliExpress listing, sold by our China distributor pieeg.cn. */
+  aliexpressUrl?: string;
   kickstarterUrl?: string;
   hardwarePath: string;
   storePath: string;
@@ -501,6 +503,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     slug: "pieeg-16",
+    aliexpressUrl: "https://www.aliexpress.com/item/1005012953792934.html",
     name: "PiEEG-16",
     shortName: "PiEEG-16",
     eyebrow: "16-Channel Raspberry Pi 5 Shield",

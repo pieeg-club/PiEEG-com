@@ -146,6 +146,7 @@ function catalogInfo(id: string) {
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     slug: "pieeg",
+    aliexpressUrl: "https://www.aliexpress.com/item/1005009394629170.html",
     name: "PiEEG-8",
     shortName: "PiEEG-8",
     eyebrow: "Raspberry Pi 3 / 4 / 5 Shield",

@@ -23,7 +23,7 @@ const ITEMS = [
 ];
 
 /** Hero button: hover (desktop) or tap (phone) opens a choice of Studio or Brain Atlas. */
-export default function StudioMenu() {
+export default function StudioMenu({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -52,7 +52,7 @@ export default function StudioMenu() {
   return (
     <div
       ref={ref}
-      className="group relative"
+      className={`group relative ${className}`}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
       }}
@@ -63,11 +63,11 @@ export default function StudioMenu() {
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         title="BioData Studio and Brain Atlas"
-        className="relative flex items-center gap-2 h-9 border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm pl-3.5 pr-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 group-hover:border-zinc-300 dark:group-hover:border-zinc-700 transition-colors duration-200 rounded-full cursor-pointer"
+        className="relative flex w-full sm:w-auto justify-center shrink-0 items-center gap-2 h-12 whitespace-nowrap border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm pl-4 pr-3.5 lg:pl-5 lg:pr-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100 shadow-2xs hover:bg-zinc-50 dark:hover:bg-zinc-800 group-hover:border-zinc-300 dark:group-hover:border-zinc-600 transition-colors duration-200 rounded-xl cursor-pointer"
       >
-        <FlaskConical className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+        <FlaskConical className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
         <span>BioData Studio</span>
-        <span className="inline-flex items-center rounded-full bg-zinc-900/10 dark:bg-zinc-100/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
+        <span className="inline-flex items-center rounded-full bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:text-zinc-900">
           New
         </span>
         <ChevronDown

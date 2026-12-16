@@ -494,6 +494,32 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                   </a>
                 )}
 
+                {/* TERTIARY CTA: AliExpress listing via our China distributor (pieeg.cn) */}
+                {product.aliexpressUrl && (
+                  <a
+                    href={product.aliexpressUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 transition-colors"
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <ShoppingCart className="w-4 h-4 text-zinc-500 shrink-0" />
+                      <span>
+                        <span className="block text-sm font-bold">
+                          Also Available on AliExpress
+                        </span>
+                        <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
+                          via our partner in China, pieeg.cn
+                        </span>
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-300 shrink-0">
+                      AliExpress
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                )}
+
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center pt-0.5">
                   Sold by PiEEG (Edinburgh, UK) · Dispatched worldwide with DHL, FedEx, UPS &amp; Tracked Air
                 </p>

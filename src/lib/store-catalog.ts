@@ -177,6 +177,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         caption: "Board overview — 8 differential inputs plus Reference and Bias, GPIO 40 pinout",
       },
       {
+        src: "/products/pieeg-8/pieeg8-box.jpg",
+        alt: "PiEEG-8 in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — PiEEG-8, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
+      },
+      {
         src: "/products/pieeg.png",
         alt: "PiEEG-8 8-channel Raspberry Pi EEG shield",
         caption: "PiEEG-8 8-Channel Shield — 40-pin Raspberry Pi HAT form factor",
@@ -275,6 +280,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         src: "/products/octopus-16/octopus16-board-overview.png",
         alt: "Octopus 16 board overview: ADCs, oscillator, XIAO sockets, stacking connector, pogo-pin channel map and XIAO pin map",
         caption: "Board overview — 16 channels plus REF and GND in one pogo-pin cluster, XIAO pin map",
+      },
+      {
+        src: "/products/octopus-16/octopus16-box.jpg",
+        alt: "Octopus-16 in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — Octopus-16, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
       },
       {
         src: "/products/octopus16.png",
@@ -535,6 +545,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         caption: "Board overview — 16 channels plus Reference and Bias, GPIO 40 pinout",
       },
       {
+        src: "/products/pieeg-16/pieeg16-box.jpg",
+        alt: "PiEEG-16 in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — PiEEG-16, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
+      },
+      {
         src: "/products/pieeg16.jpg",
         alt: "PiEEG-16 16-channel EEG shield on a Raspberry Pi",
         caption: "PiEEG-16 — 16-channel high-density Raspberry Pi shield",
@@ -651,6 +666,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         src: "/products/pieeg-24/pieeg24-board-overview.webp",
         alt: "PiEEG-24 board overview: three ADS1299, J2, J3 and J4 electrode headers, 40-pin GPIO header",
         caption: "What's on the board — 3 × ADS1299, 24 channels, J2 / J3 / J4 headers",
+      },
+      {
+        src: "/products/pieeg-24/pieeg24-box.jpg",
+        alt: "PiEEG-24 in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — PiEEG-24, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
       },
       {
         src: "/products/pieeg-24/pieeg24-front-cutout.webp",
@@ -775,6 +795,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         src: "/products/ironbci-8/ironbci8-board-overview.png",
         alt: "IronBCI-8 board overview: Bluetooth, ADC and power boards with electrodes, connectors, switches and LEDs",
         caption: "Board overview — Bluetooth, ADC and power boards, 8 electrodes plus Reference and Bias",
+      },
+      {
+        src: "/products/ironbci-8/ironbci8-box.jpg",
+        alt: "IronBCI in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — IronBCI, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
       },
       {
         src: "/products/ironbci-top.png",
@@ -1023,6 +1048,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         src: "/products/ironbci-32/ironbci32-board-overview.png",
         alt: "IronBCI-32 board overview: 32 electrode channels on four headers, ADCs, MCU, isolation, USB and connectors",
         caption: "Board overview — 32 channels on four 2×10 headers, top and bottom side",
+      },
+      {
+        src: "/products/ironbci-32/ironbci32-box.jpg",
+        alt: "IronBCI-32 in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — IronBCI-32, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
       },
       {
         src: "/products/ironbci-32.png",
@@ -1530,6 +1560,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         caption: "Clean Arduino shield footprint with standard 2.54 mm electrode headers",
       },
       {
+        src: "/products/ardeeg-box.jpg",
+        alt: "ardEEG in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — ardEEG, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
+      },
+      {
         src: "/products/ardeeg-setup.jpg",
         alt: "ardEEG complete setup with Arduino",
         caption: "Ultra-low power operation with wireless Wi-Fi streaming to Python",
@@ -1829,6 +1864,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
         src: "/products/jneeg-board.jpg",
         alt: "JNEEG mounted on NVIDIA Jetson Nano",
         caption: "Direct SPI connection to Jetson Nano for zero-copy GPU inference",
+      },
+      {
+        src: "/products/jneeg-box.jpg",
+        alt: "JNEEG in its PiEEG retail box with welcome card and Bio Data quick-start card",
+        caption: "What's in the box — JNEEG, welcome card with cloud.pieeg.com QR, and Discord / docs quick-start card",
       },
       {
         src: "/products/jneeg-detail.jpg",

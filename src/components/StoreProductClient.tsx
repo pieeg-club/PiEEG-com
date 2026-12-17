@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ZoomableImage, isSchematicImage } from "@/components/store/ZoomableImage";
 import {
   ChevronRight,
   ShoppingCart,
@@ -243,6 +244,15 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                       src={currentGalleryItem.model3d}
                       title={currentGalleryItem.alt}
                       className="absolute inset-0 w-full h-full border-0"
+                    />
+                  </div>
+                ) : isSchematicImage(currentGalleryItem.src) ? (
+                  <div className="relative flex-1">
+                    <ZoomableImage
+                      key={currentGalleryItem.src}
+                      src={currentGalleryItem.src}
+                      alt={currentGalleryItem.alt}
+                      className="object-contain max-h-80 sm:max-h-96 w-auto relative z-10 drop-shadow-2xl"
                     />
                   </div>
                 ) : (

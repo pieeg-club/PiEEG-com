@@ -34,9 +34,9 @@ export const STORE_EXTRAS: Record<string, StoreExtras> = {
     Buy: dynamic(() => import("@/components/octopus-headband-store/OctopusHeadbandSubscribe")),
   },
   "neuroscience-kit": {
-    Docs: dynamic(() => import("@/components/easyexg-store/EasyEXGDocs")),
+    Docs: dynamic(() => import("@/components/neuroscience-kit-store/NeuroscienceKitDocs")),
     Buy: dynamic(() => import("@/components/neuroscience-kit-store/NeuroscienceKitSubscribe")),
-    Guide: dynamic(() => import("@/components/easyexg-store/EasyEXGStoreGuide")),
+    Guide: dynamic(() => import("@/components/neuroscience-kit-store/NeuroscienceKitStoreGuide")),
   },
   "ironbci-128": {
     Docs: dynamic(() => import("@/components/ironbci128-store/IronBCI128Docs")),

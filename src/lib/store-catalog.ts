@@ -1282,7 +1282,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
       {
         src: "/products/neuroscience-kit/neuroscience-kit-whats-inside.webp",
-        alt: "What's in the box: EasyEXG board, Arduino UNO R4 WiFi, battery box, snap electrode cable, 3 jumper wires, 50 gel electrodes, education manual card and gift box",
+        alt: "What's in the box: EasyEXG board, Arduino UNO R4 WiFi, battery box, snap electrode cable, 3 jumper wires, 50 gel electrodes, education manual card and package box",
         caption: "What's in the box — everything you need to start",
       },
       {
@@ -1348,7 +1348,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       { qty: "3×", item: "Jumper wires", detail: "EasyEXG GND, VCC and OUT to the Arduino" },
       { qty: "50×", item: "Disposable gel electrodes", detail: "Ag/AgCl snap electrodes" },
       { qty: "1×", item: "Education manual card", detail: "QR to lessons, games and competitions" },
-      { qty: "1×", item: "Thank-you card and PiEEG gift box" },
+      { qty: "1×", item: "Thank-you card and PiEEG package box" },
     ],
     requirements: [
       "A computer to view the signal: over Wi-Fi, or USB on a laptop running on battery",

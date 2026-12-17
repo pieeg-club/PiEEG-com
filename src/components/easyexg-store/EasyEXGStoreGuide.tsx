@@ -9,7 +9,7 @@
  * Images (plain files): /public/products/easyexg/guide/
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import "./easyexg-store-guide.css";
 import {
   DOCS, EXAMPLES, GH, IMG, MCUS, PACKET, SIGNALS, STEPS, STUDIO_MODES, TROUBLE, WIFI_SETTINGS,
@@ -140,7 +140,21 @@ function Jp1Badge({ jp1 }: { jp1: "open" | "bridged" }) {
 const fmt = (v: number, d = 1) => v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
 
 /* ───────────── guide ───────────── */
-export default function EasyEXGStoreGuide() {
+/**
+ * Optional props let a kit page (e.g. /store/neuroscience-kit) reuse this guide:
+ * `before` adds sections at the top, `setup` replaces "From the box to a live signal",
+ * `toc` adds links before the standard ones, `safetyExtra` adds a first safety bullet.
+ */
+export interface EasyEXGGuideProps {
+  kicker?: string;
+  ariaLabel?: string;
+  toc?: [string, string][];
+  before?: ReactNode;
+  setup?: ReactNode;
+  safetyExtra?: ReactNode;
+}
+
+export default function EasyEXGStoreGuide({ kicker, ariaLabel, toc, before, setup, safetyExtra }: EasyEXGGuideProps) {
   const [sig, setSig] = useState<SignalId>("emg");
   const S = SIGNALS.find((s) => s.id === sig)!;
   const [bridged, setBridged] = useState(false);
@@ -171,17 +185,20 @@ export default function EasyEXGStoreGuide() {
   );
 
   return (
-    <section id="easyexg-guide" aria-label="EasyEXG: signals, setup, wiring, software and examples">
+    <section id="easyexg-guide" aria-label={ariaLabel ?? "EasyEXG: signals, setup, wiring, software and examples"}>
       <div className="wrap">
-        <div className="kicker">Interactive guide</div>
+        <div className="kicker">{kicker ?? "Interactive guide"}</div>
         <nav className="toc" aria-label="Guide sections">
           {[
+            ...(toc ?? []),
             ["signals", "Signals"], ["chain", "How it works"], ["setup", "Set up"], ["wiring", "Wiring"],
             ["software", "Software"], ["calc", "µV calculator"], ["examples", "Examples"], ["help", "Troubleshooting"], ["safety", "Safety"],
           ].map(([id, t]) => (
             <a key={id} href={`#exg-${id}`}>{t}</a>
           ))}
         </nav>
+
+        {before}
 
         {/* ── 1. signals ── */}
         <section id="exg-signals">
@@ -283,6 +300,7 @@ export default function EasyEXGStoreGuide() {
         </section>
 
         {/* ── 3. setup ── */}
+        {setup ?? (
         <section id="exg-setup">
           <div className="sec-head">
             <h2>From the box to a live signal</h2>
@@ -322,6 +340,7 @@ export default function EasyEXGStoreGuide() {
             ))}
           </ol>
         </section>
+        )}
 
         {/* ── 4. wiring ── */}
         <section id="exg-wiring">
@@ -562,6 +581,7 @@ export default function EasyEXGStoreGuide() {
               <h2>Battery only. Not a medical device.</h2>
               <p>EasyEXG has <b>no patient isolation</b>. Full isolation from the mains depends entirely on running from a battery. The DRL current is limited to about 13 µA by design, but that does not protect against a mains fault.</p>
               <ul>
+                {safetyExtra}
                 <li>While electrodes are on a person, EasyEXG and everything cabled to it run from a <b>5 V power bank</b> or a <b>laptop on battery</b>, charger unplugged.</li>
                 <li>Upload sketches with nobody connected. No wall charger, desk supply or mains-powered computer while recording.</li>
                 <li>No diagnosis or treatment. Not on people with a pacemaker or implanted device without a physician&apos;s approval.</li>

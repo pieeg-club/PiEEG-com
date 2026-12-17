@@ -1251,6 +1251,140 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
   },
+  {
+    slug: "neuroscience-kit",
+    name: "PiEEG Neuroscience Education Kit",
+    shortName: "Neuroscience Kit",
+    eyebrow: "Upcoming · EasyEXG + Arduino starter kit",
+    badge: "Coming Soon",
+    tagline: "Everything a class or a curious maker needs to record muscle, heart, eye and brain signals — in one box.",
+    headline: "PiEEG Neuroscience Education Kit — Coming Soon",
+    summary:
+      "A ready-to-use starter kit for neuroscience lessons and projects. An EasyEXG bio-signal amplifier, an Arduino UNO R4 WiFi, a battery box, a snap electrode cable, jumper wires and 50 gel electrodes: stick on three electrodes, connect three wires and see EMG, ECG, EOG or EEG on your computer in minutes. Subscribe and we'll let you know the moment the kit is ready to order.",
+    category: "upcoming",
+    channelFilter: "1ch",
+    channels: "1 channel",
+    platform: "EasyEXG + Arduino UNO R4 WiFi",
+    signals: ["EMG", "ECG", "EOG", "EEG"],
+    gradient: "from-sky-500 to-teal-600",
+    accentText: "text-sky-500",
+    heroImage: "/products/neuroscience-kit/neuroscience-kit-lid.webp",
+    gallery: [
+      {
+        src: "/products/neuroscience-kit/neuroscience-kit-lid.webp",
+        alt: "PiEEG Neuroscience Education Kit box artwork: Explore. Build. Discover. — EEG, ECG, EMG, EOG",
+        caption: "PiEEG Neuroscience Education Kit — Explore. Build. Discover.",
+      },
+      {
+        src: "/products/neuroscience-kit/neuroscience-kit-photo.jpg",
+        alt: "The real PiEEG Neuroscience Education Kit: box, battery box, Arduino UNO R4 WiFi, EasyEXG, snap cable, electrodes, thank-you card and education card",
+        caption: "The real kit — everything that comes in the box",
+      },
+      {
+        src: "/products/neuroscience-kit/neuroscience-kit-whats-inside.webp",
+        alt: "What's in the box: EasyEXG board, Arduino UNO R4 WiFi, battery box, snap electrode cable, 3 jumper wires, 50 gel electrodes, education manual card and gift box",
+        caption: "What's in the box — everything you need to start",
+      },
+      {
+        src: "/products/neuroscience-kit/neuroscience-kit-how-it-works.webp",
+        alt: "How to connect the kit: electrodes to EasyEXG, three jumper wires to the Arduino UNO R4 WiFi, battery box to the DC jack, Wi-Fi to your computer",
+        caption: "How to connect — electrodes → EasyEXG → Arduino → your computer",
+      },
+      {
+        src: "/products/easyexg/easyexg-3d-thumb.png",
+        model3d: "/products/easyexg/3d/easyexg-3d-board.html",
+        alt: "Interactive 3D model of the EasyEXG board included in the kit",
+        caption: "Interactive 3D model of the EasyEXG board — drag to rotate",
+      },
+
+      {
+        src: "/products/easyexg/easyexg-applications.webp",
+        alt: "EasyEXG measuring muscle (EMG), heart (ECG), eye movement (EOG) and brain waves (EEG)",
+        caption: "One kit, four signals — muscle, heart, eyes and brain",
+      },
+      {
+        src: "/products/easyexg/easyexg-board-overview.webp",
+        alt: "EasyEXG board overview: J1 electrode jack, J2 electrode header, J3 output header, INA333, OPA4388, JP1 gain jumper and the signal chain",
+        caption: "EasyEXG board overview — connectors, ICs and the signal chain",
+      },
+    ],
+    price: null,
+    priceLabel: "Coming soon",
+    currency: "USD",
+    sku: null,
+    availability: "ComingSoon",
+    hardwarePath: "/store/neuroscience-kit#subscribe",
+    storePath: "/store/neuroscience-kit",
+    githubUrl: "https://github.com/pieeg-club/EasyEXG",
+    enclosureLinks: enclosuresFor("easyexg"),
+    keySpecs: [
+      { label: "Signals", value: "EMG · ECG · EOG · EEG", sublabel: "1 channel, EasyEXG amplifier" },
+      { label: "Controller", value: "Arduino UNO R4 WiFi", sublabel: "USB or Wi-Fi to your computer" },
+      { label: "Power", value: "Battery box", sublabel: "8 × AA, ON/OFF switch" },
+      { label: "Electrodes", value: "50 gel electrodes", sublabel: "Snap cable included" },
+    ],
+    highlights: [
+      {
+        title: "Everything in One Box",
+        description:
+          "Amplifier, Arduino, battery box, electrode cable, jumper wires and 50 electrodes. Nothing else to buy before the first lesson.",
+      },
+      {
+        title: "Running in Minutes",
+        description:
+          "Three electrodes, one cable and three jumper wires. Upload the open-source EasyEXG sketch and watch your muscles, heart, eyes or brain on screen.",
+      },
+      {
+        title: "Made for Teaching",
+        description:
+          "Battery powered for safe classroom use, with an education manual, games and competitions at pieeg.com/education.",
+      },
+    ],
+    inTheBox: [
+      { qty: "1×", item: "EasyEXG bio-signal board", detail: "EMG, ECG, EOG and EEG amplifier with 3.5 mm electrode jack" },
+      { qty: "1×", item: "Arduino UNO R4 WiFi", detail: "Reads the signal and sends it over USB or Wi-Fi" },
+      { qty: "1×", item: "Battery box", detail: "8 × AA holder with ON/OFF switch and DC plug for the Arduino" },
+      { qty: "1×", item: "Snap electrode cable", detail: "3-lead, 3.5 mm plug" },
+      { qty: "3×", item: "Jumper wires", detail: "EasyEXG GND, VCC and OUT to the Arduino" },
+      { qty: "50×", item: "Disposable gel electrodes", detail: "Ag/AgCl snap electrodes" },
+      { qty: "1×", item: "Education manual card", detail: "QR to lessons, games and competitions" },
+      { qty: "1×", item: "Thank-you card and PiEEG gift box" },
+    ],
+    requirements: [
+      "A computer to view the signal: over Wi-Fi, or USB on a laptop running on battery",
+      "Battery power only while electrodes are on a person",
+      "Final contents and price are announced to subscribers first",
+    ],
+    recommendedWith: ["easyexg", "emg-kit", "ardeeg"],
+    fullSpecs: [
+      { label: "Signals", value: "EMG, ECG, EOG, EEG — one channel at a time" },
+      { label: "Amplifier", value: "EasyEXG: TI INA333 + TI OPA4388, 221× / 1 048× gain, 0.16–501 Hz" },
+      { label: "Controller", value: "Arduino UNO R4 WiFi" },
+      { label: "Wiring", value: "EasyEXG GND → GND, VCC → 5V, OUT → A0 (3 jumper wires)" },
+      { label: "Power", value: "Battery box, 8 × AA, into the Arduino DC jack" },
+      { label: "Electrodes", value: "3-lead snap cable with 3.5 mm plug, 50 disposable gel electrodes" },
+      { label: "Software", value: "Open-source EasyEXG Arduino sketches and Python viewer on GitHub" },
+      { label: "Price & availability", value: "Announced to subscribers first" },
+    ],
+    faqs: [
+      {
+        q: "When will the Neuroscience Education Kit be available?",
+        a: "The kit is in final preparation. Subscribe on this page and we'll email you the moment it is ready to order.",
+      },
+      {
+        q: "Do I need anything else?",
+        a: "Only a computer to see the signal. The amplifier, Arduino, battery box, cables and 50 electrodes are all in the box.",
+      },
+      {
+        q: "Is it safe for students?",
+        a: "Yes, when it runs on battery. Keep the kit on the battery box, and use Wi-Fi or a laptop on battery, while electrodes are on a person. It is an education tool, not a medical device.",
+      },
+      {
+        q: "Can I buy the EasyEXG board on its own?",
+        a: "Yes. EasyEXG is available today in the store and works with any Arduino, ESP32, STM32 or Raspberry Pi Pico.",
+      },
+    ],
+  },
   auraEmgProduct,
   {
     slug: "octopus-headband",

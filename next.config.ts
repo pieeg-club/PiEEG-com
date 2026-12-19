@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
   // SEO-critical redirects from old WordPress site to new Next.js structure
   async redirects() {
     return [
+      // ── Academy: hidden on pieeg.com while it is developed in the academy-pieeg-com repo.
+      //    Delete these two lines to bring it back (the Academy files are still in the code).
+      { source: "/academy", destination: "/", permanent: false },
+      { source: "/academy/:path*", destination: "/", permanent: false },
       // ── Home ────────────────────────────────────────────────────────────────
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/embed/index.html", destination: "/", permanent: true },

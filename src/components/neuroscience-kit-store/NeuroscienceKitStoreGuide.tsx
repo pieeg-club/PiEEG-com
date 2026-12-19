@@ -153,7 +153,6 @@ function KitSetup() {
           <div className="nk-links">
             <a href={`${DOCS}/NEK-TG-003_Neuroscience_Kit_Teachers_Guide.pdf`} target="_blank" rel="noopener">Teacher&apos;s Guide · PDF</a>
             <a href={`${DOCS}/NEK-QSG-002_Neuroscience_Kit_Quick_Start_Safety.pdf`} target="_blank" rel="noopener">Quick Start & Safety · PDF</a>
-            <a href="/academy/body-signals">PiEEG Academy · Body signals</a>
             <a href="mailto:pieeg@pieeg.com?subject=Neuroscience%20Education%20Kit%20class%20set">Ask about class sets</a>
           </div>
         </div>

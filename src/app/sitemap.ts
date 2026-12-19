@@ -16,10 +16,6 @@ const BASE_URL = 'https://pieeg.com';
 const STATIC_ROUTES = [
   '',
   'about',
-  'academy',
-  'academy/signal-processing',
-  'academy/body-signals',
-  'academy/signal-processing/chapter-0',
   'agent',
   'browser',
   'cloud',

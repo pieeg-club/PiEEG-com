@@ -509,7 +509,7 @@ export default function StoreProductClient({
                     <CreditCard className="w-5 h-5 shrink-0" />
                     <span className="text-left">
                       <span className="block leading-tight">Buy Direct on pieeg.com</span>
-                      <span className="block text-[11px] font-medium text-white/85">
+                      <span className="block text-[11px] font-medium opacity-85">
                         Apple Pay · Google Pay · Card · Live Shipping Quote
                       </span>
                     </span>
@@ -578,7 +578,7 @@ export default function StoreProductClient({
                       <ShoppingCart className="w-5 h-5 shrink-0" />
                       <span className="text-left">
                         <span className="block leading-tight">Buy on Elecrow</span>
-                        <span className="block text-[11px] font-medium text-white/80">
+                        <span className="block text-[11px] font-medium opacity-80">
                           Official Manufacturing Partner · Ships Worldwide
                         </span>
                       </span>
@@ -599,7 +599,7 @@ export default function StoreProductClient({
                       <Rocket className="w-5 h-5 shrink-0" />
                       <span className="text-left">
                         <span className="block leading-tight">Back on Kickstarter</span>
-                        <span className="block text-[11px] font-medium text-white/80">
+                        <span className="block text-[11px] font-medium opacity-80">
                           Now Live · Ends 31 Dec
                         </span>
                       </span>

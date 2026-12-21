@@ -41,6 +41,7 @@ import { STORE_EXTRAS } from "@/components/store-extras";
 
 interface StoreProductClientProps {
   product: StoreProduct;
+  companionProducts?: StoreProduct[];
 }
 
 /** "Also Available on AliExpress" — sold by our China distributor pieeg.cn. Same look as the Elecrow option. */
@@ -71,13 +72,17 @@ function AliExpressCta({ url }: { url: string }) {
   );
 }
 
-export default function StoreProductClient({ product }: StoreProductClientProps) {
+export default function StoreProductClient({
+  product,
+  companionProducts: companionProductsProp,
+}: StoreProductClientProps) {
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
   const [showVideo, setShowVideo] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [directDrawerOpen, setDirectDrawerOpen] = useState<boolean>(false);
 
   const isAvailable = product.availability === "InStock";
+  const isOutOfStock = product.availability === "OutOfStock";
   const hasDirectCheckout = Boolean(product.directCheckout && isAvailable);
   const directCompanionPrimary =
     !hasDirectCheckout && isAvailable
@@ -91,9 +96,11 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
   const directPriceDisplay =
     typeof product.directPrice === "number" ? formatUsd(product.directPrice) : priceDisplay;
 
-  const companionProducts = product.recommendedWith
-    .map((slug) => getStoreProduct(slug))
-    .filter((p): p is StoreProduct => Boolean(p));
+  const companionProducts =
+    companionProductsProp ??
+    product.recommendedWith
+      .map((slug) => getStoreProduct(slug))
+      .filter((p): p is StoreProduct => Boolean(p));
 
   const currentGalleryItem =
     product.gallery[activeMediaIndex] ?? product.gallery[0] ?? {
@@ -425,6 +432,11 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                       In Stock · Ready to Ship
                     </span>
+                  ) : isOutOfStock ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      Out of Stock
+                    </span>
                   ) : isKickstarter ? (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                       <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
@@ -438,13 +450,15 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                   <p className="text-[11px] text-zinc-400 mt-1">
                     {ProductBuy
                       ? "Subscribe to hear first"
-                      : isKickstarter
-                        ? "Campaign ends 31 Dec"
-                        : hasDirectCheckout
-                          ? "Direct checkout live · Also on Elecrow"
-                          : directCompanionPrimary
-                            ? `Ships direct with ${directCompanionPrimary.displayName} or standalone on Elecrow`
-                            : "Fulfilled worldwide via Elecrow"}
+                      : isOutOfStock
+                        ? "Currently out of stock"
+                        : isKickstarter
+                          ? "Campaign ends 31 Dec"
+                          : hasDirectCheckout
+                            ? "Direct checkout live · Also on Elecrow"
+                            : directCompanionPrimary
+                              ? `Ships direct with ${directCompanionPrimary.displayName} or standalone on Elecrow`
+                              : "Fulfilled worldwide via Elecrow"}
                   </p>
                 </div>
               </div>
@@ -592,6 +606,15 @@ export default function StoreProductClient({ product }: StoreProductClientProps)
                     </span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
+                ) : isOutOfStock ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/25 text-amber-800 dark:text-amber-200 font-bold text-base cursor-not-allowed"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    Currently Out of Stock
+                  </button>
                 ) : (
                   <button
                     type="button"

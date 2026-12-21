@@ -1,7 +1,13 @@
 import { Metadata } from "next";
-import { buildStoreHubJsonLd } from "@/lib/store-catalog";
+import { buildStoreHubJsonLd, getAllStoreProducts } from "@/lib/store-catalog";
+import {
+  applyLiveAvailability,
+  getLiveAvailability,
+} from "@/lib/store-availability";
 import StoreCatalogClient from "@/components/StoreCatalogClient";
 import BulkOrderSection from "@/components/BulkOrderSection";
+
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "PiEEG Store — Buy Open-Source EEG, EMG & BCI Hardware",
@@ -35,7 +41,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StorePage() {
+export default async function StorePage() {
+  const liveSnapshot = await getLiveAvailability();
+  const products = applyLiveAvailability(getAllStoreProducts(), liveSnapshot);
   const jsonLd = buildStoreHubJsonLd();
 
   return (
@@ -49,7 +57,7 @@ export default function StorePage() {
 
       {/* ── Main Interactive Store Catalog (Above-the-fold conversion layout) ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-16">
-        <StoreCatalogClient />
+        <StoreCatalogClient products={products} />
       </div>
 
       {/* ── Institutional & Bulk Quote Builder ── */}

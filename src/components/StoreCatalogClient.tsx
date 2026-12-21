@@ -35,8 +35,8 @@ import { isDirectCompanionSlug } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
 
-// The /store page lists every product except the hidden ones (PiEEG XR-16).
-const STORE_PRODUCTS = ALL_STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug));
+// Default static catalog (used only if live products prop is omitted).
+const DEFAULT_STORE_PRODUCTS = ALL_STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug));
 
 function isDirectEligible(product: StoreProduct): boolean {
   if (product.availability !== "InStock") return false;
@@ -97,26 +97,38 @@ const CHANNEL_FILTERS: { id: "all" | StoreProduct["channelFilter"]; label: strin
   { id: "accessory", label: "Kits & Gel" },
 ];
 
-export default function StoreCatalogClient() {
+export default function StoreCatalogClient({
+  products,
+}: {
+  products?: StoreProduct[];
+} = {}) {
+  const storeProducts = useMemo(
+    () =>
+      products
+        ? products.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug))
+        : DEFAULT_STORE_PRODUCTS,
+    [products]
+  );
+
   const [category, setCategory] = useState<StoreCategory>("all");
   const [channelFilter, setChannelFilter] = useState<"all" | StoreProduct["channelFilter"]>("all");
   const [directOnly, setDirectOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const directEligibleCount = useMemo(
-    () => STORE_PRODUCTS.filter(isDirectEligible).length,
-    []
+    () => storeProducts.filter(isDirectEligible).length,
+    [storeProducts]
   );
 
   const featuredProducts = useMemo(() => {
     const flagshipSlugs = ["pieeg-16", "ironbci-32", "octobio-kit"];
     return flagshipSlugs
-      .map((slug) => STORE_PRODUCTS.find((p) => p.slug === slug))
+      .map((slug) => storeProducts.find((p) => p.slug === slug))
       .filter((p): p is StoreProduct => Boolean(p));
-  }, []);
+  }, [storeProducts]);
 
   const filteredProducts = useMemo(() => {
-    return STORE_PRODUCTS.filter((p) => {
+    return storeProducts.filter((p) => {
       if (directOnly && !isDirectEligible(p)) return false;
       if (category !== "all" && p.category !== category) return false;
       if (channelFilter !== "all" && p.channelFilter !== channelFilter) return false;
@@ -127,12 +139,13 @@ export default function StoreCatalogClient() {
       }
       return true;
     });
-  }, [category, channelFilter, directOnly, searchQuery]);
+  }, [storeProducts, category, channelFilter, directOnly, searchQuery]);
 
   const showSections = category === "all" && channelFilter === "all" && !directOnly && !searchQuery.trim();
 
   const renderCard = (product: StoreProduct) => {
               const isAvailable = product.availability === "InStock";
+              const isOutOfStock = product.availability === "OutOfStock";
               const isDirectPrimary = Boolean(product.directCheckout && isAvailable);
 
               return (
@@ -150,7 +163,12 @@ export default function StoreCatalogClient() {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                         {product.platform}
                       </span>
-                      {isDirectPrimary ? (
+                      {isOutOfStock ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                          Out of Stock
+                        </span>
+                      ) : isDirectPrimary ? (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-800">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           Direct on pieeg.com
@@ -360,7 +378,12 @@ export default function StoreCatalogClient() {
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-400">
                       {product.eyebrow}
                     </span>
-                    {product.directCheckout ? (
+                    {product.availability === "OutOfStock" ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-amber-500/15 border border-amber-400/30 text-amber-300">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                        Out of stock
+                      </span>
+                    ) : product.directCheckout && product.availability === "InStock" ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-white/8 border border-white/15 text-zinc-200">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         Direct checkout
@@ -449,7 +472,7 @@ export default function StoreCatalogClient() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400">
-            Showing {filteredProducts.length} of {STORE_PRODUCTS.length} products
+            Showing {filteredProducts.length} of {storeProducts.length} products
           </p>
         </div>
 
@@ -484,7 +507,7 @@ export default function StoreCatalogClient() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-900 transition-colors"
                 >
                   {sec.title}
-                  <span className="text-[11px] font-semibold text-zinc-400">{STORE_PRODUCTS.filter(sec.match).length}</span>
+                  <span className="text-[11px] font-semibold text-zinc-400">{storeProducts.filter(sec.match).length}</span>
                 </a>
               ))}
             </nav>

@@ -6,8 +6,15 @@ import {
   getStoreProductPriceDisplay,
   buildStoreProductJsonLd,
   SITE_ORIGIN,
+  type StoreProduct,
 } from "@/lib/store-catalog";
+import {
+  applyLiveAvailabilityToProduct,
+  getLiveAvailability,
+} from "@/lib/store-availability";
 import StoreProductClient from "@/components/StoreProductClient";
+
+export const revalidate = 1800;
 
 export function generateStaticParams() {
   return getAllStoreProducts().map((product) => ({
@@ -71,11 +78,18 @@ export default async function StoreProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getStoreProduct(slug);
+  const baseProduct = getStoreProduct(slug);
 
-  if (!product) {
+  if (!baseProduct) {
     notFound();
   }
+
+  const liveSnapshot = await getLiveAvailability();
+  const product = applyLiveAvailabilityToProduct(baseProduct, liveSnapshot);
+  const companionProducts = product.recommendedWith
+    .map((compSlug) => getStoreProduct(compSlug))
+    .filter((p): p is StoreProduct => Boolean(p))
+    .map((p) => applyLiveAvailabilityToProduct(p, liveSnapshot));
 
   const jsonLd = buildStoreProductJsonLd(product);
 
@@ -87,7 +101,7 @@ export default async function StoreProductPage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <StoreProductClient product={product} />
+      <StoreProductClient product={product} companionProducts={companionProducts} />
     </main>
   );
 }

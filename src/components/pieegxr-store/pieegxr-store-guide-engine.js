@@ -203,7 +203,7 @@ function renderList(){
     b.addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)){ e.preventDefault(); const i=USES.indexOf(U)+(e.key==='ArrowDown'?1:-1); const n=USES[(i+USES.length)%USES.length]; selectUse(n.id); ul.querySelector(`[data-id="${n.id}"]`).focus(); } });
     li.appendChild(b); ul.appendChild(li); });
 }
-function selectUse(id){
+function selectUse(id, updateHash=true){
   U=USES.find(u=>u.id===id);
   ROOT.querySelectorAll('#useList button').forEach(b=>{ const on=b.dataset.id===id; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; });
   { const ul=$('#useList'), sel=ul.querySelector(`[data-id="${id}"]`); if(ul.scrollWidth>ul.clientWidth) ul.scrollLeft=sel.parentElement.offsetLeft-ul.clientWidth/2+sel.clientWidth/2; }
@@ -216,7 +216,7 @@ function selectUse(id){
   $('#demoTitle').textContent=U.title; $('#demoLead').textContent=U.lead;
   $('#with').innerHTML='<span>Use it with</span>'+U.with.map(w=>`<span class="chip">${w}</span>`).join('');
   renderControls(); renderReadout(); sizeCanvas();
-  history.replaceState&&history.replaceState(null,'','#'+U.id);
+  if(updateHash&&history.replaceState) history.replaceState(null,'','#'+U.id);
 }
 function renderControls(){
   const c=$('#controls'); c.innerHTML='';
@@ -406,7 +406,7 @@ ROOT.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
    ========================================================= */
 drawBody(); renderList();
 const start=(location.hash||'').slice(1);
-selectUse(USES.some(u=>u.id===start)?start:'face');
+selectUse(USES.some(u=>u.id===start)?start:'face', false);
 if(USES.some(u=>u.id===start)) later(()=>$('#where').scrollIntoView(),50);
 test.size(3);
 for(let i=0;i<N;i++) advance(1/FS);

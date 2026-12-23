@@ -5,7 +5,7 @@ import { ArrowRight, Cpu, Code, ChevronRight, ExternalLink, Package, Tag, BookOp
 import ProductsGrid from "@/components/ProductsGrid";
 import HardwareSelectorButton from "@/components/HardwareSelectorButton";
 import HeroVideo from "@/components/HeroVideo";
-import BulkOrderSection from "@/components/BulkOrderSection";
+import { BulkQuoteBand } from "@/components/BulkQuoteBand";
 import { ProductPrice } from "@/components/ProductOffer";
 import { enclosuresFor } from "@/lib/thingiverse";
 import { pieegXrKickstarterUrl } from "@/lib/kickstarter";
@@ -443,7 +443,7 @@ export default function ProductsPage() {
                 className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 backdrop-blur-sm text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors duration-200"
               >
                 <GraduationCap className="w-3.5 h-3.5" />
-                <span>Bulk &amp; Academic (5+ · Save up to 20%)</span>
+                <span>Bulk &amp; Academic (11+ boards · Save up to 15%)</span>
               </Link>
               <Link
                 href="#hardware"
@@ -514,9 +514,9 @@ export default function ProductsPage() {
               className="shrink-0 px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent hover:border-cyan-500 text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-all inline-flex items-center gap-2"
             >
               <GraduationCap className="w-4 h-4" />
-              Bulk &amp; Institutional (5+ Units)
+              Bulk &amp; Institutional (11+ boards)
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
-                10–20% Off
+                5–15% Off
               </span>
             </a>
           </div>
@@ -614,7 +614,7 @@ export default function ProductsPage() {
       </section>
 
       {/* Bulk & Institutional Orders Section */}
-      <BulkOrderSection />
+      <BulkQuoteBand />
 
       {/* Why Choose PiEEG */}
       <section className="py-10 sm:py-14">

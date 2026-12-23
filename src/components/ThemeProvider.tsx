@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
+import { isShopPath } from "@/lib/shop/routes";
 
 type Theme = "light" | "dark";
 
@@ -43,7 +44,7 @@ function readStoredTheme(): Theme {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isStoreEntry = pathname === "/store";
+  const isStoreEntry = isShopPath(pathname);
   // The blocking script in the document head has already applied the correct
   // class before paint. Initialize from the same source so the provider's
   // state matches the DOM without causing a flash.

@@ -6,20 +6,25 @@ import {
   getStoreProductPriceDisplay,
   buildStoreProductJsonLd,
   SITE_ORIGIN,
-  type StoreProduct,
 } from "@/lib/store-catalog";
 import {
   applyLiveAvailabilityToProduct,
   getLiveAvailability,
 } from "@/lib/store-availability";
-import StoreProductClient from "@/components/StoreProductClient";
+import { CategoryPage } from "@/components/shop/CategoryPage";
+import { FlagshipPage } from "@/components/shop/FlagshipPage";
+import { ProductPage } from "@/components/shop/ProductPage";
+import { CATEGORIES, getCategory } from "@/lib/shop/categories";
+import { flagshipFaq } from "@/lib/shop/faq";
+import { productFaq } from "@/lib/shop/product-pages";
+import { getShopProduct } from "@/lib/shop/products";
+import { isFlagship } from "@/lib/shop/routes";
+import { getOutOfStock } from "@/lib/shop/stock";
 
 export const revalidate = 1800;
 
 export function generateStaticParams() {
-  return getAllStoreProducts().map((product) => ({
-    slug: product.slug,
-  }));
+  return [...CATEGORIES, ...getAllStoreProducts()].map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -28,6 +33,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const category = getCategory(slug);
+  if (category) {
+    const title = `${category.title} — EEG & Biosignal Hardware | PiEEG Store`;
+    const description = `${category.text} ${category.intro}`;
+    const url = `${SITE_ORIGIN}/store/${slug}`;
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, siteName: "PiEEG Store", images: [`/shop/${category.photo}`], type: "website" },
+    };
+  }
   const product = getStoreProduct(slug);
 
   if (!product) {
@@ -78,30 +95,32 @@ export default async function StoreProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const baseProduct = getStoreProduct(slug);
+  const category = getCategory(slug);
+  if (category) return <CategoryPage category={category} outOfStock={await getOutOfStock()} />;
 
+  const baseProduct = getStoreProduct(slug);
   if (!baseProduct) {
     notFound();
   }
 
-  const liveSnapshot = await getLiveAvailability();
-  const product = applyLiveAvailabilityToProduct(baseProduct, liveSnapshot);
-  const companionProducts = product.recommendedWith
-    .map((compSlug) => getStoreProduct(compSlug))
-    .filter((p): p is StoreProduct => Boolean(p))
-    .map((p) => applyLiveAvailabilityToProduct(p, liveSnapshot));
-
-  const jsonLd = buildStoreProductJsonLd(product);
+  const outOfStock = await getOutOfStock();
+  const live = applyLiveAvailabilityToProduct(baseProduct, await getLiveAvailability());
+  // The structured data says what the page says: the same questions, and nothing is in stock before it is on sale
+  const jsonLd = buildStoreProductJsonLd({
+    ...live,
+    faqs: (isFlagship(slug) ? flagshipFaq(slug) : productFaq(slug)).map(([q, a]) => ({ q, a })),
+    ...(getShopProduct(slug).sale === "very-soon" && { availability: "ComingSoon", elecrowUrl: undefined }),
+  });
 
   return (
-    <main className="flex-1 bg-white dark:bg-zinc-950">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <StoreProductClient product={product} companionProducts={companionProducts} />
-    </main>
+      {isFlagship(slug) ? <FlagshipPage slug={slug} outOfStock={outOfStock} /> : <ProductPage live={live} outOfStock={outOfStock} />}
+    </>
   );
 }

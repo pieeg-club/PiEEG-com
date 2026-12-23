@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:shop": "node --experimental-strip-types --test tests/shop/*.test.mjs",
     "optimize-images": "node scripts/optimize-images.js",
     "update-prices": "node scripts/update-elecrow-prices.mjs"
   },

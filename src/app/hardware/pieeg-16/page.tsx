@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ExternalLink, ShoppingCart } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
-import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 import PiEEG16Guide from "./PiEEG16Guide";
 
 export const metadata: Metadata = {
@@ -102,11 +101,12 @@ export default function PiEEG16ProductPage() {
               <ProductPrice productId="pieeg-16" variant="onDark" />
 
               <div className="flex flex-wrap gap-3 mb-4">
-                <DirectCheckoutButton
-                  primarySlug="pieeg-16"
-                  label="Buy Direct"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-base shadow-2xl transition-all duration-200 cursor-pointer"
-                />
+                <Link
+                  href="/store/pieeg-16"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-base shadow-2xl transition-all duration-200"
+                >
+                  Buy Direct
+                </Link>
                 <Link
                   href="/store/pieeg-16"
                   className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-base shadow-2xl hover:opacity-90 hover:scale-[1.02] transition-all duration-200"

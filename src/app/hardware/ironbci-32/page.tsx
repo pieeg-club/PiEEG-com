@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ExternalLink, Code2 as GitHubIcon, Shield, ShoppingCart } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
-import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 import { enclosuresFor } from "@/lib/thingiverse";
 import IronBCI32Guide from "./IronBCI32Guide";
 
@@ -46,10 +45,12 @@ export default function IronBCI32ProductPage() {
               <ProductPrice productId="ironbci-32" />
 
               <div className="flex flex-wrap gap-3 mb-4">
-                <DirectCheckoutButton
-                  label="Buy Direct"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold shadow-lg transition-all cursor-pointer"
-                />
+                <Link
+                  href="/store/ironbci-32"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold shadow-lg transition-all"
+                >
+                  Buy Direct
+                </Link>
                 <Link
                   href="/store/ironbci-32"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-lg bg-linear-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white font-bold shadow-lg transition-all"

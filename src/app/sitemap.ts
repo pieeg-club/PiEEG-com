@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next';
 import { getAllNews } from '@/lib/news';
 import { getAllTutorials } from '@/lib/tutorials';
 import { getAllGuides } from '@/lib/guides';
+import { CATEGORIES } from '@/lib/shop/categories';
 import { getAllStoreProducts } from '@/lib/store-catalog';
 import {
   getAllOpenIdeas,
@@ -30,6 +31,9 @@ const STATIC_ROUTES = [
   'explore',
   'hardware',
   'store',
+  'store/all',
+  ...CATEGORIES.map(({ slug }) => `store/${slug}`),
+  'store/quote',
   'job',
   'liability',
   'live',

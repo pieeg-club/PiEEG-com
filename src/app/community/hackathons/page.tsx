@@ -150,7 +150,7 @@ const FAQS = [
   },
   {
     q: "Can we also order extra boards at an institutional hackathon discount?",
-    a: "Yes. Alongside sponsored hardware and time for selected events, universities and hackathon organizers can use our institutional fleet tiers (up to 20% off boards plus custom hackathon packs of Octopus-16 and OctoBio kits).",
+    a: "Yes. Alongside sponsored hardware and time for selected events, universities and hackathon organizers get 5% off more than 10 boards, 10% off more than 35 and 15% off more than 60. Octopus 16 boards and OctoBio kits count too.",
   },
 ];
 
@@ -234,10 +234,10 @@ export default function HackathonsPage() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <Link
-                  href="/store#bulk-orders"
+                  href="/store/quote"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-colors"
                 >
-                  <span>Hackathon Fleet Packs</span>
+                  <span>Quote for a Hackathon</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -633,15 +633,15 @@ export default function HackathonsPage() {
                   Need 10–25+ Boards for Your Lab or Event?
                 </h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed">
-                  Alongside sponsored kits for selected events, organizers can
-                  configure custom Hackathon Packs (e.g. 15× Octopus-16 + 10×
-                  EMG Kits) with automatic 10%–20% institutional discounts.
+                  Alongside sponsored kits for selected events, organizers can ask
+                  for a quote with any mix of boards and kits. More than 10
+                  boards are 5% off, more than 35 are 10% off.
                 </p>
                 <Link
-                  href="/store#bulk-orders"
+                  href="/store/quote"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
                 >
-                  <span>Open Fleet Configurator</span>
+                  <span>Get a quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

@@ -252,7 +252,7 @@ export default function ContactPage() {
                 Do you offer educational discounts?
               </summary>
               <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Yes! Universities and educational institutions qualify for 10% off 5+ devices, 20% off 10+ devices, and custom support for hackathons. Contact us with your institution email for details.
+                Yes. More than 10 boards are 5% off, more than 35 are 10% off and more than 60 are 15% off. Ask for a quote on the store page and we reply within 24 hours. We also support hackathons.
               </p>
             </details>
 

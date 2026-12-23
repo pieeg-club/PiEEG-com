@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ExternalLink, ShoppingCart, Layers, Shield, Signal } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
-import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 
 export const metadata: Metadata = {
   title: "16 Channel EEG Cap — PiEEG",
@@ -78,12 +77,12 @@ export default function Cap16Page() {
                   <ShoppingCart className="w-5 h-5" />
                   Buy in Store
                 </Link>
-                <DirectCheckoutButton
-                  primarySlug="pieeg-16"
-                  initialAddonSlug="16ch-cap"
-                  label="Bundle Direct with PiEEG-16"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-900 dark:text-zinc-100 cursor-pointer"
-                />
+                <Link
+                  href="/store/pieeg-16"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-900 dark:text-zinc-100"
+                >
+                  Buy with PiEEG-16
+                </Link>
                 <Link
                   href="/hardware"
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border-2 border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-700 dark:text-zinc-300"

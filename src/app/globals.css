@@ -12,6 +12,55 @@
   --animate-marquee-reverse: marquee-reverse 42s linear infinite;
 }
 
+/* ── Store redesign: only used under /store ─────────────────── */
+@theme {
+  --color-shop-buy: #6a2bff; /* order buttons only */
+  --color-shop-buy-dark: #7c45ff; /* order buttons on a dark picture */
+  --color-shop-signal: #ffd400; /* backgrounds only, never text or thin lines */
+  --color-shop-ink: #17120f;
+  --color-shop-surface: #f4f3f0;
+  --color-shop-soft: #57514b;
+  --color-shop-body: #3f3a35;
+  --color-shop-ondark: #d9d4cd;
+  --color-shop-line: #e3e0da;
+  --color-shop-line-strong: #cfccc6;
+  --color-shop-field: #8f877e;
+  --color-shop-ok: #1b8a3e;
+  --color-shop-error: #b3221a;
+  --color-shop-soon: #efece6;
+}
+
+.shop button:not(:disabled),
+.shop summary {
+  cursor: pointer;
+}
+.shop :focus-visible {
+  outline: 3px solid var(--color-shop-ink);
+  outline-offset: 2px;
+}
+.shop .on-dark :focus-visible {
+  outline-color: #fff;
+}
+/* Rows that scroll sideways, without a scrollbar. In a layer, so md:grid and similar classes can replace them. */
+@layer components {
+  .shop-row {
+    position: relative; /* keeps hidden labels inside from widening the page */
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .shop-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+.shop details > summary {
+  list-style: none;
+}
+.shop details > summary::-webkit-details-marker {
+  display: none;
+}
+
 html {
   overflow-x: hidden;
   /* Optimize scrolling performance */
@@ -20,6 +69,11 @@ html {
 
 html {
   scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

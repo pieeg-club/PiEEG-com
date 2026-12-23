@@ -51,7 +51,7 @@ export const auraEmgProduct: StoreProduct = {
   currency: "USD",
   sku: null,
   availability: "ComingSoon",
-  hardwarePath: "/store/aura-emg#subscribe",
+  hardwarePath: "/hardware/aura-emg",
   storePath: "/store/aura-emg",
   githubUrl: "https://github.com/pieeg-club/Aura",
   enclosureLinks: [],

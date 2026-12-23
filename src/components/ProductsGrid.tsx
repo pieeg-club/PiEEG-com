@@ -6,8 +6,9 @@ import Image from "next/image";
 import { ArrowRight, CreditCard, ExternalLink, Rocket, ShoppingCart, ChevronRight, GraduationCap } from "lucide-react";
 import { ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
-import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { DIRECT_CHECKOUT_CATALOG } from "@/lib/direct-checkout";
+import { isShopProduct } from "@/lib/shop/products";
+import { quoteHref } from "@/lib/shop/routes";
 import type { EnclosureLink } from "@/lib/thingiverse";
 
 interface Product {
@@ -48,7 +49,6 @@ const FILTERS = [
 
 export default function ProductsGrid({ products }: ProductsGridProps) {
   const [filter, setFilter] = useState<string>("all");
-  const [activeDirectSlug, setActiveDirectSlug] = useState<string | null>(null);
 
   const filteredProducts = products.filter((product) => {
     if (filter === "all") return true;
@@ -211,15 +211,14 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                     <ExternalLink className="w-3.5 h-3.5 opacity-75" />
                   </a>
                 ) : DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary ? (
-                  <button
-                    type="button"
-                    onClick={() => setActiveDirectSlug(product.id)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-bold transition-all cursor-pointer"
-                    aria-label={`Buy ${product.name} Direct on pieeg.com`}
+                  <Link
+                    href={`/store/${product.id}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-bold transition-all"
+                    aria-label={`Buy ${product.name} on pieeg.com`}
                   >
                     <CreditCard className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
                     Buy Direct
-                  </button>
+                  </Link>
                 ) : (
                   <Link
                     href={`/store/${product.id}`}
@@ -239,35 +238,20 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                 <div className="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-900 flex items-center justify-between gap-2">
                   <span className="text-[11px] text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1.5">
                     <GraduationCap className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
-                    Ordering 5+ for a lab or university?
+                    More than 10 boards are 5% off
                   </span>
-                  <a
-                    href="#bulk-quote-builder"
-                    onClick={() => {
-                      if (typeof window !== "undefined") {
-                        window.dispatchEvent(
-                          new CustomEvent("pieeg:select-bulk-product", {
-                            detail: { productId: product.id, quantity: 5 },
-                          })
-                        );
-                      }
-                    }}
+                  <Link
+                    href={isShopProduct(product.id) ? quoteHref([{ slug: product.id, qty: 11 }]) : "/store/quote"}
                     className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
                   >
-                    Get 10–20% Bulk Discount →
-                  </a>
+                    Get a quote →
+                  </Link>
                 </div>
               )}
             </div>
           </article>
         ))}
       </div>
-
-      <DirectCheckoutDrawer
-        open={Boolean(activeDirectSlug)}
-        onClose={() => setActiveDirectSlug(null)}
-        primarySlug={activeDirectSlug ?? undefined}
-      />
     </>
   );
 }

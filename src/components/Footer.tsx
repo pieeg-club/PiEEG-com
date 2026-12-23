@@ -62,10 +62,10 @@ export function Footer() {
                 className="h-8 w-auto dark:brightness-0 dark:invert"
               />
             </Link>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-5 max-w-45">
-              Low-cost brain-computer interface hardware for researchers, engineers, and neuroscience labs.
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-5 max-w-45">
+              Cost-efficient brain-computer interface hardware for researchers, engineers, and neuroscience labs.
             </p>
-            <p className="text-[11px] font-medium text-zinc-300 dark:text-zinc-600 uppercase tracking-wider">
+            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               Not a medical device
             </p>
           </div>
@@ -73,7 +73,7 @@ export function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category} className="flex flex-col gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 {category}
               </p>
               <ul className="flex flex-col gap-2.5">
@@ -109,10 +109,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p className="text-xs text-zinc-400 dark:text-zinc-500">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             © {new Date().getFullYear()} PiEEG. For research and engineering purposes only.
           </p>
-          <p className="text-xs text-zinc-300 dark:text-zinc-600">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Cited in 11 academic papers &middot; Featured in 28 media outlets
           </p>
         </div>

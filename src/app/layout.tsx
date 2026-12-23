@@ -7,6 +7,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatAgent } from "@/components/ChatAgent";
 import HeroOctopusCard from "@/components/HeroOctopusCard";
+import { HideOnShop } from "@/components/shop/HideOnShop";
+import { SHOP_PATH } from "@/lib/shop/routes";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,7 +53,7 @@ export default function RootLayout({
     >
       <head>
         <Script id="theme-script" strategy="afterInteractive">
-          {`(function(){try{var p=window.location&&window.location.pathname?window.location.pathname.replace(/\\/+$/,''):'';var t=p==='/store'?'light':localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='light';}var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(t);e.style.colorScheme=t;}catch(_){}})();`}
+          {`(function(){try{var p=window.location&&window.location.pathname?window.location.pathname.replace(/\\/+$/,''):'';var t=${SHOP_PATH}.test(p)?'light':localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='light';}var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(t);e.style.colorScheme=t;}catch(_){}})();`}
         </Script>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-6E5NEF184J"
@@ -114,12 +116,16 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
         <ThemeProvider>
-          <KickstarterTopBar />
-          <Navbar />
+          <HideOnShop>
+            <KickstarterTopBar />
+            <Navbar />
+          </HideOnShop>
           {children}
           <Footer />
-          <ChatAgent />
-          <HeroOctopusCard />
+          <HideOnShop>
+            <ChatAgent />
+            <HeroOctopusCard />
+          </HideOnShop>
         </ThemeProvider>
       </body>
     </html>

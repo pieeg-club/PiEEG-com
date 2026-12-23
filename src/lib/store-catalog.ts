@@ -3,7 +3,7 @@ import { pieegXrKickstarterUrl } from "./kickstarter";
 import { enclosuresFor, type EnclosureLink } from "./thingiverse";
 import { auraEmgProduct } from "./aura-emg-product";
 
-export const SENDY_STORE_LIST_ID = "jsw5exWDIC1KbuAgvAoliQ";
+export { SENDY_STORE_LIST_ID } from "@/lib/shop/newsletter";
 export const SITE_ORIGIN = "https://pieeg.com";
 
 export type StoreCategory =
@@ -124,7 +124,7 @@ const COMMON_STORE_FAQS: StoreFaqItem[] = [
   },
   {
     q: "Can my university or research lab order with a Purchase Order (PO) or bulk discount?",
-    a: "Yes. Orders of 5+ units qualify for 10% to 20% institutional discounts, formal pro-forma invoices, W-8BEN-E / vendor onboarding, and net-30 university PO support.",
+    a: "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off.",
   },
   {
     q: "Is the software and SDK included free of charge?",
@@ -572,7 +572,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ],
     ...catalogInfo("pieeg-16"),
     directCheckout: true,
-    directPrice: 610,
+    directPrice: 590,
     weightGrams: 100,
     directCompanions: ["pieeg-pi5-enclosure", "16ch-cap"],
     hardwarePath: "/hardware/pieeg-16",
@@ -944,7 +944,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     sku: "IRONBCI-16",
     availability: "Kickstarter",
     kickstarterUrl: pieegXrKickstarterUrl("store_ironbci_16"),
-    hardwarePath: "/store/ironbci-16#ironbci16-guide",
+    hardwarePath: "/hardware/ironbci-16",
     storePath: "/store/ironbci-16",
     githubUrl: "https://github.com/pieeg-club/IronBCI_16",
     enclosureLinks: [],
@@ -1082,7 +1082,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ],
     ...catalogInfo("ironbci-32"),
     directCheckout: true,
-    directPrice: 500,
+    directPrice: 499,
     weightGrams: 100,
     directCompanions: ["ironbci-32-enclosure", "32ch-wet-cap"],
     hardwarePath: "/hardware/ironbci-32",
@@ -1186,7 +1186,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     currency: "USD",
     sku: null,
     availability: "ComingSoon",
-    hardwarePath: "/store/ironbci-128#subscribe",
+    hardwarePath: "/hardware/ironbci-128",
     storePath: "/store/ironbci-128",
     enclosureLinks: [],
     keySpecs: [
@@ -1313,7 +1313,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     currency: "USD",
     sku: null,
     availability: "ComingSoon",
-    hardwarePath: "/store/neuroscience-kit#subscribe",
+    hardwarePath: "/hardware/neuroscience-kit",
     storePath: "/store/neuroscience-kit",
     githubUrl: "https://github.com/pieeg-club/EasyEXG",
     enclosureLinks: enclosuresFor("easyexg"),
@@ -1416,7 +1416,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     currency: "USD",
     sku: null,
     availability: "ComingSoon",
-    hardwarePath: "/store/octopus-headband#subscribe",
+    hardwarePath: "/store/octopus-headband",
     storePath: "/store/octopus-headband",
     enclosureLinks: [],
     keySpecs: [
@@ -1819,7 +1819,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       },
     ],
     ...catalogInfo("easyexg"),
-    hardwarePath: "/store/easyexg#easyexg-guide",
+    hardwarePath: "/hardware/easyexg",
     storePath: "/store/easyexg",
     githubUrl: "https://github.com/pieeg-club/EasyEXG",
     enclosureLinks: enclosuresFor("easyexg"),
@@ -2936,6 +2936,7 @@ export function buildStoreProductJsonLd(product: StoreProduct) {
   );
 
   const offerTargetUrl =
+    (product.directCheckout && `${SITE_ORIGIN}${product.storePath}`) ||
     product.elecrowUrl || product.kickstarterUrl || `${SITE_ORIGIN}${product.storePath}`;
 
   const productNode: Record<string, unknown> = {
@@ -2964,7 +2965,7 @@ export function buildStoreProductJsonLd(product: StoreProduct) {
       itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
-        name: "PiEEG (Fulfilled via Official Partner Elecrow)",
+        name: product.directCheckout ? "PiEEG" : "PiEEG (Fulfilled via Official Partner Elecrow)",
       },
       shippingDetails: {
         "@type": "OfferShippingDetails",

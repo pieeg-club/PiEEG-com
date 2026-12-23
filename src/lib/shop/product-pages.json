@@ -1,0 +1,3445 @@
+{
+ "pieeg": {
+  "headline": "Turn your Raspberry Pi into an 8-channel body signal lab.",
+  "bullets": [
+   "8 channels at once",
+   "Snaps onto a Raspberry Pi 3, 4 or 5",
+   "Read it in Python, straight on the Pi"
+  ],
+  "need": [
+   "Raspberry Pi 3, 4, or 5 (not included)",
+   "5V USB battery power bank (mandatory for mains isolation during human recording)",
+   "EEG Cap (8ch Dry or Wet Cap) or EMG/ECG electrode cables"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "8ch-dry-cap",
+   "8ch-wet-cap",
+   "pieeg-pi5-enclosure"
+  ],
+  "whyTitle": "Why PiEEG-8?",
+  "why": [
+   {
+    "title": "Clean signals",
+    "text": "A 24-bit converter made for body signals, with gain from 1 to 24."
+   },
+   {
+    "title": "No PC in between",
+    "text": "Read, watch and record on the Raspberry Pi itself."
+   },
+   {
+    "title": "Used in teaching labs",
+    "text": "An easy first board for students and researchers."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Choose the power source",
+   "Mount the shield on the Raspberry Pi",
+   "Install PiEEG Server",
+   "Connect the electrodes",
+   "Power on and start streaming",
+   "Check the signal",
+   "Record and stream"
+  ],
+  "box": [
+   [
+    1,
+    "PiEEG-8 8-Channel Biosignal Shield",
+    "Assembled & factory-tested PCB with 40-pin GPIO socket"
+   ],
+   [
+    1,
+    "2.54 mm Pin Header & Standoff Set",
+    "Secure mechanical mounting for Raspberry Pi 3, 4, or 5"
+   ],
+   [
+    1,
+    "Open-Source SDK & PiEEG Server Access",
+    "MIT-licensed Python codebase, GUI scripts & documentation"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential + 1 Reference (SRB1) + 1 Bias"
+   ],
+   [
+    "ADC Converter",
+    "Texas Instruments ADS1299 (24-bit Delta-Sigma)"
+   ],
+   [
+    "Sampling Rate",
+    "250 SPS to 16,000 SPS via SPI"
+   ],
+   [
+    "Programmable Gain",
+    "1, 2, 4, 6, 8, 12, 24"
+   ],
+   [
+    "Input-Referred Noise",
+    "1.0 µVpp (250 SPS, Gain 24)"
+   ],
+   [
+    "CMRR",
+    "-110 dB"
+   ],
+   [
+    "Host Compatibility",
+    "Raspberry Pi 3B+, Raspberry Pi 4, Raspberry Pi 5"
+   ],
+   [
+    "Electrode Connector",
+    "Standard 2.54 mm pin header"
+   ],
+   [
+    "Power Source",
+    "5V via Raspberry Pi powered exclusively by battery power bank"
+   ],
+   [
+    "SKU",
+    "CQA240229P1"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/pieeg-8/PE8-DS-001_PiEEG-8_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 323.28 kB, 3 pages, PE8-DS-001"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-MD-002_PiEEG-8_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 154.76 kB, 2 pages, PE8-MD-002"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-PCB-003_PiEEG-8_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB Manufacturing Specification",
+    "meta": "PDF, 148.93 kB, 2 pages, PE8-PCB-003"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-PIN-004_PiEEG-8_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 279.62 kB, 2 pages, PE8-PIN-004"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-QSG-005_PiEEG-8_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 248.12 kB, 3 pages, PE8-QSG-005"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-SW-006_PiEEG-8_Data_Interface_Software_Guide.pdf",
+    "title": "Data Interface & Software Guide",
+    "meta": "PDF, 809.00 kB, 4 pages, PE8-SW-006"
+   },
+   {
+    "url": "/docs/pieeg-8/PE8-ENC-007_PiEEG-8_3D_Printed_Enclosure_Guide.pdf",
+    "title": "3D-Printed Enclosure Guide",
+    "meta": "PDF, 1.04 MB, 2 pages, PE8-ENC-007"
+   }
+  ],
+  "zip": {
+   "url": "/docs/pieeg-8/PiEEG-8_Documentation_Set.zip",
+   "label": "All 7 documents (ZIP, 2.42 MB)"
+  },
+  "code": "https://github.com/pieeg-club/PiEEG-8",
+  "prints": "https://www.thingiverse.com/thing:7377540",
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "PiEEG-8 is not a medical device and isn’t certified by any regulator. It’s for education, research and engineering, never for diagnosis or treatment.",
+    "Power PiEEG-8 only from a 5 V battery. Never from the mains, a wall charger or a computer’s USB port: the board has no isolation circuitry.",
+    "While electrodes are on a person, keep everything connected to the Raspberry Pi on the power bank too, including the monitor.",
+    "The electronics are exposed. Handle the board with anti-static care, and mount or remove the shield only with the power off.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician. Stop if the skin becomes irritated."
+   ]
+  },
+  "guide": "/hardware/pieeg"
+ },
+ "pieeg-24": {
+  "headline": "24 channels on the Raspberry Pi you already have.",
+  "bullets": [
+   "24 channels at once",
+   "Snaps onto a Raspberry Pi 3, 4 or 5",
+   "Checks itself in about 30 seconds"
+  ],
+  "need": [
+   "Raspberry Pi 3, 4 or 5 with a microSD card and Raspberry Pi OS (not included)",
+   "5 V power bank, 3 A output, up to 10,000 mAh (battery only)",
+   "24 EEG electrodes (dry or wet) with 2.54 mm connectors, plus 2 ear-clip electrodes for reference and bias",
+   "Battery-powered monitor, wired keyboard and mouse, or a battery-powered laptop over Wi-Fi"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "32ch-wet-cap",
+   "conductive-gel",
+   "pieeg-16"
+  ],
+  "whyTitle": "Why PiEEG-24?",
+  "why": [
+   {
+    "title": "See more of the head",
+    "text": "Eight more channels than PiEEG-16, for denser brain maps."
+   },
+   {
+    "title": "Very low noise",
+    "text": "Below 1 µV on all 24 channels in the built-in test."
+   },
+   {
+    "title": "Know it works before you start",
+    "text": "One command tests every channel, with no electrodes connected."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Seat the shield on the GPIO header",
+   "Connect twenty-four electrodes",
+   "Power it from the battery only",
+   "Enable SPI and install the SDK",
+   "Run the self-test",
+   "Check the signal before you record",
+   "Plot, record and use the data"
+  ],
+  "box": [
+   [
+    1,
+    "PiEEG-24 24-Channel Biosignal Shield",
+    "3 × ADS1299, 40-pin GPIO socket, J2 / J3 / J4 electrode headers"
+   ],
+   [
+    1,
+    "Open-Source Python SDK (download)",
+    "Driver, self-test, live plot, CSV recording and datasets on GitHub"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "24 biosignal channels + Reference + Bias"
+   ],
+   [
+    "Analog Front End",
+    "3 × Texas Instruments ADS1299 (8 channels each), one shared clock"
+   ],
+   [
+    "Resolution",
+    "24-bit per channel"
+   ],
+   [
+    "Sampling Rate",
+    "250 SPS default; 500, 1000 or 2000 SPS in the SDK (ADS1299 hardware up to 16 kSPS)"
+   ],
+   [
+    "Programmable Gain",
+    "1, 2, 4, 6, 8, 12, 24"
+   ],
+   [
+    "Noise (self-test)",
+    "0.47–0.85 µV on all 24 channels"
+   ],
+   [
+    "Interface",
+    "SPI via the Raspberry Pi 40-pin GPIO header"
+   ],
+   [
+    "Electrode Connectors",
+    "2.54 mm headers: J2 (Ref, Bias, E1–E8), J3 (E9–E16), J4 (E17–E24)"
+   ],
+   [
+    "Board Size",
+    "65 × 56 mm, 4 × Ø 2.7 mm mounting holes at 58 × 49 mm"
+   ],
+   [
+    "Power",
+    "5 V via the Raspberry Pi, from a battery (power bank) only"
+   ],
+   [
+    "Host Platform",
+    "Raspberry Pi 3 / 4 / 5"
+   ],
+   [
+    "Software",
+    "Open-source PiEEG-24 Python SDK: driver, self-test, live plot, CSV recording"
+   ],
+   [
+    "Weight",
+    "70 g"
+   ],
+   [
+    "SKU",
+    "PIA40215P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/pieeg-24/PE24-DS-001_PiEEG-24_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 707.57 kB, 3 pages, PE24-DS-001"
+   },
+   {
+    "url": "/docs/pieeg-24/PE24-MD-002_PiEEG-24_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 296.94 kB, 2 pages, PE24-MD-002"
+   },
+   {
+    "url": "/docs/pieeg-24/PE24-PCB-003_PiEEG-24_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB Manufacturing Specification",
+    "meta": "PDF, 161.79 kB, 2 pages, PE24-PCB-003"
+   },
+   {
+    "url": "/docs/pieeg-24/PE24-PIN-004_PiEEG-24_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 173.47 kB, 3 pages, PE24-PIN-004"
+   },
+   {
+    "url": "/docs/pieeg-24/PE24-QSG-005_PiEEG-24_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 427.83 kB, 2 pages, PE24-QSG-005"
+   },
+   {
+    "url": "/docs/pieeg-24/PE24-SW-006_PiEEG-24_Data_Interface_Software_Guide.pdf",
+    "title": "Data Interface & Software Guide",
+    "meta": "PDF, 163.60 kB, 2 pages, PE24-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/pieeg-24/PiEEG-24_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.57 MB)"
+  },
+  "code": "https://github.com/pieeg-club/PiEEG-24",
+  "prints": null,
+  "faq": [
+   [
+    "Does PiEEG Server support PiEEG-24?",
+    "Not yet. PiEEG-24 has its own Python SDK on GitHub with a driver, self-test, live plot and CSV recording. Stop PiEEG Server before running it, because both use the same GPIO pins."
+   ],
+   [
+    "How do I check the board before using electrodes?",
+    "Run python3 selftest.py. It reads the ID of all three ADS1299 chips, checks the sample rate, measures the noise on every shorted input and shows the internal test signal on all 24 channels, then saves a report image."
+   ],
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "PiEEG-24 is not a medical device and isn’t certified by the FDA, CE or any other regulator. It’s for education, research and engineering only, never for diagnosis or treatment.",
+    "The board has no patient isolation circuitry. Power the Pi, the shield and anything connected to them from a 5 V battery only, and never connect it to mains power.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician first.",
+    "Stop if the skin becomes irritated or the person feels any discomfort."
+   ]
+  },
+  "guide": "/hardware/pieeg-24"
+ },
+ "octopus-16": {
+  "headline": "16 wireless channels, barely bigger than a coin.",
+  "bullets": [
+   "16 dry pins, no gel and no cables",
+   "Bluetooth to your browser",
+   "Works with Garmin watches"
+  ],
+  "need": [
+   "A 3.7 V LiPo battery or a small 5 V power bank",
+   "Desktop Chrome/Edge (for Web Bluetooth) or Python 3.9+ environment"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "16ch-cap",
+   "octobio-kit",
+   "octopus-16-enclosure"
+  ],
+  "whyTitle": "Why Octopus 16?",
+  "why": [
+   {
+    "title": "Put it on and record",
+    "text": "The 16 gold pins are the electrodes. No gel to wash out."
+   },
+   {
+    "title": "Nothing to install",
+    "text": "It connects to Chrome or Edge over Bluetooth."
+   },
+   {
+    "title": "A close look at one area",
+    "text": "Sixteen pins in a few centimetres, often over the visual cortex."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Mount the XIAO and the antenna",
+   "Flash the firmware from your browser",
+   "Unplug from the computer, power it from a battery",
+   "Place it and check pin contact",
+   "Connect in the browser or on your Garmin watch",
+   "Look after the pins"
+  ],
+  "box": [
+   [
+    1,
+    "Octopus 16 Carrier Board with 16 Gold Dry Pogo-Pin Electrodes",
+    "Dual ADS131M08 24-bit analog front-end"
+   ],
+   [
+    1,
+    "Seeed Studio XIAO ESP32-S3 Module",
+    "Pre-flashed with Octopus-16 BLE streaming firmware"
+   ],
+   [
+    1,
+    "Ear-Clip Reference Cable & Strap Mount Hardware",
+    "Ready for headband or 3D-printed enclosure assembly"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16 EEG channels + Reference + Bias"
+   ],
+   [
+    "ADCs",
+    "2× Texas Instruments ADS131M08 (24-bit simultaneous sampling)"
+   ],
+   [
+    "Microcontroller",
+    "Seeed Studio XIAO ESP32-S3 (Dual-core Xtensa LX7 @ 240 MHz)"
+   ],
+   [
+    "Wireless Protocol",
+    "Bluetooth Low Energy (BLE 5.0) & USB-C Serial"
+   ],
+   [
+    "Sampling Rate",
+    "250 SPS per channel across all 16 channels"
+   ],
+   [
+    "Electrode Interface",
+    "16 integrated spring-loaded dry pogo pins + external solder/header pads"
+   ],
+   [
+    "Cloud & App Support",
+    "PiEEG Cloud, bioIDE, octoBridge, Garmin octoWatch, Python SDK"
+   ],
+   [
+    "SKU",
+    "PIA24027P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/octopus-16/OC16-DS-001_Octopus-16_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 366.18 kB, 3 pages, OC16-DS-001"
+   },
+   {
+    "url": "/docs/octopus-16/OC16-MD-002_Octopus-16_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 287.51 kB, 2 pages, OC16-MD-002"
+   },
+   {
+    "url": "/docs/octopus-16/OC16-PCB-003_Octopus-16_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB & Manufacturing Specification",
+    "meta": "PDF, 156.20 kB, 2 pages, OC16-PCB-003"
+   },
+   {
+    "url": "/docs/octopus-16/OC16-PIN-004_Octopus-16_Electrode_Array_Pinout_Guide.pdf",
+    "title": "Electrode Array & Pinout Guide",
+    "meta": "PDF, 361.29 kB, 3 pages, OC16-PIN-004"
+   },
+   {
+    "url": "/docs/octopus-16/OC16-QSG-005_Octopus-16_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 179.50 kB, 3 pages, OC16-QSG-005"
+   },
+   {
+    "url": "/docs/octopus-16/OC16-SW-006_Octopus-16_Bluetooth_Interface_Software_Guide.pdf",
+    "title": "Bluetooth Interface & Software Guide",
+    "meta": "PDF, 195.00 kB, 3 pages, OC16-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/octopus-16/Octopus-16_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.24 MB)"
+  },
+  "code": "https://github.com/pieeg-club/Octopus_16",
+  "prints": "https://www.thingiverse.com/thing:7386761",
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "Octopus 16 is not a medical device and isn’t certified by any regulator. It’s for education, research and engineering, never for diagnosis or treatment.",
+    "Only wear it on battery power. Unplug the USB-C cable from the computer first.",
+    "Press gently. The pins should rest on the scalp, not dig in. Stop if the skin becomes sore or irritated.",
+    "Building an SSVEP interface? Flickering stimuli can trigger seizures in people with photosensitive epilepsy. Screen participants and keep stimuli small.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician."
+   ]
+  },
+  "guide": "/hardware/octopus-16"
+ },
+ "ironbci": {
+  "headline": "8 wireless channels you can wear.",
+  "bullets": [
+   "8 channels over Bluetooth",
+   "50 mm across, runs on a small battery",
+   "Python, Android and browser"
+  ],
+  "need": [
+   "Rechargeable LiPo battery (3.7V)",
+   "8-Channel Dry or Wet EEG Cap or EMG electrode cables"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "8ch-dry-cap",
+   "8ch-wet-cap",
+   "emg-kit"
+  ],
+  "whyTitle": "Why IronBCI?",
+  "why": [
+   {
+    "title": "Move freely",
+    "text": "Clip it to a headband, a cap or the open 3D-printed headset."
+   },
+   {
+    "title": "Steady while you move",
+    "text": "Power, radio and signal sit on three separate boards."
+   },
+   {
+    "title": "Use it anywhere",
+    "text": "Computer, browser or Android phone."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Check the battery polarity, then connect it",
+   "Set the two switches",
+   "Charge over Micro USB",
+   "Connect the electrodes",
+   "Pair over Bluetooth",
+   "Check the signal",
+   "Record and stream"
+  ],
+  "box": [
+   [
+    1,
+    "IronBCI 3-Layer Wireless BCI Stack",
+    "Pre-assembled ADC board + BLE 5 MCU board + power board"
+   ],
+   [
+    1,
+    "Open-Source 3D Enclosure & Headset STL Files",
+    "Downloadable via Thingiverse for custom wearable mounting"
+   ],
+   [
+    1,
+    "Python & Android SDK Access",
+    "Full source code on GitHub"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential channels + Reference + Bias"
+   ],
+   [
+    "ADC",
+    "24-bit TI ADS1299 @ 250 SPS"
+   ],
+   [
+    "Connectivity",
+    "Bluetooth Low Energy 5.0 (BLE)"
+   ],
+   [
+    "Dimensions",
+    "50 mm diameter circular stack"
+   ],
+   [
+    "SDK Support",
+    "Python, Android, Web Bluetooth (PiEEG Cloud)"
+   ],
+   [
+    "SKU",
+    "PIA24023P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/ironbci-8/IB8-DS-001_IronBCI-8_Product_Datasheet.pdf",
+    "title": "IronBCI-8 Product Datasheet",
+    "meta": "PDF, 536.76 kB, 3 pages, IB8-DS-001"
+   },
+   {
+    "url": "/docs/ironbci-8/IB8-MD-002_IronBCI-8_Mechanical_Assembly_Drawing.pdf",
+    "title": "IronBCI-8 Mechanical & Assembly Drawing",
+    "meta": "PDF, 1.45 MB, 3 pages, IB8-MD-002"
+   },
+   {
+    "url": "/docs/ironbci-8/IB8-PCB-003_IronBCI-8_PCB_Manufacturing_Specification.pdf",
+    "title": "IronBCI-8 PCB & Manufacturing Specification",
+    "meta": "PDF, 223.93 kB, 2 pages, IB8-PCB-003"
+   },
+   {
+    "url": "/docs/ironbci-8/IB8-PIN-004_IronBCI-8_Connector_Electrode_Battery_Guide.pdf",
+    "title": "IronBCI-8 Connector, Electrode & Battery Guide",
+    "meta": "PDF, 576.05 kB, 3 pages, IB8-PIN-004"
+   },
+   {
+    "url": "/docs/ironbci-8/IB8-QSG-005_IronBCI-8_Quick_Start_Safety_Guide.pdf",
+    "title": "IronBCI-8 Quick Start & Safety Guide",
+    "meta": "PDF, 312.44 kB, 3 pages, IB8-QSG-005"
+   },
+   {
+    "url": "/docs/ironbci-8/IB8-SW-006_IronBCI-8_Bluetooth_Interface_Software_Guide.pdf",
+    "title": "IronBCI-8 Bluetooth Interface & Software Guide",
+    "meta": "PDF, 331.96 kB, 4 pages, IB8-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/ironbci-8/IronBCI-8_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 2.76 MB)"
+  },
+  "code": "https://github.com/pieeg-club/ironbci",
+  "prints": "https://www.thingiverse.com/thing:7375230",
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "IronBCI is not a medical device and isn’t certified by any regulator. It’s for education, research and engineering, never for diagnosis or treatment.",
+    "Check battery polarity before the first connection. A reversed JST plug damages the board.",
+    "Don’t wear or record while charging. Remove the electrodes before plugging in the Micro USB cable.",
+    "Treat the LiPo with care: don’t puncture, crush or short it, and stop using a cell that has swollen.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician. Stop if the skin becomes irritated."
+   ]
+  },
+  "guide": "/hardware/ironbci"
+ },
+ "ironbci-16": {
+  "headline": "16 wireless channels in a 50 mm stack.",
+  "bullets": [
+   "16 channels over Bluetooth",
+   "Runs from a power bank",
+   "Opens in Chrome or Edge"
+  ],
+  "need": [
+   "5 V power bank and a Micro-USB cable (battery power only)",
+   "16 dry or gel electrodes with 2.54 mm connectors, plus 2 ear clips for REF and BIAS",
+   "EEG cap or headband",
+   "Chrome or Edge with Bluetooth LE, or Python 3.8+"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "16ch-cap",
+   "ironbci",
+   "pieeg-xr"
+  ],
+  "whyTitle": "Why IronBCI-16?",
+  "why": [
+   {
+    "title": "16 channels, no cable to the computer",
+    "text": "All channels are read together and sent over Bluetooth."
+   },
+   {
+    "title": "Opens in the browser",
+    "text": "Live view, filters and recording, with nothing to install."
+   },
+   {
+    "title": "Small and open",
+    "text": "A motion sensor on board, open firmware and a Python kit."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Connect sixteen electrodes",
+   "Power it from the battery only",
+   "Connect over Bluetooth",
+   "Check the signal before you record",
+   "Plot, record and use the data"
+  ],
+  "box": [
+   [
+    1,
+    "IronBCI-16 two-board stack",
+    "ADC board (2 × ADS1299) + Bluetooth board (STM32WB55), assembled on standoffs"
+   ],
+   [
+    1,
+    "Open-source firmware, Python SDK and datasets",
+    "github.com/pieeg-club/IronBCI_16"
+   ],
+   [
+    1,
+    "PiEEG Cloud and JavaScript SDK support",
+    "Web Bluetooth, device id ironbci-16"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16 single-ended channels + Reference + Bias"
+   ],
+   [
+    "ADC",
+    "2 × TI ADS1299, 24-bit, 250 SPS per channel"
+   ],
+   [
+    "Input Noise",
+    "≈ 1.0 µVpp"
+   ],
+   [
+    "MCU & Radio",
+    "STM32WB55, Bluetooth LE 5, chip antenna"
+   ],
+   [
+    "Motion Sensor",
+    "LSM6DS3 accelerometer + gyroscope"
+   ],
+   [
+    "Expansion",
+    "UART, I²C and SWD headers"
+   ],
+   [
+    "Power",
+    "5 V Micro-USB from a power bank, isolated DC-DC"
+   ],
+   [
+    "Dimensions",
+    "Ø 50 mm, two stacked boards, 4 × Ø 3 mm holes"
+   ],
+   [
+    "Software",
+    "PiEEG Cloud, JavaScript SDK, Python SDK (bleak)"
+   ],
+   [
+    "Availability",
+    "IronBCI-16 Pro reward on the PiEEG XR Kickstarter (Ends 31 Dec)"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/ironbci-16/IB16-DS-001_IronBCI-16_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 1.22 MB, 3 pages, IB16-DS-001"
+   },
+   {
+    "url": "/docs/ironbci-16/IB16-MD-002_IronBCI-16_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 287.12 kB, 2 pages, IB16-MD-002"
+   },
+   {
+    "url": "/docs/ironbci-16/IB16-PCB-003_IronBCI-16_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB Manufacturing Specification",
+    "meta": "PDF, 138.20 kB, 2 pages, IB16-PCB-003"
+   },
+   {
+    "url": "/docs/ironbci-16/IB16-PIN-004_IronBCI-16_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 302.73 kB, 2 pages, IB16-PIN-004"
+   },
+   {
+    "url": "/docs/ironbci-16/IB16-QSG-005_IronBCI-16_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 575.55 kB, 1 page, IB16-QSG-005"
+   },
+   {
+    "url": "/docs/ironbci-16/IB16-SW-006_IronBCI-16_Bluetooth_Interface_Software_Guide.pdf",
+    "title": "Bluetooth Interface & Software Guide",
+    "meta": "PDF, 156.44 kB, 2 pages, IB16-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/ironbci-16/IronBCI-16_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 2.11 MB)"
+  },
+  "code": "https://github.com/pieeg-club/IronBCI_16",
+  "prints": null,
+  "faq": [
+   [
+    "How do I buy IronBCI-16?",
+    "IronBCI-16 is offered as the IronBCI-16 Pro reward in the PiEEG XR Kickstarter campaign. Back the campaign on Kickstarter and choose the IronBCI-16 Pro reward. Super Early Bird pricing is limited to the first backers."
+   ],
+   [
+    "What software does it work with?",
+    "PiEEG Cloud in Chrome or Edge (Web Bluetooth), the PiEEG JavaScript SDK with device 'ironbci-16', and the Python SDK in the IronBCI_16 GitHub repository for live plots and Excel or CSV recording."
+   ],
+   [
+    "How is it powered?",
+    "From a 5 V power bank on the Micro-USB socket. Never use a wall charger or a computer USB port while electrodes are on a person."
+   ],
+   [
+    "Which electrodes can I use?",
+    "Dry or gel electrodes with 2.54 mm connectors: E1–E8 on the 10-pin header with BIAS and REF, E9–E16 on the 8-pin header. Ear clips work well for REF and BIAS."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "IronBCI-16 is not a medical device and isn’t certified by the FDA, CE or any other regulator. It’s for education, research and engineering only, never for diagnosis or treatment.",
+    "Power it from a 5 V power bank or battery only. Never use a wall charger, a desk power supply or a computer USB port while electrodes are on a person.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician first.",
+    "Stop if the skin becomes irritated or the person feels any discomfort."
+   ]
+  },
+  "guide": "/hardware/ironbci-16"
+ },
+ "microbci": {
+  "headline": "8 channels for people who build with STM32.",
+  "bullets": [
+   "8 channels at once",
+   "Fits the STM32 NUCLEO-WB55",
+   "C firmware, Python and mobile"
+  ],
+  "need": [
+   "STM32 NUCLEO-WB55 board (not included)",
+   "Battery power source (5V)",
+   "8-Channel EEG Cap or EMG/ECG electrodes"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "8ch-dry-cap",
+   "emg-kit",
+   "8ch-wet-cap"
+  ],
+  "whyTitle": "Why MicroBCI?",
+  "why": [
+   {
+    "title": "Your code on the chip",
+    "text": "Run C, FreeRTOS or DSP filters right on the microcontroller."
+   },
+   {
+    "title": "Made for embedded labs",
+    "text": "A proper 8-channel front end for student and lab projects."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "MicroBCI 8-Channel STM32 Shield",
+    "Compatible with STM32 NUCLEO-WB55 headers"
+   ],
+   [
+    1,
+    "STM32 Firmware, Python & Mobile SDK",
+    "Open-source on GitHub"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential channels + Reference + Bias"
+   ],
+   [
+    "Host Platform",
+    "STM32 NUCLEO-WB55"
+   ],
+   [
+    "Sampling Rate",
+    "250 SPS @ 24-bit resolution"
+   ],
+   [
+    "Programmable Gain",
+    "1, 2, 4, 6, 8, 12, 24"
+   ],
+   [
+    "SKU",
+    "PIA24024P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/microbci/MB-DS-001_MicroBCI_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 665.48 kB, 3 pages, MB-DS-001"
+   },
+   {
+    "url": "/docs/microbci/MB-MD-002_MicroBCI_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 313.29 kB, 2 pages, MB-MD-002"
+   },
+   {
+    "url": "/docs/microbci/MB-PCB-003_MicroBCI_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB & Manufacturing Specification",
+    "meta": "PDF, 331.66 kB, 2 pages, MB-PCB-003"
+   },
+   {
+    "url": "/docs/microbci/MB-PIN-004_MicroBCI_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 468.42 kB, 2 pages, MB-PIN-004"
+   },
+   {
+    "url": "/docs/microbci/MB-QSG-005_MicroBCI_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 205.72 kB, 3 pages, MB-QSG-005"
+   },
+   {
+    "url": "/docs/microbci/MB-SW-006_MicroBCI_Firmware_Bluetooth_Software_Guide.pdf",
+    "title": "Firmware, Bluetooth & Software Guide",
+    "meta": "PDF, 292.49 kB, 3 pages, MB-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/microbci/MicroBCI_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.81 MB)"
+  },
+  "code": "https://github.com/pieeg-club/MicroBCI",
+  "prints": null,
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/microbci"
+ },
+ "jneeg": {
+  "headline": "Run AI on live body signals, on a Jetson Nano.",
+  "bullets": [
+   "8 channels at once",
+   "Plugs into the Jetson Nano",
+   "PyTorch, TensorFlow and Keras"
+  ],
+  "need": [
+   "NVIDIA Jetson Nano Developer Kit (not included)",
+   "Isolated battery power supply",
+   "8-Channel EEG Cap or EMG/ECG electrode kit"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "8ch-dry-cap",
+   "8ch-wet-cap",
+   "emg-kit"
+  ],
+  "whyTitle": "Why JNEEG?",
+  "why": [
+   {
+    "title": "AI next to the signal",
+    "text": "Your model runs on the Jetson, with no network delay."
+   },
+   {
+    "title": "Made for robots",
+    "text": "Camera and body signals on one board."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "JNEEG 8-Channel Shield for Jetson Nano",
+    "40-pin GPIO compatible"
+   ],
+   [
+    1,
+    "Python & Deep Learning Example Suite",
+    "Open-source repository on GitHub"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential + Reference + Bias"
+   ],
+   [
+    "Host Compatibility",
+    "NVIDIA Jetson Nano"
+   ],
+   [
+    "ADC Resolution",
+    "24-bit, 250 SPS to 16 kSPS"
+   ],
+   [
+    "Programmable Gain",
+    "1, 2, 4, 6, 8, 12, 24"
+   ],
+   [
+    "SKU",
+    "CQA240229JN"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/jneeg/JN-DS-001_JNEEG_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 449.26 kB, 3 pages, JN-DS-001"
+   },
+   {
+    "url": "/docs/jneeg/JN-MD-002_JNEEG_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 333.52 kB, 2 pages, JN-MD-002"
+   },
+   {
+    "url": "/docs/jneeg/JN-PCB-003_JNEEG_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB & Manufacturing Specification",
+    "meta": "PDF, 159.10 kB, 2 pages, JN-PCB-003"
+   },
+   {
+    "url": "/docs/jneeg/JN-PIN-004_JNEEG_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 329.31 kB, 2 pages, JN-PIN-004"
+   },
+   {
+    "url": "/docs/jneeg/JN-QSG-005_JNEEG_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 199.16 kB, 3 pages, JN-QSG-005"
+   },
+   {
+    "url": "/docs/jneeg/JN-SW-006_JNEEG_Data_Interface_Software_Guide.pdf",
+    "title": "Data Interface & Software Guide",
+    "meta": "PDF, 358.96 kB, 3 pages, JN-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/jneeg/JNEEG_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.48 MB)"
+  },
+  "code": "https://github.com/Pi-EEG/EEG-with-JetsonNano",
+  "prints": null,
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/jneeg"
+ },
+ "ardeeg": {
+  "headline": "Your Arduino can read your body.",
+  "bullets": [
+   "8 channels at once",
+   "Stacks on an Arduino UNO R4 WiFi",
+   "Data over Wi-Fi"
+  ],
+  "need": [
+   "Arduino UNO R4 WiFi (not included)",
+   "5V battery pack (required for isolated recording)",
+   "8-Channel EEG Cap or EMG/ECG electrode kit"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "8ch-dry-cap",
+   "emg-kit",
+   "8ch-wet-cap"
+  ],
+  "whyTitle": "Why ardEEG?",
+  "why": [
+   {
+    "title": "The Arduino you know",
+    "text": "Program it in the Arduino IDE and watch the signals in Python."
+   },
+   {
+    "title": "Hours on a small battery",
+    "text": "A good fit for student projects, prosthetics and robots."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Seat the shield on the Arduino",
+   "Connect the electrodes",
+   "Put your network into the sketch and the script",
+   "Upload, then unplug the USB cable",
+   "Power it from the battery",
+   "Run the Python script",
+   "Check it works: a blink, then alpha"
+  ],
+  "box": [
+   [
+    1,
+    "ardEEG 8-Channel Shield",
+    "Stackable Arduino UNO R4 WiFi form factor"
+   ],
+   [
+    1,
+    "Arduino Firmware & Python Receiver SDK",
+    "MIT open-source repository"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential + Reference + Bias"
+   ],
+   [
+    "Host Board",
+    "Arduino UNO R4 WiFi"
+   ],
+   [
+    "Resolution",
+    "24-bit ADC, gain 1× to 24×"
+   ],
+   [
+    "Interface",
+    "SPI to Arduino, Wi-Fi / Serial to PC"
+   ],
+   [
+    "SKU",
+    "CQA240229AR"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/ardeeg/AE-DS-001_ardEEG_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 359.34 kB, 3 pages, AE-DS-001"
+   },
+   {
+    "url": "/docs/ardeeg/AE-MD-002_ardEEG_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 311.17 kB, 2 pages, AE-MD-002"
+   },
+   {
+    "url": "/docs/ardeeg/AE-PCB-003_ardEEG_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB & Manufacturing Specification",
+    "meta": "PDF, 189.64 kB, 2 pages, AE-PCB-003"
+   },
+   {
+    "url": "/docs/ardeeg/AE-PIN-004_ardEEG_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 286.96 kB, 2 pages, AE-PIN-004"
+   },
+   {
+    "url": "/docs/ardeeg/AE-QSG-005_ardEEG_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 254.24 kB, 3 pages, AE-QSG-005"
+   },
+   {
+    "url": "/docs/ardeeg/AE-SW-006_ardEEG_Data_Interface_Software_Guide.pdf",
+    "title": "Data Interface & Software Guide",
+    "meta": "PDF, 382.87 kB, 3 pages, AE-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/ardeeg/ardEEG_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.43 MB)"
+  },
+  "code": "https://github.com/pieeg-club/ardEEG",
+  "prints": "https://www.thingiverse.com/thing:7403768",
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "ardEEG is not a medical device and hasn’t been certified by any regulator. It can’t be used for any medical purpose.",
+    "Run it from a 5 V battery only. It must never be connected to mains power, through USB or any other way.",
+    "Upload the sketch first, then unplug the USB cable before the electrodes go on.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician. Stop if the skin becomes irritated."
+   ]
+  },
+  "guide": "/hardware/ardeeg"
+ },
+ "easyexg": {
+  "headline": "Three wires, and your Arduino feels your muscles.",
+  "bullets": [
+   "Muscle, heart, eyes or brain, one at a time",
+   "Works with Arduino, ESP32, STM32 and Pico",
+   "Three wires to connect"
+  ],
+  "need": [
+   "Microcontroller with an ADC: Arduino UNO R4 WiFi, UNO, Nano, ESP32, ESP8266, STM32 or Raspberry Pi Pico (not included)",
+   "3-lead snap electrode cable with a 3.5 mm TRS plug and Ag/AgCl gel electrodes (not included)",
+   "5 V power bank or a laptop on battery while electrodes are on a person",
+   "Soldering iron, only to bridge JP1 for ECG / EEG",
+   "Optional 3D-printed case (bottom + lid, not included): free STL files on Thingiverse, or buy it ready-made from PiEEG"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "emg-kit",
+   "ardeeg",
+   "octobio-kit"
+  ],
+  "whyTitle": "Why EasyEXG?",
+  "why": [
+   {
+    "title": "Four signals, one board",
+    "text": "Leave the jumper open for muscle and eyes. Bridge it for heart and brain."
+   },
+   {
+    "title": "A clean signal",
+    "text": "Built-in filters and a reference that removes mains hum."
+   },
+   {
+    "title": "Ready-made sketches",
+    "text": "USB and Wi-Fi examples, and a free viewer."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "EasyEXG bio-signal board",
+    "3.5 mm electrode jack (J1), 3-pin electrode header (J2), 4-pin output header (J3)"
+   ],
+   [
+    1,
+    "Open-source sketches & Python viewer",
+    "USB sketch, Wi-Fi sketch and EasyEXG Studio on GitHub"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "1 differential input (IN+, IN−) plus REF / driven right leg"
+   ],
+   [
+    "Signals",
+    "EMG, ECG, EOG, EEG"
+   ],
+   [
+    "Instrumentation Amplifier",
+    "TI INA333, gain 9.9×, CMRR ≥ 100 dB"
+   ],
+   [
+    "Op-Amp",
+    "TI OPA4388 quad: VCC/2 reference, driven right leg, high-pass + gain, low-pass"
+   ],
+   [
+    "Total Gain",
+    "221× (JP1 open, EMG / EOG), 1 048× (JP1 bridged, ECG / EEG)"
+   ],
+   [
+    "Bandwidth (−3 dB)",
+    "0.16–501 Hz, low-pass 500 Hz, 2nd-order Sallen-Key (Q = 0.73)"
+   ],
+   [
+    "Max Input Before Clipping",
+    "10.9 / 7.2 mV (221×), 2.3 / 1.5 mV (1 048×) at 5 V / 3.3 V"
+   ],
+   [
+    "Output",
+    "1 analog signal, rests at VCC/2"
+   ],
+   [
+    "Supply",
+    "3.3 V or 5 V, absolute max 5.5 V"
+   ],
+   [
+    "DRL Current Limit",
+    "390 kΩ, about 13 µA into the body at 5 V"
+   ],
+   [
+    "Electrode Connectors",
+    "J1: 3.5 mm TRS jack (CUI SJ-3523-SMT), J2: 3-pin 2.54 mm header"
+   ],
+   [
+    "Output Connector",
+    "J3: 4-pin 2.54 mm header (GND, VCC, OUT, VREF)"
+   ],
+   [
+    "PCB",
+    "46.0 × 26.0 × 1.6 mm, 2-layer FR-4, components on top only, 2 × M2 holes"
+   ],
+   [
+    "Isolation",
+    "None, battery operation required while electrodes are on a person"
+   ],
+   [
+    "Licence",
+    "Open hardware, CC BY-NC 4.0"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/easyexg/EXG-DS-001_EasyEXG_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 1.23 MB, 3 pages, EXG-DS-001"
+   },
+   {
+    "url": "/docs/easyexg/EXG-MD-002_EasyEXG_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 105.86 kB, 2 pages, EXG-MD-002"
+   },
+   {
+    "url": "/docs/easyexg/EXG-PCB-003_EasyEXG_PCB_Technical_Information.pdf",
+    "title": "PCB Technical Information & BOM",
+    "meta": "PDF, 620.66 kB, 2 pages, EXG-PCB-003"
+   },
+   {
+    "url": "/docs/easyexg/EXG-PIN-004_EasyEXG_Connections_Electrode_Guide.pdf",
+    "title": "Connections & Electrode Guide",
+    "meta": "PDF, 1.11 MB, 3 pages, EXG-PIN-004"
+   },
+   {
+    "url": "/docs/easyexg/EXG-QSG-005_EasyEXG_Quick_Start_Safety_Troubleshooting.pdf",
+    "title": "Quick Start, Safety & Troubleshooting",
+    "meta": "PDF, 404.22 kB, 3 pages, EXG-QSG-005"
+   },
+   {
+    "url": "/docs/easyexg/EXG-SW-006_EasyEXG_Software_Guide.pdf",
+    "title": "Software Guide",
+    "meta": "PDF, 384.09 kB, 3 pages, EXG-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/easyexg/EasyEXG_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 3.31 MB)"
+  },
+  "code": "https://github.com/pieeg-club/EasyEXG",
+  "prints": "https://www.thingiverse.com/thing:7441805",
+  "faq": [
+   [
+    "Which microcontrollers work with EasyEXG?",
+    "Any board with an analog input. The Wi-Fi sketch runs on the Arduino UNO R4 WiFi, ESP32 and ESP8266; the USB sketch runs on any Arduino-compatible board, including UNO, Nano, Mega, STM32 (Arduino core) and Raspberry Pi Pico (Arduino-Pico core). Power EasyEXG from the same voltage as the ADC: 5 V on an UNO, 3.3 V on an ESP32 or Pico."
+   ],
+   [
+    "Do I need to solder anything?",
+    "Only to switch the gain. JP1 ships open (221×) for EMG and EOG. For ECG and EEG, bridge its two pads with a small solder blob (1 048×). Remove the solder with wick to go back."
+   ],
+   [
+    "Which electrodes and cable do I need?",
+    "A 3-lead snap electrode cable with a 3.5 mm TRS plug (Tip = IN+, Ring = IN−, Sleeve = REF), as used for EMG / ECG modules, and disposable Ag/AgCl gel electrodes, three per session. Loose wires can go to the 3-pin header J2 instead."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "While electrodes are on a person, EasyEXG and everything cabled to it run from a 5 V power bank or a laptop on battery, charger unplugged.",
+    "Upload sketches with nobody connected. No wall charger, desk supply or mains-powered computer while recording.",
+    "No diagnosis or treatment. Not on people with a pacemaker or implanted device without a physician's approval.",
+    "Clean, intact skin; stop if it gets irritated. Fresh electrodes for each person."
+   ]
+  },
+  "guide": "/hardware/easyexg"
+ },
+ "ironbci-128": {
+  "headline": "128 channels on a board that fits in your hand.",
+  "bullets": [
+   "128 channels",
+   "70 × 70 mm, the size of IronBCI-32",
+   "In development, details may change"
+  ],
+  "need": [
+   "A laptop running on its battery, charger unplugged"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "ironbci-32",
+   "conductive-gel"
+  ],
+  "whyTitle": "Why IronBCI-128?",
+  "why": [
+   {
+    "title": "Four times IronBCI-32",
+    "text": "128 channels on the same compact board size."
+   },
+   {
+    "title": "Maps with real detail",
+    "text": "Enough points to see shapes, not guesses."
+   },
+   {
+    "title": "Hear first",
+    "text": "Subscribers get the price and the date before anyone else."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Firmware: already installed",
+   "Power and data, laptop off the mains",
+   "Clip the reference and ground",
+   "Connect 128 electrodes to eight connectors",
+   "Gel every electrode",
+   "Check all 128 traces"
+  ],
+  "box": [
+   [
+    1,
+    "IronBCI-128 128-Channel Board",
+    "Final contents announced at launch"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "128"
+   ],
+   [
+    "Board",
+    "70 × 70 mm regular octagon, 1.6 mm thick"
+   ],
+   [
+    "PCB",
+    "4 copper layers, parts on both sides"
+   ],
+   [
+    "Connection",
+    "2 × micro-USB: power (J103) via isolated DC/DC, data (J99) via ADuM3160 isolator"
+   ],
+   [
+    "ADCs",
+    "16 × ADS131M08, 8 channels each, 24-bit"
+   ],
+   [
+    "Microcontroller",
+    "STM32H743ZIT6, Arm Cortex-M7"
+   ],
+   [
+    "Mounting",
+    "6 × Ø 3.2 mm holes (M3)"
+   ],
+   [
+    "Board-to-board",
+    "4 connector positions per side, 2 × 20 pins, 1.27 mm pitch"
+   ],
+   [
+    "Resolution / sample rate",
+    "To be announced"
+   ],
+   [
+    "Price & availability",
+    "Announced to subscribers first"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/ironbci-128/IRB128-DS-001_IronBCI-128_Preliminary_Product_Datasheet.pdf",
+    "title": "Preliminary Datasheet",
+    "meta": "PDF, 770.83 kB, 2 pages, IRB128-DS-001"
+   },
+   {
+    "url": "/docs/ironbci-128/IRB128-MD-002_IronBCI-128_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Mechanical & Dimensional Drawing",
+    "meta": "PDF, 106.68 kB, 2 pages, IRB128-MD-002"
+   },
+   {
+    "url": "/docs/ironbci-128/IRB128-PCB-003_IronBCI-128_PCB_Technical_Information.pdf",
+    "title": "PCB Technical Information",
+    "meta": "PDF, 1.61 MB, 3 pages, IRB128-PCB-003"
+   },
+   {
+    "url": "/docs/ironbci-128/IRB128-PIN-004_IronBCI-128_Connector_Pinout_Electrode_Guide.pdf",
+    "title": "Connector Pinout & Electrode Guide",
+    "meta": "PDF, 3.38 MB, 7 pages, IRB128-PIN-004"
+   },
+   {
+    "url": "/docs/ironbci-128/IRB128-QSG-005_IronBCI-128_Quick_Start_Power_Service_Guide.pdf",
+    "title": "Quick Start, Power & Service Guide",
+    "meta": "PDF, 2.35 MB, 5 pages, IRB128-QSG-005"
+   }
+  ],
+  "zip": {
+   "url": "/docs/ironbci-128/IronBCI-128_Preliminary_Documentation_Set.zip",
+   "label": "All 5 documents (ZIP, 6.37 MB)"
+  },
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "When will IronBCI-128 be available?",
+    "IronBCI-128 is in development. Subscribe on this page and we'll email you the moment it is ready to order."
+   ],
+   [
+    "How much will IronBCI-128 cost?",
+    "Pricing has not been announced yet. Subscribers get the price and order date first."
+   ],
+   [
+    "What will I receive if I subscribe?",
+    "One email when IronBCI-128 is ready, plus the full specifications. No spam, and you can unsubscribe any time."
+   ],
+   [
+    "Can I start with IronBCI-32 now?",
+    "Yes. IronBCI-32 is available today and is part of the same IronBCI family."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "IronBCI-128 is not a medical device and isn't certified to medical isolation standards. It's for research and education, never for diagnosis or treatment.",
+    "The laptop receiving the data must run on its battery, unplugged from the mains, while electrodes are on a person.",
+    "The inputs have no protection. Discharge yourself before touching the electrodes.",
+    "Never connect anything to J301 pin 3 or to pins 20 and 40 of any J20x connector. They carry 3.3 V.",
+    "Rinse the gel out of the hair and off the skin afterwards. Stop if the skin becomes irritated.",
+    "Don't use it with a pacemaker or other implanted device without asking a physician."
+   ]
+  },
+  "guide": "/hardware/ironbci-128"
+ },
+ "32ch-wet-cap": {
+  "headline": "32 points across the head, made for IronBCI-32.",
+  "bullets": [
+   "32 electrodes and 2 ear clips",
+   "Plugs straight into IronBCI-32",
+   "Labelled, so you know where each one goes"
+  ],
+  "need": [
+   "IronBCI-32 acquisition board",
+   "Conductive EEG Gel"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "ironbci-32",
+   "conductive-gel",
+   "emg-kit"
+  ],
+  "whyTitle": "Why this cap?",
+  "why": [
+   {
+    "title": "Made to match",
+    "text": "No adapters and no soldering."
+   },
+   {
+    "title": "The whole head",
+    "text": "24 electrodes on the sides and 8 down the middle."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "32-Channel Nylon EEG Cap (Size L)",
+    "Full 10-20 layout"
+   ],
+   [
+    32,
+    "Wet Ag/AgCl Electrodes with Integrated 2.54 mm Cables",
+    "Pre-labeled by 10-20 site"
+   ],
+   [
+    2,
+    "Ear-Clip Reference & Bias Electrodes (A1/A2)",
+    "2.54 mm connectors"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "32 EEG + 2 ear-clip references"
+   ],
+   [
+    "Electrode Type",
+    "Wet sintered Ag/AgCl"
+   ],
+   [
+    "Connector",
+    "2.54 mm pin pitch"
+   ],
+   [
+    "Compatibility",
+    "IronBCI-32"
+   ],
+   [
+    "Weight",
+    "350 g"
+   ],
+   [
+    "SKU",
+    "PIA24026P"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/32ch-wet-cap"
+ },
+ "16ch-cap": {
+  "headline": "16 points, front to back.",
+  "bullets": [
+   "16 electrodes and 2 ear clips",
+   "Fits PiEEG-16 and Octopus 16",
+   "Washable, size L, adjustable"
+  ],
+  "need": [
+   "PiEEG-16 or compatible 16-channel acquisition system"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "pieeg-16",
+   "octopus-16",
+   "conductive-gel"
+  ],
+  "whyTitle": "Why this cap?",
+  "why": [
+   {
+    "title": "Every main area",
+    "text": "Front, sides, centre and back, at the same time."
+   },
+   {
+    "title": "Plug and record",
+    "text": "Each cable goes straight onto the board."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "16-Channel Nylon EEG Cap (Size L)",
+    "International 10-20 positions"
+   ],
+   [
+    16,
+    "Ag/AgCl Electrodes with Integrated 2.54 mm Cables",
+    "Individually labeled"
+   ],
+   [
+    2,
+    "Ear-Clip Reference & Bias Electrodes",
+    "2.54 mm connectors"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16 EEG + 2 ear-clip references"
+   ],
+   [
+    "Positions",
+    "Fp1, Fp2, F3, F4, C3, C4, P3, P4, O1, O2, F7, F8, T3, T4, T5, T6"
+   ],
+   [
+    "Connector",
+    "2.54 mm pin socket"
+   ],
+   [
+    "Compatibility",
+    "PiEEG-16, Octopus 16, IronBCI"
+   ],
+   [
+    "SKU",
+    "CQA240229CK2"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/16ch-cap"
+ },
+ "8ch-dry-cap": {
+  "headline": "No gel. Ready in two minutes.",
+  "bullets": [
+   "8 dry electrodes and 2 ear clips",
+   "No gel, no hair to wash",
+   "Fits all 8 and 16-channel PiEEG boards"
+  ],
+  "need": [
+   "Compatible EEG acquisition board (PiEEG-8, IronBCI, ardEEG, MicroBCI, or JNEEG)"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "pieeg",
+   "ironbci",
+   "ardeeg",
+   "emg-kit"
+  ],
+  "whyTitle": "Why this cap?",
+  "why": [
+   {
+    "title": "Nothing to clean up",
+    "text": "Good for classrooms, hackathons and daily sessions."
+   },
+   {
+    "title": "One plug for all",
+    "text": "Goes straight onto PiEEG-8, IronBCI, ardEEG, MicroBCI and JNEEG."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "Adjustable 10-20 Nylon EEG Cap (Size L)",
+    "With pre-mounted electrode holders"
+   ],
+   [
+    8,
+    "Dry Ag/AgCl Comb Electrodes with Integrated Cables",
+    "2.54 mm pin connectors"
+   ],
+   [
+    2,
+    "Ear-Clip Reference & Bias Electrodes",
+    "2.54 mm pin connectors"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 EEG channels + 2 ear-clip references"
+   ],
+   [
+    "Electrode Type",
+    "Dry press-fit sintered Ag/AgCl"
+   ],
+   [
+    "Gel Required",
+    "No"
+   ],
+   [
+    "Connector",
+    "2.54 mm pin socket"
+   ],
+   [
+    "Compatible Boards",
+    "PiEEG-8, PiEEG-16, IronBCI, MicroBCI, ardEEG, JNEEG"
+   ],
+   [
+    "SKU",
+    "CQA240229CE"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/8ch-dry-cap"
+ },
+ "8ch-wet-cap": {
+  "headline": "The clean signal your paper needs.",
+  "bullets": [
+   "8 wet electrodes and 2 ear clips",
+   "Starter gel included",
+   "Fits all 8 and 16-channel PiEEG boards"
+  ],
+  "need": [
+   "Compatible 8-ch or 16-ch PiEEG board",
+   "Conductive EEG Gel (starter included; extra 100ml bottle recommended for labs)"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "pieeg",
+   "ironbci",
+   "conductive-gel"
+  ],
+  "whyTitle": "Why this cap?",
+  "why": [
+   {
+    "title": "Steady contact",
+    "text": "Gel lowers the resistance between the skin and the electrode."
+   },
+   {
+    "title": "Wash and reuse",
+    "text": "The cap rinses clean with water."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "8-Channel 10-20 Textile EEG Cap",
+    "Adjustable chin strap"
+   ],
+   [
+    8,
+    "Gold-Plated Sintered Ag/AgCl Wet Electrodes",
+    "With 2.54 mm connectors"
+   ],
+   [
+    2,
+    "Ear-Clip Reference Electrodes",
+    "With 2.54 mm connectors"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 wet channels + 2 ear-clip references"
+   ],
+   [
+    "Electrode Material",
+    "Gold-plated sintered Ag/AgCl"
+   ],
+   [
+    "Gel Required",
+    "Yes (included)"
+   ],
+   [
+    "Compatibility",
+    "PiEEG-8, PiEEG-16, IronBCI, MicroBCI, ardEEG, JNEEG"
+   ],
+   [
+    "SKU",
+    "PDA24022P"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/8ch-wet-cap"
+ },
+ "octopus-headband": {
+  "headline": "Octopus 16, ready to wear.",
+  "bullets": [
+   "16 channels, up to 48",
+   "1000 mAh battery on the band",
+   "Build your own app"
+  ],
+  "need": [
+   "Computer, phone or VR headset to run the app"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "octopus-16",
+   "ironbci-128"
+  ],
+  "whyTitle": "Why Octopus Headband?",
+  "why": [
+   {
+    "title": "Read every byte",
+    "text": "The data protocol is open and documented."
+   },
+   {
+    "title": "Start from a ready app",
+    "text": "Then change it to fit your idea."
+   },
+   {
+    "title": "Move it, grow it",
+    "text": "Shift the module in seconds, and go from 16 to 48 channels."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "Octopus Headband with Octopus 16",
+    "Final contents announced at launch"
+   ],
+   [
+    1,
+    "1000 mAh rechargeable battery",
+    "Mounts on the band"
+   ]
+  ],
+  "specs": [
+   [
+    "EEG module",
+    "Octopus 16 (16 channels, dry gold pogo-pin electrodes)"
+   ],
+   [
+    "Channels",
+    "16, expandable up to 48"
+   ],
+   [
+    "Battery",
+    "1000 mAh rechargeable, USB-C"
+   ],
+   [
+    "Data protocol",
+    "Fully open and documented"
+   ],
+   [
+    "Software",
+    "App constructor to build and adapt your own app"
+   ],
+   [
+    "Integration",
+    "PiEEG server, games and VR"
+   ],
+   [
+    "Positioning",
+    "Module moves easily to a new position on the head"
+   ],
+   [
+    "Price & availability",
+    "Announced to subscribers first"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "When will Octopus Headband be available?",
+    "It is in development. Sign up on this page and we'll email you as soon as it is ready to order."
+   ],
+   [
+    "Is it really open source?",
+    "Yes. The data protocol is fully open, so you can read and use the signals in your own software."
+   ],
+   [
+    "Can I build my own app?",
+    "Yes. The software includes an app constructor, so you can start with a ready app and adapt it to your needs."
+   ],
+   [
+    "Can I use it for games or VR?",
+    "Yes. Octopus Headband connects to the PiEEG server for games and VR."
+   ],
+   [
+    "Can I start with Octopus 16 now?",
+    "Yes. Octopus 16 is available today, it is the same board that powers the headband."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": null
+ },
+ "conductive-gel": {
+  "headline": "Better contact. Cleaner signals.",
+  "bullets": [
+   "100 ml, for dozens of sessions",
+   "For all wet caps",
+   "Rinses out with warm water"
+  ],
+  "need": [
+   "Wet EEG Cap (8-Ch Wet Cap, 16-Ch Cap, or 32-Ch Wet Cap)"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "8ch-wet-cap",
+   "16ch-cap",
+   "32ch-wet-cap"
+  ],
+  "whyTitle": "Why this gel?",
+  "why": [
+   {
+    "title": "Less hum",
+    "text": "A good bridge between skin and electrode keeps mains noise out."
+   },
+   {
+    "title": "Easy to rinse",
+    "text": "It dissolves in water and leaves no grease."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "100 ml Bottle of EEG Conductive Gel",
+    "With precision dispenser tip"
+   ]
+  ],
+  "specs": [
+   [
+    "Volume",
+    "100 ml"
+   ],
+   [
+    "Type",
+    "Water-soluble conductive electrolyte gel"
+   ],
+   [
+    "Compatibility",
+    "All Ag/AgCl wet electrodes"
+   ],
+   [
+    "Availability",
+    "Coming Soon, Join Direct Store Waitlist"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/conductive-gel"
+ },
+ "octobio-kit": {
+  "headline": "Think, blink, and make a light turn on.",
+  "bullets": [
+   "A 16-channel board and an Arduino kit",
+   "26 lessons, coded with blocks",
+   "Nothing to install"
+  ],
+  "need": [
+   "Computer with Bluetooth running desktop Chrome or Edge (Web Bluetooth + Web Serial). Safari, Firefox and phones can't open USB serial.",
+   "Small 5 V power bank for the Octopus 16 while it is worn (not included)",
+   "USB data cables: USB-C for the XIAO and one for the starter board. Charge-only cables can't flash or stream."
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "octopus-16-enclosure",
+   "octopus-16",
+   "octopus-headband"
+  ],
+  "whyTitle": "Why this kit?",
+  "why": [
+   {
+    "title": "Signals become actions",
+    "text": "One block rule moves a servo, lights an LED or writes on the screen."
+   },
+   {
+    "title": "Start without a headset",
+    "text": "20 lessons use only the Arduino kit. Six add the EEG board."
+   },
+   {
+    "title": "Honest science",
+    "text": "Students learn to tell a blink from a brain wave."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Open the lab in Chrome or Edge",
+   "Flash the firmware once",
+   "Connect both devices",
+   "Put on the Octopus 16, on battery only",
+   "Check the signal",
+   "Build with blocks"
+  ],
+  "box": [
+   [
+    1,
+    "Octopus 16 EEG Board",
+    "16 dry pogo-pin electrodes, 2× ADS131M08, Seeed Studio XIAO ESP32-S3 with BLE antenna"
+   ],
+   [
+    1,
+    "All-in-One Starter Kit for Arduino",
+    "Elecrow SEA0004T: Arduino Uno compatible, 15 modules on one board, in its carrying case"
+   ],
+   [
+    1,
+    "OctoBio Software",
+    "octoBridge web lab and OctoBio firmware for both boards, flashed from the browser"
+   ]
+  ],
+  "specs": [
+   [
+    "EEG Board",
+    "Octopus 16, 16 dry spring-loaded pogo pins + REF + GND"
+   ],
+   [
+    "EEG ADC",
+    "2× Texas Instruments ADS131M08, 24-bit"
+   ],
+   [
+    "EEG Controller",
+    "Seeed Studio XIAO ESP32-S3, Bluetooth LE, ~250 SPS"
+   ],
+   [
+    "EEG Power",
+    "5 V power bank, battery only while worn"
+   ],
+   [
+    "Starter Board",
+    "Elecrow SEA0004T, Arduino Uno compatible (ATmega328P)"
+   ],
+   [
+    "Sensors",
+    "Ultrasonic distance, light (BH1750), temperature & humidity (DHT20), PIR motion, sound, soil moisture, slide potentiometer, 6-axis motion, button, IR receiver"
+   ],
+   [
+    "Outputs",
+    "Red LED (D10), second light (D8), relay, buzzer, servo 0–180°, 16×2 LCD"
+   ],
+   [
+    "Starter Board Link",
+    "USB serial, 115200 baud (Web Serial)"
+   ],
+   [
+    "Web Lab",
+    "octobridge.pieeg.com, desktop Chrome or Edge, both devices live at once"
+   ],
+   [
+    "EEG Values",
+    "Relative band power δ θ α β γ, focus β ÷ (β + θ), relax α ÷ (α + β), RMS, signal quality"
+   ],
+   [
+    "Programming",
+    "Blocks in 5 levels, run live without compiling, Arduino C++ also possible"
+   ],
+   [
+    "Carrying Case",
+    "195 × 170 × 46 mm"
+   ],
+   [
+    "Weight",
+    "570 g"
+   ],
+   [
+    "SKU",
+    "PIA24028P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/octobio-kit/OB-DS-001_OctoBio-Kit_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 323.69 kB, 3 pages, OB-DS-001"
+   },
+   {
+    "url": "/docs/octobio-kit/OB-MD-002_OctoBio-Kit_Mechanical_Layout_Drawing.pdf",
+    "title": "Mechanical & Layout Drawing",
+    "meta": "PDF, 2.32 MB, 3 pages, OB-MD-002"
+   },
+   {
+    "url": "/docs/octobio-kit/OB-PCB-003_OctoBio-Kit_Hardware_Manufacturing_Specification.pdf",
+    "title": "Hardware & Manufacturing Specification",
+    "meta": "PDF, 154.72 kB, 2 pages, OB-PCB-003"
+   },
+   {
+    "url": "/docs/octobio-kit/OB-PIN-004_OctoBio-Kit_Pinout_Connection_Guide.pdf",
+    "title": "Pinout & Connection Guide",
+    "meta": "PDF, 326.12 kB, 3 pages, OB-PIN-004"
+   },
+   {
+    "url": "/docs/octobio-kit/OB-QSG-005_OctoBio-Kit_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 397.85 kB, 3 pages, OB-QSG-005"
+   },
+   {
+    "url": "/docs/octobio-kit/OB-SW-006_OctoBio-Kit_Software_Protocol_Guide.pdf",
+    "title": "Software & Protocol Guide",
+    "meta": "PDF, 185.86 kB, 2 pages, OB-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/octobio-kit/OctoBio-Kit_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 2.97 MB)"
+  },
+  "code": "https://github.com/pieeg-club/OctoBio-kit",
+  "prints": "https://www.thingiverse.com/thing:7386761",
+  "faq": [
+   [
+    "Do I need to install anything?",
+    "No. Open octobridge.pieeg.com in desktop Chrome or Edge. The first time, you flash the OctoBio firmware onto both boards from the browser's Flash page (about 20 seconds for the starter board). No Arduino IDE and no account, and the Bluetooth and USB connections stay in your browser tab."
+   ],
+   [
+    "Can a class start without the EEG headset?",
+    "Yes. Lessons 1–20 use only the starter board: lights, the screen, sensors and the servo. Lessons 21–26 add the Octopus 16 and brain signals. A good first lesson for any class is Follow the Knob (Lesson 14)."
+   ],
+   [
+    "How is the Octopus 16 powered while it is worn?",
+    "From a small 5 V power bank only (not included). Never wear it while it is plugged into a computer or a wall charger: the board has no isolation from its power supply. The laptop USB is for flashing only, with the board off the head."
+   ],
+   [
+    "Does the focus value measure attention?",
+    "No. Focus is beta ÷ (beta + theta) and relax is alpha ÷ (alpha + beta). They are uncalibrated band-power ratios for learning. Never use them for diagnosis or as a measure of mood or ability. The OctoBio Kit is not a medical device."
+   ],
+   [
+    "Can older students write real Arduino code?",
+    "Yes. The starter board is a standard Arduino Uno-compatible board, and Elecrow's manual has 21 Arduino code lessons for the same modules. Uploading a sketch replaces the OctoBio firmware, so flash OctoBio back from octoBridge's Flash page when you're done."
+   ],
+   [
+    "Can I use the Octopus 16 in my own projects?",
+    "Yes. It works on its own with the PiEEG JavaScript SDK (octopus-16) in your own web apps and on cloud.pieeg.com, and its firmware and docs are open source on GitHub."
+   ],
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "The OctoBio Kit is not a medical device and hasn't been certified by any regulator for use with the human body. It's a learning and experimentation tool.",
+    "Focus and relax are uncalibrated learning indicators. Never use them for diagnosis, or as a measure of mood or ability.",
+    "Wear the Octopus 16 on battery power only, never while it's plugged into a computer or a wall charger.",
+    "Never connect the relay to mains voltage.",
+    "Press the pogo pins straight down and keep them clean with isopropyl alcohol. Don't use oil or grease on them.",
+    "Don't use it with a pacemaker or other implanted device without asking a physician. Stop if the skin becomes irritated."
+   ]
+  },
+  "guide": "/hardware/octobio-kit"
+ },
+ "emg-kit": {
+  "headline": "See your muscles and your heart in a minute.",
+  "bullets": [
+   "50 stick-on electrodes",
+   "3 snap cables",
+   "Plugs into every PiEEG board"
+  ],
+  "need": [
+   "Any PiEEG acquisition board"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "pieeg",
+   "ardeeg",
+   "microbci",
+   "ironbci"
+  ],
+  "whyTitle": "Why this kit?",
+  "why": [
+   {
+    "title": "The fastest first test",
+    "text": "Stick three patches on your arm and see your muscles move the line."
+   },
+   {
+    "title": "Fits every board",
+    "text": "Standard 2.54 mm plugs."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    3,
+    "Electrode Snap Lead Cables",
+    "Standard snap socket to 2.54 mm female pin"
+   ],
+   [
+    50,
+    "Self-Adhesive Ag/AgCl Solid-Gel Electrodes",
+    "45 mm diameter, skin-safe adhesive"
+   ]
+  ],
+  "specs": [
+   [
+    "Signals",
+    "EMG, ECG/EKG, EOG, forehead EEG"
+   ],
+   [
+    "Lead Cables",
+    "3× snap-to-2.54mm cables"
+   ],
+   [
+    "Disposable Patches",
+    "50× Ag/AgCl solid-gel patches (45 mm)"
+   ],
+   [
+    "Compatibility",
+    "All PiEEG boards"
+   ],
+   [
+    "SKU",
+    "CQA240229EK"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/emg-kit"
+ },
+ "neuroscience-kit": {
+  "headline": "A whole neuroscience lesson, in one box.",
+  "bullets": [
+   "Muscle, heart, eyes and brain",
+   "Arduino, amplifier, cable and 50 electrodes",
+   "Four ready lessons"
+  ],
+  "need": [
+   "A computer to view the signal: over Wi-Fi, or USB on a laptop running on battery",
+   "Battery power only while electrodes are on a person"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "easyexg",
+   "emg-kit",
+   "ardeeg"
+  ],
+  "whyTitle": "Why this kit?",
+  "why": [
+   {
+    "title": "Everything in the box",
+    "text": "You add eight AA batteries and a computer."
+   },
+   {
+    "title": "Running in minutes",
+    "text": "Three electrodes, one cable and three wires."
+   },
+   {
+    "title": "Made for the classroom",
+    "text": "Runs on batteries, with a guide for teachers."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "EasyEXG bio-signal board",
+    "EMG, ECG, EOG and EEG amplifier with 3.5 mm electrode jack"
+   ],
+   [
+    1,
+    "Arduino UNO R4 WiFi",
+    "Reads the signal and sends it over USB or Wi-Fi"
+   ],
+   [
+    1,
+    "Battery box",
+    "8 × AA holder with ON/OFF switch and DC plug for the Arduino"
+   ],
+   [
+    1,
+    "Snap electrode cable",
+    "3-lead, 3.5 mm plug"
+   ],
+   [
+    3,
+    "Jumper wires",
+    "EasyEXG GND, VCC and OUT to the Arduino"
+   ],
+   [
+    50,
+    "Disposable gel electrodes",
+    "Ag/AgCl snap electrodes"
+   ],
+   [
+    1,
+    "Education manual card",
+    "QR to lessons, games and competitions"
+   ],
+   [
+    1,
+    "Thank-you card and PiEEG package box",
+    ""
+   ]
+  ],
+  "specs": [
+   [
+    "Signals",
+    "EMG, ECG, EOG, EEG, one channel at a time"
+   ],
+   [
+    "Amplifier",
+    "EasyEXG: TI INA333 + TI OPA4388, 221× / 1 048× gain, 0.16–501 Hz"
+   ],
+   [
+    "Controller",
+    "Arduino UNO R4 WiFi"
+   ],
+   [
+    "Wiring",
+    "EasyEXG GND → GND, VCC → 5V, OUT → A0 (3 jumper wires)"
+   ],
+   [
+    "Power",
+    "Battery box, 8 × AA, into the Arduino DC jack"
+   ],
+   [
+    "Electrodes",
+    "3-lead snap cable with 3.5 mm plug, 50 disposable gel electrodes"
+   ],
+   [
+    "Software",
+    "Open-source EasyEXG Arduino sketches and Python viewer on GitHub"
+   ],
+   [
+    "Price & availability",
+    "Announced to subscribers first"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/neuroscience-kit/NEK-DS-001_Neuroscience_Kit_Datasheet_Contents.pdf",
+    "title": "Kit Datasheet & Contents",
+    "meta": "PDF, 2.80 MB, 2 pages, NEK-DS-001"
+   },
+   {
+    "url": "/docs/neuroscience-kit/NEK-QSG-002_Neuroscience_Kit_Quick_Start_Safety.pdf",
+    "title": "Quick Start & Classroom Safety",
+    "meta": "PDF, 900 kB, 3 pages, NEK-QSG-002"
+   },
+   {
+    "url": "/docs/neuroscience-kit/NEK-TG-003_Neuroscience_Kit_Teachers_Guide.pdf",
+    "title": "Teacher's Guide: Four Lessons",
+    "meta": "PDF, 469 kB, 3 pages, NEK-TG-003"
+   },
+   {
+    "url": "/docs/neuroscience-kit/NEK-WR-004_Neuroscience_Kit_Wiring_Software_Guide.pdf",
+    "title": "Wiring & Software Guide",
+    "meta": "PDF, 1.57 MB, 3 pages, NEK-WR-004"
+   }
+  ],
+  "zip": {
+   "url": "/docs/neuroscience-kit/Neuroscience_Kit_Documentation_Set.zip",
+   "label": "All 4 documents (ZIP, 5.39 MB)"
+  },
+  "code": "https://github.com/pieeg-club/EasyEXG",
+  "prints": "https://www.thingiverse.com/thing:7441805",
+  "faq": [
+   [
+    "When will the Neuroscience Education Kit be available?",
+    "The kit is in final preparation. Subscribe on this page and we'll email you the moment it is ready to order."
+   ],
+   [
+    "Do I need anything else?",
+    "Only a computer to see the signal. The amplifier, Arduino, battery box, cables and 50 electrodes are all in the box."
+   ],
+   [
+    "Can I buy the EasyEXG board on its own?",
+    "Yes. EasyEXG is available today in the store and works with any Arduino, ESP32, STM32 or Raspberry Pi Pico."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "In the kit, the battery box powers the Arduino and EasyEXG; the data goes to the computer over Wi-Fi, so nothing connects the person to the mains.",
+    "While electrodes are on a person, EasyEXG and everything cabled to it run from a 5 V power bank or a laptop on battery, charger unplugged.",
+    "Upload sketches with nobody connected. No wall charger, desk supply or mains-powered computer while recording.",
+    "No diagnosis or treatment. Not on people with a pacemaker or implanted device without a physician's approval.",
+    "Clean, intact skin; stop if it gets irritated. Fresh electrodes for each person."
+   ]
+  },
+  "guide": "/hardware/neuroscience-kit"
+ },
+ "aura-emg": {
+  "headline": "Your muscles are the controller.",
+  "bullets": [
+   "8 muscle channels and arm motion",
+   "A wireless wristband",
+   "For Meta Quest, Android and PC"
+  ],
+  "need": [
+   "1-cell LiPo battery, 200 mAh recommended, 2.0 mm JST connector",
+   "Meta Quest, Android phone or a computer with Bluetooth LE"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "ironbci",
+   "pieeg-xr",
+   "emg-kit"
+  ],
+  "whyTitle": "Why Aura EMG?",
+  "why": [
+   {
+    "title": "Play with real effort",
+    "text": "Grip and gestures instead of buttons."
+   },
+   {
+    "title": "Muscle and motion, in sync",
+    "text": "Both arrive in the same Bluetooth packet."
+   },
+   {
+    "title": "Open to build on",
+    "text": "Open firmware, protocol and Python kit."
+   }
+  ],
+  "steps": [
+   "Gather the kit",
+   "Connect the battery, check polarity",
+   "Set the switches",
+   "Charge",
+   "Put it on",
+   "Connect over Bluetooth",
+   "Test the signal and record"
+  ],
+  "box": [
+   [
+    1,
+    "Aura EMG box with the IronBCI board stack",
+    "Final contents announced at launch"
+   ],
+   [
+    1,
+    "Wristband with 10 flat dry Ag/AgCl contacts",
+    "8 channels + reference + bias"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 differential EMG / EEG / ECG + reference + bias"
+   ],
+   [
+    "Front end",
+    "Texas Instruments ADS1299, 24-bit, 250 SPS per channel"
+   ],
+   [
+    "Resolution",
+    "VREF 4.5 V, gain 1: 1 LSB ≈ 0.536 µV"
+   ],
+   [
+    "Motion",
+    "LSM6DS3TR-C 6-axis IMU (±2 g, 245 dps, 416 Hz); LIS3MDL magnetometer on some revisions"
+   ],
+   [
+    "MCU / wireless",
+    "STM32WB55, Bluetooth LE 5 (advertises as “Aura VR”)"
+   ],
+   [
+    "Data packet",
+    "109 bytes: IMU + 4 samples × 8 EMG channels"
+   ],
+   [
+    "Electrodes",
+    "10 flat dry Ag/AgCl contacts on the wristband; wet gel electrodes also supported"
+   ],
+   [
+    "Battery",
+    "1-cell LiPo, 200 mAh recommended, 2.0 mm JST; Micro-USB charging"
+   ],
+   [
+    "Software",
+    "BodyPress (Meta Quest, Android), PiEEG Cloud, Python SDK, VRChat via OSC"
+   ],
+   [
+    "Price & availability",
+    "Announced to subscribers first"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/aura-emg/AURA-DS-001_Aura-EMG_Preliminary_Product_Datasheet.pdf",
+    "title": "Preliminary Datasheet",
+    "meta": "PDF, 1.06 MB, 3 pages, AURA-DS-001"
+   },
+   {
+    "url": "/docs/aura-emg/AURA-BLE-002_Aura-EMG_BLE_Protocol_and_Data_Format.pdf",
+    "title": "BLE Protocol & Data Format",
+    "meta": "PDF, 186.28 kB, 2 pages, AURA-BLE-002"
+   },
+   {
+    "url": "/docs/aura-emg/AURA-QS-003_Aura-EMG_Block_Schematic_and_Quick_Start.pdf",
+    "title": "Block Schematic & Quick Start",
+    "meta": "PDF, 893.12 kB, 2 pages, AURA-QS-003"
+   }
+  ],
+  "zip": {
+   "url": "/docs/aura-emg/Aura-EMG_Preliminary_Documentation_Set.zip",
+   "label": "All 3 documents (ZIP, 1.94 MB)"
+  },
+  "code": "https://github.com/pieeg-club/Aura",
+  "prints": null,
+  "faq": [
+   [
+    "When will Aura EMG be available?",
+    "Aura EMG is in development. Subscribe on this page and we'll email you the moment it is ready to order."
+   ],
+   [
+    "How much will Aura EMG cost?",
+    "Pricing has not been announced yet. Subscribers get the price and order date first."
+   ],
+   [
+    "What is inside Aura EMG?",
+    "The open-source IronBCI board stack: an ADS1299 ADC board, an STM32WB55 Bluetooth board and a LiPo power board, plus an LSM6DS3TR-C motion sensor. Explore it in the 3D model above."
+   ],
+   [
+    "Which apps work with Aura EMG?",
+    "BodyPress on Meta Quest and Android, the PiEEG Cloud live demo in Chrome or Edge, and your own code through the open BLE protocol and Python SDK. VRChat works through OSC."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/aura-emg"
+ },
+ "pieeg-xr": {
+  "headline": "Your VR headset can read your face.",
+  "bullets": [
+   "8 dry electrodes in the face mask",
+   "Muscles, eyes and frontal brain signals",
+   "For Meta Quest, PICO and PC VR"
+  ],
+  "need": [
+   "Compatible VR headset (Meta Quest / Pico / PCVR)",
+   "BLE 5.0 receiver (PC, headset, or mobile device)"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "xr-16",
+   "ironbci",
+   "octopus-16"
+  ],
+  "whyTitle": "Why PiEEG XR?",
+  "why": [
+   {
+    "title": "Your avatar smiles with you",
+    "text": "It reads face muscles, with no camera."
+   },
+   {
+    "title": "Focus becomes an action",
+    "text": "Send live signals to Unity, Unreal, WebXR or TouchDesigner."
+   },
+   {
+    "title": "Works with PiEEG Cloud",
+    "text": "The same 24-bit core as IronBCI."
+   }
+  ],
+  "steps": [
+   "Check what you need",
+   "Replace the face mask",
+   "Mount the BCI box on the strap",
+   "Power it on",
+   "Prep the skin and fit the mask",
+   "Connect, then prove the signal is real",
+   "Record, then clean in software",
+   "If Bluetooth won’t connect: update the firmware"
+  ],
+  "box": [
+   [
+    1,
+    "PiEEG XR Face Gasket with 8 Dry Electrodes",
+    "Snap-on VR interface"
+   ],
+   [
+    1,
+    "IronBCI 24-Bit BLE 5.0 Acquisition Module",
+    "250 SPS wireless streaming"
+   ],
+   [
+    1,
+    "WebXR / Unity / Python SDK & Open 3D CAD",
+    "MIT open-source software stack"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "8 dry mask electrodes + reference"
+   ],
+   [
+    "Signals Measured",
+    "Frontal EEG, EOG & Facial EMG"
+   ],
+   [
+    "ADC Resolution",
+    "24-bit @ 250 SPS (IronBCI core)"
+   ],
+   [
+    "Wireless",
+    "Bluetooth Low Energy 5.0"
+   ],
+   [
+    "Availability",
+    "Now Live on Kickstarter (Ends 31 Dec)"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/pieeg-xr/XR-DS-001_PiEEG-XR_Product_Datasheet.pdf",
+    "title": "Product Datasheet",
+    "meta": "PDF, 517.05 kB, 3 pages, XR-DS-001"
+   },
+   {
+    "url": "/docs/pieeg-xr/XR-MD-002_PiEEG-XR_Mechanical_Assembly_Drawing.pdf",
+    "title": "Mechanical & Assembly Drawing",
+    "meta": "PDF, 281.45 kB, 4 pages, XR-MD-002"
+   },
+   {
+    "url": "/docs/pieeg-xr/XR-PCB-003_PiEEG-XR_PCB_Manufacturing_Specification.pdf",
+    "title": "PCB & Manufacturing Specification",
+    "meta": "PDF, 331.11 kB, 2 pages, XR-PCB-003"
+   },
+   {
+    "url": "/docs/pieeg-xr/XR-PIN-004_PiEEG-XR_Mask_Electrode_Connector_Guide.pdf",
+    "title": "Mask, Electrode & Connector Guide",
+    "meta": "PDF, 373.42 kB, 3 pages, XR-PIN-004"
+   },
+   {
+    "url": "/docs/pieeg-xr/XR-QSG-005_PiEEG-XR_Quick_Start_Safety_Guide.pdf",
+    "title": "Quick Start & Safety Guide",
+    "meta": "PDF, 385.41 kB, 3 pages, XR-QSG-005"
+   },
+   {
+    "url": "/docs/pieeg-xr/XR-SW-006_PiEEG-XR_Bluetooth_Interface_Software_Guide.pdf",
+    "title": "Bluetooth Interface & Software Guide",
+    "meta": "PDF, 362.49 kB, 3 pages, XR-SW-006"
+   }
+  ],
+  "zip": {
+   "url": "/docs/pieeg-xr/PiEEG-XR_Documentation_Set.zip",
+   "label": "All 6 documents (ZIP, 1.81 MB)"
+  },
+  "code": "https://github.com/pieeg-club/PiEEG_XR_Hardware",
+  "prints": "https://www.thingiverse.com/thing:7392535",
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "PiEEG XR is a research setup for research only. It isn’t a medical or consumer medical device and isn’t meant for diagnosis or treatment.",
+    "Power it only from a 5 V power bank or the headset’s own battery, never from a wall adapter.",
+    "Take regular breaks from VR, and stop if the wearer feels dizzy, sick or uncomfortable.",
+    "Clean the pads and the skin between users. Stop if the skin becomes irritated.",
+    "Don’t use it with a pacemaker or other implanted device without asking a physician."
+   ]
+  },
+  "guide": "/hardware/pieeg-xr"
+ },
+ "xr-16": {
+  "headline": "Face and visual cortex, together in VR.",
+  "bullets": [
+   "16 channels: 8 on the face, 8 at the back",
+   "Wireless over Bluetooth",
+   "Python, WebXR and Unity"
+  ],
+  "need": [
+   "Compatible VR headset",
+   "BLE 5.0 capable host device"
+  ],
+  "setupTitle": "Complete your setup",
+  "setup": [
+   "pieeg-xr",
+   "octopus-16",
+   "16ch-cap"
+  ],
+  "whyTitle": "Why PiEEG XR-16?",
+  "why": [
+   {
+    "title": "See what the eyes choose",
+    "text": "Eight electrodes over the visual cortex, for SSVEP and VEP research."
+   },
+   {
+    "title": "One wireless stream",
+    "text": "All 16 channels go to PiEEG Cloud or your own computer."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "PiEEG XR-16 Face Gasket + 8 Rear Visual-Cortex Sensors",
+    "16 dry electrodes total"
+   ],
+   [
+    1,
+    "16-Channel 24-Bit BLE 5.0 Module",
+    "Advertises as PiEEG XR-16"
+   ]
+  ],
+  "specs": [
+   [
+    "Channels",
+    "16 channels (8 facial/frontal + 8 occipital visual cortex)"
+   ],
+   [
+    "Resolution",
+    "24-bit, 250 SPS per channel"
+   ],
+   [
+    "Wireless",
+    "BLE 5.0"
+   ],
+   [
+    "Availability",
+    "Now Live on Kickstarter (Ends 31 Dec)"
+   ]
+  ],
+  "documents": [],
+  "zip": null,
+  "code": null,
+  "prints": null,
+  "faq": [
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ],
+   [
+    "Is the software free?",
+    "Yes. There is no subscription."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/xr-16"
+ },
+ "ironbci-32-enclosure": {
+  "headline": "Protects the board. Leaves every plug free.",
+  "bullets": [
+   "Made for IronBCI-32",
+   "Four screws, included",
+   "Electrodes and USB plug in with the case closed"
+  ],
+  "need": [
+   "IronBCI-32 board (not included)",
+   "Small Phillips screwdriver",
+   "Two Micro-USB cables: one for power, one full data cable",
+   "5V USB battery power bank and a laptop running on battery (mandatory during human recording)"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "ironbci-32",
+   "32ch-wet-cap",
+   "conductive-gel"
+  ],
+  "whyTitle": "Why this case?",
+  "why": [
+   {
+    "title": "A perfect fit",
+    "text": "Six posts sit under the six holes of the board."
+   },
+   {
+    "title": "Everything within reach",
+    "text": "All four electrode sides and both USB ports stay open."
+   },
+   {
+    "title": "Print a spare",
+    "text": "The 3D files are free."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "Bottom tray",
+    "PLA, six posts matching the board's mounting holes, recessed screw holes underneath"
+   ],
+   [
+    1,
+    "Lid",
+    "PLA, open sides for the four electrode headers and both Micro-USB ports, two button holes"
+   ],
+   [
+    4,
+    "M2.5 × 16 mm pan-head screws",
+    "Through the tray posts and board into the lid"
+   ]
+  ],
+  "specs": [
+   [
+    "Compatible Board",
+    "IronBCI-32 (70 × 70 mm octagon, 1.6 mm PCB)"
+   ],
+   [
+    "Material",
+    "PLA (non-conductive), FDM 3D printed"
+   ],
+   [
+    "Printed Parts",
+    "2, bottom tray and lid"
+   ],
+   [
+    "Bottom Tray",
+    "76.4 × 76.4 × 12.2 mm"
+   ],
+   [
+    "Lid",
+    "76.4 × 76.4 × 16.6 mm"
+   ],
+   [
+    "Assembled Size",
+    "≈ 76 × 76 × 29 mm; electrode header pins stick out about 3 mm on each side"
+   ],
+   [
+    "Board Mounting",
+    "6 posts matching the board's 6 mounting holes"
+   ],
+   [
+    "Fixing",
+    "4 × M2.5 × 16 mm pan-head screws from underneath; 2 spare holes"
+   ],
+   [
+    "Openings",
+    "4 electrode header sides, 2 Micro-USB (Power, Data Stream), 2 button holes in the lid"
+   ],
+   [
+    "Weight",
+    "≈ 30–40 g (depends on infill)"
+   ],
+   [
+    "SKU",
+    "PIA40214P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/ironbci-32-enclosure/IRB32-ENC-DS-001_IronBCI-32-Enclosure_Datasheet.pdf",
+    "title": "IronBCI-32 Enclosure Datasheet",
+    "meta": "PDF, 530.69 kB, 2 pages, IRB32-ENC-DS-001"
+   },
+   {
+    "url": "/docs/ironbci-32-enclosure/IRB32-ENC-MD-002_IronBCI-32-Enclosure_Mechanical-Assembly-Guide.pdf",
+    "title": "IronBCI-32 Enclosure Mechanical & Assembly Guide",
+    "meta": "PDF, 544.73 kB, 4 pages, IRB32-ENC-MD-002"
+   }
+  ],
+  "zip": {
+   "url": "/docs/ironbci-32-enclosure/IronBCI-32-Enclosure_Documentation_Set.zip",
+   "label": "Both documents (ZIP, 0.81 MB)"
+  },
+  "code": null,
+  "prints": "https://www.thingiverse.com/thing:7387334",
+  "faq": [
+   [
+    "Do I need to open the case to connect electrodes or USB?",
+    "No. The four electrode headers stick out through the open sides of the lid, and the Power and Data Stream Micro-USB ports sit in the open corners."
+   ],
+   [
+    "Why do the screws go in from underneath?",
+    "The screw holes open on the bottom of the tray. Each screw passes up through a post and the board's mounting hole into the lid, so one screw holds all three parts together."
+   ],
+   [
+    "Does the case make IronBCI-32 safe to use on mains power?",
+    "No. The case is a mechanical cover only and adds no electrical isolation. Keep following the battery-only rules: board on a 5V USB battery, laptop on its own battery, unplugged from the wall."
+   ],
+   [
+    "Is PLA a good material for this case?",
+    "PLA is stiff, non-conductive and fine at room and body temperature. It softens at around 55–60 °C, so don't leave the case in a hot car or in direct summer sun."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/ironbci-32"
+ },
+ "pieeg-pi5-enclosure": {
+  "headline": "One case for PiEEG-8 and PiEEG-16.",
+  "bullets": [
+   "For a Raspberry Pi 5 with its PiEEG board",
+   "Four screws, included",
+   "Electrodes plug in with the lid closed"
+  ],
+  "need": [
+   "Raspberry Pi 5 (not included)",
+   "PiEEG-8 or PiEEG-16 shield (not included)",
+   "Small Phillips screwdriver",
+   "5V USB battery power bank (mandatory for mains isolation during human recording)"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "pieeg",
+   "pieeg-16",
+   "16ch-cap"
+  ],
+  "whyTitle": "Why this case?",
+  "why": [
+   {
+    "title": "One case, two boards",
+    "text": "The slots line up with PiEEG-8 and with PiEEG-16."
+   },
+   {
+    "title": "Made for the Pi 5",
+    "text": "Openings for power, screens, USB, network and the SD card."
+   },
+   {
+    "title": "Print a spare",
+    "text": "The 3D files are free."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "Case body for Raspberry Pi 5",
+    "PLA, four mounting posts, Pi 5 port openings and side vents"
+   ],
+   [
+    1,
+    "PiEEG-8/16 lid with screw ears",
+    "PLA, two slots over the electrode headers, countersunk screw holes"
+   ],
+   [
+    4,
+    "M2.5 countersunk lid screws, 8 mm",
+    "Into the case's corner lugs"
+   ]
+  ],
+  "specs": [
+   [
+    "Compatible Shields",
+    "PiEEG-8, PiEEG-16"
+   ],
+   [
+    "Host Board",
+    "Raspberry Pi 5 (not Raspberry Pi 4)"
+   ],
+   [
+    "Material",
+    "PLA (non-conductive), FDM 3D printed"
+   ],
+   [
+    "Printed Parts",
+    "2, case body and lid"
+   ],
+   [
+    "Case Body",
+    "105.8 × 75.2 × 35.5 mm"
+   ],
+   [
+    "Lid",
+    "105.8 × 75.2 × 3.6 mm including the four screw ears"
+   ],
+   [
+    "Assembled Size",
+    "≈ 106 × 75 × 37 mm"
+   ],
+   [
+    "Lid Fixing",
+    "4 × M2.5 countersunk screws, 8 mm, into the corner lugs"
+   ],
+   [
+    "Pi Mounting",
+    "4 posts at 58 × 49 mm (standard Raspberry Pi holes)"
+   ],
+   [
+    "Openings",
+    "USB-C, 2× micro-HDMI, USB, Ethernet, microSD, side vents, 2 lid slots for electrode leads"
+   ],
+   [
+    "Weight",
+    "≈ 35–45 g (depends on infill)"
+   ],
+   [
+    "SKU",
+    "PIA40212P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/pieeg-pi5-enclosure/PIEEG-ENC-DS-001_PiEEG-Pi-5-Enclosure_Datasheet.pdf",
+    "title": "PiEEG Pi 5 Enclosure Datasheet",
+    "meta": "PDF, 597.21 kB, 2 pages, PIEEG-ENC-DS-001"
+   },
+   {
+    "url": "/docs/pieeg-pi5-enclosure/PIEEG-ENC-MD-002_PiEEG-Pi-5-Enclosure_Mechanical-Assembly-Guide.pdf",
+    "title": "PiEEG Pi 5 Enclosure Mechanical & Assembly Guide",
+    "meta": "PDF, 721.90 kB, 4 pages, PIEEG-ENC-MD-002"
+   }
+  ],
+  "zip": {
+   "url": "/docs/pieeg-pi5-enclosure/PiEEG-Pi-5-Enclosure_Documentation_Set.zip",
+   "label": "Both documents (ZIP, 1.04 MB)"
+  },
+  "code": null,
+  "prints": "https://www.thingiverse.com/PiEEG/designs",
+  "faq": [
+   [
+    "Does the same box really fit both PiEEG-8 and PiEEG-16?",
+    "Yes. Both shields have the same outline and mounting holes and plug onto the same 40-pin header. The lid's slots line up with the electrode headers on both boards, so there is one case and one lid for both."
+   ],
+   [
+    "Can I connect electrodes with the lid closed?",
+    "Yes. The electrode headers sit under the two lid slots, so the electrode leads plug in through the slots. On PiEEG-8 the right slot also gives access to the jumpers."
+   ],
+   [
+    "Will it fit a Raspberry Pi 4?",
+    "The case is designed around the Raspberry Pi 5. The Pi 4 has its USB and Ethernet ports in different places, so the side openings won't line up."
+   ],
+   [
+    "Is PLA a good material for this case?",
+    "PLA is stiff, non-conductive and fine at room and body temperature. It softens at around 55–60 °C, so don't leave the case in a hot car or in direct summer sun."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/pieeg"
+ },
+ "octopus-16-enclosure": {
+  "headline": "Twist it on. No tools.",
+  "bullets": [
+   "Made for Octopus 16",
+   "Three parts that screw together by hand",
+   "The pins still reach the skin"
+  ],
+  "need": [
+   "Octopus 16 board with XIAO ESP32-S3 (not included)",
+   "Small 5V power bank, up to 2 A (mandatory while worn)",
+   "USB-C data cable (for flashing, off the head)",
+   "Elastic strap or headband to hold it in place"
+  ],
+  "setupTitle": "Works with",
+  "setup": [
+   "octopus-16",
+   "16ch-cap",
+   "octobio-kit"
+  ],
+  "whyTitle": "Why this case?",
+  "why": [
+   {
+    "title": "Built around the pins",
+    "text": "18 holes line up with the 18 pins."
+   },
+   {
+    "title": "Open it in seconds",
+    "text": "Twist to swap boards or update."
+   },
+   {
+    "title": "Power with the case closed",
+    "text": "The power bank plugs in from the side."
+   }
+  ],
+  "steps": [],
+  "box": [
+   [
+    1,
+    "Base ring",
+    "PLA, internal thread, flat tab and 12 small holes for fixing to a strap or cap"
+   ],
+   [
+    1,
+    "Threaded box",
+    "PLA, 18 pogo-pin holes in the floor, USB-C opening and a small cable opening"
+   ],
+   [
+    1,
+    "Screw-on lid",
+    "PLA, knurled grip, short post that rests above the XIAO"
+   ]
+  ],
+  "specs": [
+   [
+    "Compatible Board",
+    "Octopus 16 with Seeed XIAO ESP32-S3 (Ø 26 mm round board, 18 pogo pins)"
+   ],
+   [
+    "Material",
+    "PLA (non-conductive), FDM 3D printed"
+   ],
+   [
+    "Printed Parts",
+    "3, base ring, box and lid"
+   ],
+   [
+    "Base Ring",
+    "50 × 54 × 13.5 mm including the mounting tab"
+   ],
+   [
+    "Box",
+    "Ø 35.5 × 24.7 mm"
+   ],
+   [
+    "Lid",
+    "Ø 37 × 11 mm"
+   ],
+   [
+    "Assembled Size",
+    "≈ 50 × 54 × 30 mm; pogo pins stick out about 8 mm below the base"
+   ],
+   [
+    "Closing",
+    "Threaded: lid into box, box into base. No screws."
+   ],
+   [
+    "Openings",
+    "18 pogo-pin holes (Ø 4.7 mm), USB-C side opening, small cable opening"
+   ],
+   [
+    "Weight",
+    "≈ 15–20 g (depends on infill)"
+   ],
+   [
+    "Print Settings (DIY)",
+    "0.2 mm layers, 15–20 % infill; STL files on Thingiverse"
+   ],
+   [
+    "SKU",
+    "PIA40213P"
+   ]
+  ],
+  "documents": [
+   {
+    "url": "/docs/octopus-16-enclosure/OC16ENC-DS-001_Octopus-16_Enclosure_Product_Datasheet.pdf",
+    "title": "Octopus 16 Enclosure Product Datasheet",
+    "meta": "PDF, 252.99 kB, 2 pages, OC16ENC-DS-001"
+   },
+   {
+    "url": "/docs/octopus-16-enclosure/OC16ENC-MD-002_Octopus-16_Enclosure_Mechanical_Dimensional_Drawing.pdf",
+    "title": "Octopus 16 Enclosure Mechanical & Dimensional Drawing",
+    "meta": "PDF, 134.99 kB, 2 pages, OC16ENC-MD-002"
+   }
+  ],
+  "zip": {
+   "url": "/docs/octopus-16-enclosure/Octopus-16_Enclosure_Documentation_Set.zip",
+   "label": "Both documents (ZIP, 322 kB)"
+  },
+  "code": null,
+  "prints": "https://www.thingiverse.com/thing:7386761",
+  "faq": [
+   [
+    "Do I need any screws or tools?",
+    "No. The lid screws into the box and the box screws into the base by hand."
+   ],
+   [
+    "Can I plug in the power bank with the case closed?",
+    "Yes. The XIAO's USB-C port sits behind the wide opening in the side of the box. Flash the firmware with the device off the head; while worn, use a power bank only."
+   ],
+   [
+    "Do the pogo pins still reach the scalp?",
+    "Yes. The pins pass through the box floor and stick out about 8 mm below the base ring, and they still compress under strap pressure as on the bare board."
+   ],
+   [
+    "Does the case make Octopus 16 safe to use plugged into a computer?",
+    "No. The case is a mechanical cover only and adds no electrical isolation. While it is on a head, power it from a small 5V power bank only."
+   ],
+   [
+    "Is PLA a good material for this case?",
+    "PLA is stiff, non-conductive and fine at room and body temperature. It softens at around 55–60 °C, so don't leave the case in a hot car or in direct summer sun."
+   ],
+   [
+    "Can I print it myself?",
+    "Yes. The STL files are on Thingiverse. Print the three parts in PLA with the settings in the specifications table."
+   ],
+   [
+    "Why do I pay on Elecrow?",
+    "Elecrow makes our boards and ships them worldwide with DHL, FedEx, UPS or air mail. Buying here directly is coming very soon."
+   ],
+   [
+    "Can my university pay by purchase order?",
+    "Yes. Ask for a quote and we send a pro-forma invoice and the vendor forms (W-8BEN-E). More than 10 boards are 5% off, more than 35 are 10% off, more than 60 are 15% off."
+   ]
+  ],
+  "safety": {
+   "q": "Is it safe to use on people?",
+   "points": [
+    "It is for research, education and engineering, and is not a medical device. It is never for diagnosis or treatment.",
+    "Run everything on battery and keep it all unplugged from the wall while someone is wearing electrodes. There is no patient isolation.",
+    "Do not use it with a pacemaker or another implanted device without a doctor’s approval.",
+    "Stop if the skin gets irritated."
+   ]
+  },
+  "guide": "/hardware/octopus-16"
+ }
+}

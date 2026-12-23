@@ -1,4 +1,6 @@
 import { STORE_PRODUCTS, type StoreProduct } from "@/lib/store-catalog";
+import { unitAfterDiscount } from "@/lib/shop/pricing";
+import { MAX_QTY } from "@/lib/shop/cart-math";
 
 export interface DirectCheckoutItemCatalog {
   slug: string;
@@ -276,22 +278,32 @@ export function normalizeDirectCart(items: CartLineInput[]): {
     if (!spec) continue;
     const qty = Math.floor(Number(raw.quantity) || 0);
     if (qty <= 0) continue;
-    merged.set(spec.slug, Math.min(25, (merged.get(spec.slug) || 0) + qty));
+    merged.set(spec.slug, Math.min(MAX_QTY, (merged.get(spec.slug) || 0) + qty));
   }
 
-  // Ensure primary product is always present if empty or valid
+  // Boards of any type count together for the volume discount (see lib/shop/pricing.ts).
+  let boards = 0;
+  for (const [slug, quantity] of merged) {
+    if (DIRECT_CHECKOUT_CATALOG[slug]?.isPrimary) boards += quantity;
+  }
+
   const lines: NormalizedCartLine[] = [];
   for (const [slug, quantity] of merged.entries()) {
     const spec = DIRECT_CHECKOUT_CATALOG[slug];
     if (!spec) continue;
+    const unitPriceUsd =
+      unitAfterDiscount(
+        { unitCents: Math.round(spec.unitPriceUsd * 100), isBoard: Boolean(spec.isPrimary) },
+        boards
+      ) / 100;
     lines.push({
       slug: spec.slug,
       name: spec.name,
       shortLabel: spec.shortLabel,
       sku: spec.sku,
       quantity,
-      unitPriceUsd: spec.unitPriceUsd,
-      lineTotalUsd: Number((spec.unitPriceUsd * quantity).toFixed(2)),
+      unitPriceUsd,
+      lineTotalUsd: Number((unitPriceUsd * quantity).toFixed(2)),
       unitWeightGrams: spec.weightGrams,
       lineWeightGrams: spec.weightGrams * quantity,
       image: spec.image,
@@ -878,9 +890,13 @@ export async function startDirectCheckout(params: {
       throw new Error(err.message || err.error || "Unable to start checkout");
     }
   } catch (err) {
-    if (err instanceof Error && !/Failed to fetch|NetworkError/i.test(err.message)) {
-      throw err;
-    }
+    // fetch() reports a network failure as a TypeError, with a different text in each browser
+    if (!(err instanceof TypeError)) throw err;
+  }
+
+  // Never show a buyer the demo payment page on the public site
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Payment is not reachable right now. Please try again.");
   }
 
   // Pre-deploy local Demo fallback when backend /v1/stripe is not yet deployed

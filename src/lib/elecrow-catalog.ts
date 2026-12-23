@@ -1,4 +1,5 @@
 import catalog from "@/data/elecrow-catalog.json";
+import { PRODUCTS } from "@/lib/shop/products";
 
 export type Availability = "InStock" | "OutOfStock" | "PreOrder";
 
@@ -20,9 +21,18 @@ export type ElecrowCatalog = {
   products: Record<string, CatalogProduct>;
 };
 
-export const elecrowCatalog = catalog as ElecrowCatalog;
-
 const SITE_ORIGIN = "https://pieeg.com";
+
+/** Boards paid on pieeg.com have our own price here, whatever their Elecrow listing says. */
+const OWN_PRICES = new Map(PRODUCTS.filter((p) => p.sale === "stripe").map((p) => [p.slug, p.priceUsd]));
+
+const listed = catalog as ElecrowCatalog;
+export const elecrowCatalog: ElecrowCatalog = {
+  ...listed,
+  products: Object.fromEntries(
+    Object.entries(listed.products).map(([id, product]) => [id, { ...product, price: OWN_PRICES.get(id) ?? product.price }])
+  ),
+};
 
 export function getCatalogProduct(id: string): CatalogProduct | undefined {
   return elecrowCatalog.products[id];
@@ -75,14 +85,14 @@ export function buildProductJsonLd(id: string) {
     url: `${SITE_ORIGIN}${product.path}`,
     offers: {
       "@type": "Offer",
-      url: product.elecrowUrl,
+      url: OWN_PRICES.has(id) ? `${SITE_ORIGIN}/store/${id}` : product.elecrowUrl,
       priceCurrency: product.currency || "USD",
       price: schemaPrice(product.price),
       availability: availabilityIri(product.availability),
       itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
-        name: "Elecrow",
+        name: OWN_PRICES.has(id) ? "PiEEG" : "Elecrow",
       },
     },
   };

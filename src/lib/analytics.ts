@@ -1,4 +1,7 @@
 import type { CompletedOrderReceipt, NormalizedCartLine } from "@/lib/direct-checkout";
+import { priceItems } from "@/lib/shop/cart-math";
+import { getShopProduct } from "@/lib/shop/products";
+import type { CartItem } from "@/lib/shop/sets";
 
 type GtagFn = (command: string, targetOrEvent: string, params?: Record<string, unknown>) => void;
 
@@ -29,17 +32,27 @@ function toGaItems(lines: NormalizedCartLine[]) {
   }));
 }
 
-export function trackDirectViewCart(params: {
-  lines: NormalizedCartLine[];
-  valueUsd: number;
-}): void {
+/** Store events. Prices come from the store's product list, after the volume discount. */
+export function trackShop(
+  event: "view_item" | "add_to_cart" | "remove_from_cart" | "view_cart" | "generate_lead",
+  items: CartItem[]
+): void {
   const gtag = getGtag();
-  if (!gtag || params.lines.length === 0) return;
+  if (!gtag || items.length === 0) return;
 
-  gtag("event", "view_cart", {
+  const { lines, totalCents } = priceItems(items);
+  gtag("event", event, {
     currency: "USD",
-    value: params.valueUsd,
-    items: toGaItems(params.lines),
+    value: totalCents / 100,
+    items: lines.map((line) => {
+      const product = getShopProduct(line.slug);
+      return {
+        item_id: product.sku ?? product.slug,
+        item_name: product.name,
+        price: line.unitCents / 100,
+        quantity: line.qty,
+      };
+    }),
   });
 }
 

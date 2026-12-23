@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ExternalLink, ShoppingCart, FlaskConical, Shield, Signal, Layers } from "lucide-react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
-import DirectCheckoutButton from "@/components/DirectCheckoutButton";
 
 export const metadata: Metadata = {
   title: "32 Channel Wet EEG Cap Kit — PiEEG",
@@ -78,11 +77,12 @@ export default function Cap32WetPage() {
                   <ShoppingCart className="w-5 h-5" />
                   Buy in Store
                 </Link>
-                <DirectCheckoutButton
-                  label="Bundle Direct with IronBCI-32"
-                  initialAddonSlug="32ch-wet-cap"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-900 dark:text-zinc-100 cursor-pointer"
-                />
+                <Link
+                  href="/store/ironbci-32"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-900 dark:text-zinc-100"
+                >
+                  Buy with IronBCI-32
+                </Link>
                 <Link
                   href="/hardware"
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border-2 border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-bold transition-all text-zinc-700 dark:text-zinc-300"

@@ -4,6 +4,8 @@ import { ExternalLink, ChevronRight, ShoppingCart, AlertTriangle, GraduationCap 
 import { ReactNode } from "react";
 import { ProductJsonLd, ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
+import { isShopProduct } from "@/lib/shop/products";
+import { quoteHref } from "@/lib/shop/routes";
 import type { EnclosureLink } from "@/lib/thingiverse";
 
 interface Spec {
@@ -191,12 +193,12 @@ export default function ProductDetailLayout({
                 <GraduationCap className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>Ordering for a university, course, or research lab?</span>
                 <Link
-                  href={`/hardware?product=${productId}#bulk-orders`}
+                  href={isShopProduct(productId) ? quoteHref([{ slug: productId, qty: 1 }]) : "/store/quote"}
                   className="font-bold text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
                 >
                   {["8ch-dry-cap", "8ch-wet-cap", "16ch-cap", "32ch-wet-cap", "emg-kit", "conductive-gel"].includes(productId)
-                    ? "Request Institutional PO / Bundle Quote →"
-                    : "Save 10–20% on 5+ Boards with Institutional Quote & PO →"}
+                    ? "Get a quote →"
+                    : "Get a quote. More than 10 boards are 5% off →"}
                 </Link>
               </div>
             </div>

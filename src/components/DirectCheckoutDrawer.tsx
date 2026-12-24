@@ -39,6 +39,7 @@ import {
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
 import { trackDirectViewCart, trackStripeBeginCheckout } from "@/lib/analytics";
+import { trackMetaAddToCart } from "@/lib/meta-pixel";
 
 interface DirectCheckoutDrawerProps {
   open: boolean;
@@ -219,10 +220,33 @@ export default function DirectCheckoutDrawer({
   const otherCountries = SHIPPING_COUNTRIES.filter((c) => !c.popular);
 
   const toggleAddon = (slug: string) => {
+    const isAdding = (addonQtys[slug] || 0) === 0;
     setAddonQtys((prev) => ({
       ...prev,
       [slug]: (prev[slug] || 0) > 0 ? 0 : 1,
     }));
+    if (isAdding && !demoMode) {
+      const addonSpec = DIRECT_CHECKOUT_CATALOG[slug];
+      if (addonSpec) {
+        trackMetaAddToCart({
+          lines: [
+            {
+              slug: addonSpec.slug,
+              name: addonSpec.name,
+              shortLabel: addonSpec.shortLabel,
+              sku: addonSpec.sku,
+              quantity: 1,
+              unitPriceUsd: addonSpec.unitPriceUsd,
+              lineTotalUsd: addonSpec.unitPriceUsd,
+              unitWeightGrams: addonSpec.weightGrams,
+              lineWeightGrams: addonSpec.weightGrams,
+              image: addonSpec.image,
+            },
+          ],
+          valueUsd: addonSpec.unitPriceUsd,
+        });
+      }
+    }
   };
 
   const handleCheckout = async () => {

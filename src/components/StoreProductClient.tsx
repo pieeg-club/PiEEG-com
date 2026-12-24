@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ZoomableImage, isSchematicImage } from "@/components/store/ZoomableImage";
@@ -38,6 +38,7 @@ import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
 import { STORE_EXTRAS } from "@/components/store-extras";
+import { trackMetaViewContent } from "@/lib/meta-pixel";
 
 interface StoreProductClientProps {
   product: StoreProduct;
@@ -80,6 +81,24 @@ export default function StoreProductClient({
   const [showVideo, setShowVideo] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [directDrawerOpen, setDirectDrawerOpen] = useState<boolean>(false);
+  const trackedViewRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (trackedViewRef.current === product.slug) return;
+    trackedViewRef.current = product.slug;
+    const priceValue =
+      typeof product.directPrice === "number"
+        ? product.directPrice
+        : typeof product.price === "number"
+          ? product.price
+          : undefined;
+    trackMetaViewContent({
+      id: product.sku || product.slug,
+      name: product.name,
+      category: product.category,
+      valueUsd: priceValue,
+    });
+  }, [product.slug, product.sku, product.name, product.category, product.directPrice, product.price]);
 
   const isAvailable = product.availability === "InStock";
   const isOutOfStock = product.availability === "OutOfStock";

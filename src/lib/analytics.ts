@@ -1,4 +1,9 @@
 import type { CompletedOrderReceipt, NormalizedCartLine } from "@/lib/direct-checkout";
+import {
+  trackMetaAddToCart,
+  trackMetaInitiateCheckout,
+  trackMetaPurchase,
+} from "@/lib/meta-pixel";
 
 type GtagFn = (command: string, targetOrEvent: string, params?: Record<string, unknown>) => void;
 
@@ -33,8 +38,15 @@ export function trackDirectViewCart(params: {
   lines: NormalizedCartLine[];
   valueUsd: number;
 }): void {
+  if (params.lines.length === 0) return;
+
+  trackMetaAddToCart({
+    lines: params.lines,
+    valueUsd: params.valueUsd,
+  });
+
   const gtag = getGtag();
-  if (!gtag || params.lines.length === 0) return;
+  if (!gtag) return;
 
   gtag("event", "view_cart", {
     currency: "USD",
@@ -50,8 +62,15 @@ export function trackStripeBeginCheckout(params: {
   shippingTier?: string;
   country: string;
 }): void {
+  if (params.lines.length === 0) return;
+
+  trackMetaInitiateCheckout({
+    lines: params.lines,
+    valueUsd: params.valueUsd,
+  });
+
   const gtag = getGtag();
-  if (!gtag || params.lines.length === 0) return;
+  if (!gtag) return;
 
   gtag("event", "begin_checkout", {
     currency: "USD",
@@ -66,6 +85,8 @@ export function trackStripeBeginCheckout(params: {
 
 export function trackStripePurchase(receipt: CompletedOrderReceipt): void {
   if (receipt.mode !== "stripe") return;
+
+  trackMetaPurchase(receipt);
 
   const gtag = getGtag();
   if (!gtag) return;

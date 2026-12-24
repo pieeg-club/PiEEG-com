@@ -30,6 +30,7 @@ import {
   type CurrentAuthUser,
   type DiscussionAuthor,
 } from "@/lib/discussions";
+import { trackMetaCompleteRegistration } from "@/lib/meta-pixel";
 
 /* ============================================================================
    Auth Hook (Passwordless 6-digit Email OTP + JWT Refresh)
@@ -360,6 +361,10 @@ function DiscussionAuthDialog({
       }
 
       const callback = prompt.onVerified;
+      trackMetaCompleteRegistration({
+        contentName: "Community Discussions OTP",
+        userData: { email: trimmedEmail },
+      });
       onSuccess(accessToken, refreshToken, trimmedEmail, data?.user ?? null);
       onClose();
       if (callback) callback(accessToken);

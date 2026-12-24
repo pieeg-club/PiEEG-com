@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from 'react';
 import { Newspaper } from 'lucide-react';
+import { trackMetaLead } from '@/lib/meta-pixel';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');
@@ -33,6 +34,10 @@ export default function NewsletterForm() {
           ? "✓ You're already on the list!" 
           : '✓ Subscribed successfully!';
         setMessage({ text: successMessage, type: 'success' });
+        trackMetaLead({
+          contentName: 'Newsletter Subscription',
+          userData: { email },
+        });
         setEmail('');
         
         // Store subscription in localStorage

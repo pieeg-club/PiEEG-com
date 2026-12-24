@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { Bell, CheckCircle2, Sparkles, Loader2 } from "lucide-react";
 import { SENDY_STORE_LIST_ID } from "@/lib/store-catalog";
+import { trackMetaLead } from "@/lib/meta-pixel";
 
 interface StoreDirectWaitlistProps {
   productName?: string;
@@ -55,6 +56,10 @@ export default function StoreDirectWaitlist({
           text: data.alreadySubscribed
             ? "You're already on the PiEEG Direct Store priority list!"
             : "Added! We'll notify you as soon as direct checkout opens on pieeg.com.",
+        });
+        trackMetaLead({
+          contentName: productName ? `Store Waitlist: ${productName}` : "Store Waitlist",
+          userData: { email: trimmed },
         });
         setEmail("");
       } else {

@@ -12,6 +12,7 @@
 import { useState, type FormEvent } from "react";
 import { Bell, CheckCircle2, Loader2 } from "lucide-react";
 import { SENDY_STORE_LIST_ID } from "@/lib/store-catalog";
+import { trackMetaLead } from "@/lib/meta-pixel";
 
 
 const ROLES = ["Researcher", "Developer", "Educator / student", "Hobbyist / maker", "Company", "Other"];
@@ -76,6 +77,11 @@ export default function UpcomingSubscribe({
           text: data.alreadySubscribed
             ? `You're already subscribed. We'll email you when ${PRODUCT} is ready to order.`
             : `Thanks! You're subscribed to ${PRODUCT} news. We'll email you the moment it's ready to order.`,
+        });
+        trackMetaLead({
+          contentName: PRODUCT,
+          fullName: name.trim() || undefined,
+          userData: { email: mail },
         });
         setEmail("");
         setName("");

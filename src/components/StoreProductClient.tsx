@@ -38,6 +38,8 @@ import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
 import { STORE_EXTRAS } from "@/components/store-extras";
+import StoreSoftwareSection from "@/components/store/StoreSoftwareSection";
+import { STORE_SOFTWARE } from "@/lib/store-software";
 import { trackMetaViewContent } from "@/lib/meta-pixel";
 
 interface StoreProductClientProps {
@@ -110,6 +112,7 @@ export default function StoreProductClient({
   const isDirectCompanion = Boolean(directCompanionPrimary);
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
+  const software = STORE_SOFTWARE[product.slug];
   const isKickstarter = product.availability === "Kickstarter";
   const priceDisplay = getStoreProductPriceDisplay(product);
   const directPriceDisplay =
@@ -181,6 +184,11 @@ export default function StoreProductClient({
               <a href="#companions" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
                 Accessories
               </a>
+              {software && (
+                <a href="#software" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+                  Software
+                </a>
+              )}
               <a href="#specs" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
                 Tech Specs
               </a>
@@ -934,6 +942,9 @@ export default function StoreProductClient({
           </div>
         </div>
       </section>
+
+      {/* ── Software: PiEEG-server, desktop app, Python SDK (see src/lib/store-software.ts) ── */}
+      {software && <StoreSoftwareSection product={product.name} software={software} />}
 
       {/* ── Apple-Style Highlights & Technical Specifications ── */}
       <section

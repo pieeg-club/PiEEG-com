@@ -89,7 +89,7 @@ export default function HeroOctopusCard() {
     <>
       {/* Desktop floating video card — pinned to PiEEG XR Live on Kickstarter */}
       {!isDesktopClosed && !isStoreBuyPage && (
-        <div className="group hidden lg:block fixed z-50 bottom-24 right-4 sm:right-6 w-68">
+        <div data-buddy-promo="xr" className="group hidden lg:block fixed z-50 bottom-24 right-4 sm:right-6 w-68">
           <button
             type="button"
             onClick={dismissDesktop}
@@ -162,7 +162,7 @@ export default function HeroOctopusCard() {
 
       {/* Mobile scroll-triggered compact pill — stays clear of Ask Buddy button */}
       {showMobilePill && !isMobileClosed && !isXrFocusPage && (
-        <div className="lg:hidden fixed inset-x-3 bottom-20 z-50">
+        <div data-buddy-promo="pill" className="lg:hidden fixed inset-x-3 bottom-20 z-50">
           <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-teal-400/40 bg-zinc-950/95 backdrop-blur-md px-3.5 py-2.5 text-white shadow-2xl shadow-black/50">
             <a
               href={pieegXrKickstarterUrl("mobile_scroll_pill")}

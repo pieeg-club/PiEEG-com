@@ -4,14 +4,16 @@
  * PiEEG-24 interactive guide for the store page (/store/pieeg-24) and /hardware/pieeg-24:
  * "Where to use it" live demos + step-by-step "How to set it up".
  *
- * Same layout as the PiEEG-16 guide. PiEEG-24 runs on its own Python SDK (PiEEG Server does
- * not support it yet), so the setup steps use selftest.py and plot_live.py.
+ * Same layout as the PiEEG-16 guide. The setup steps use the PiEEG-24 Python SDK
+ * (selftest.py and plot_live.py); the desktop app is in the Software section.
  * Interactivity: ./pieeg24-store-guide-engine.js, mounted after hydration and stopped on unmount.
  * Styles: ./pieeg24-store-guide.css (scoped to #pieeg24-guide).
  */
 
 import { useEffect, useRef } from "react";
 import { mountPieeg24StoreGuide } from "./pieeg24-store-guide-engine.js";
+import SetupVideo from "@/components/store/SetupVideo";
+import { SETUP_VIDEOS } from "@/lib/setup-videos";
 import "./pieeg24-store-guide.css";
 
 export default function PiEEG24StoreGuide() {
@@ -59,6 +61,7 @@ export default function PiEEG24StoreGuide() {
             <h2>How to set it up</h2>
             <p>The same shield-on-a-Pi setup as PiEEG-16, with a third ADS1299 and eight more electrodes. Eight steps from the box to all 24 channels live.</p>
           </div>
+          <SetupVideo video={SETUP_VIDEOS["pieeg-24"]} />
           <ol className="steps">
             <li className="step" id="s1">
               <div className="num">1</div>

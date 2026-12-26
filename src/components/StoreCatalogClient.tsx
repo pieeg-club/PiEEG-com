@@ -86,6 +86,30 @@ const CATALOG_SECTIONS: { id: string; kicker: string; title: string; desc: strin
   },
 ];
 
+// Hardware section, split into clear families (in this order). Boards not listed here go into "More boards".
+const HARDWARE_GROUPS: { title: string; desc: string; slugs: string[] }[] = [
+  { title: "Raspberry Pi & Jetson shields", desc: "Plug onto the 40-pin header. 8, 16 or 24 channels.", slugs: ["pieeg", "pieeg-16", "pieeg-24", "jneeg"] },
+  { title: "Wireless (Bluetooth)", desc: "Battery powered, no cables to the computer.", slugs: ["ironbci", "ironbci-16", "octopus-16"] },
+  { title: "USB, for a computer", desc: "High channel count straight into your laptop.", slugs: ["ironbci-32"] },
+  { title: "Arduino, STM32 & microcontrollers", desc: "Shields and modules for your own embedded projects.", slugs: ["ardeeg", "microbci", "easyexg"] },
+  { title: "VR & XR", desc: "EEG and EMG inside a VR headset.", slugs: ["pieeg-xr", "xr-16"] },
+  { title: "Kits & education", desc: "Everything for a class or a first project.", slugs: ["octobio-kit"] },
+];
+
+function groupHardware(items: StoreProduct[]): { title: string; desc: string; items: StoreProduct[] }[] {
+  const used = new Set<string>();
+  const groups = HARDWARE_GROUPS.map((g) => {
+    const list = g.slugs
+      .map((slug) => items.find((p) => p.slug === slug))
+      .filter((p): p is StoreProduct => Boolean(p));
+    list.forEach((p) => used.add(p.slug));
+    return { title: g.title, desc: g.desc, items: list };
+  });
+  const rest = items.filter((p) => !used.has(p.slug));
+  if (rest.length) groups.push({ title: "More boards", desc: "", items: rest });
+  return groups.filter((g) => g.items.length > 0);
+}
+
 const CHANNEL_FILTERS: { id: "all" | StoreProduct["channelFilter"]; label: string }[] = [
   { id: "all", label: "All Channels" },
   { id: "1ch", label: "1 Channel" },
@@ -527,7 +551,21 @@ export default function StoreCatalogClient({
                     </div>
                     <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-md">{sec.desc}</p>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{items.map(renderCard)}</div>
+                  {sec.id === "hardware" ? (
+                    <div className="space-y-10">
+                      {groupHardware(items).map((g) => (
+                        <div key={g.title}>
+                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4 pb-2 border-b border-zinc-100 dark:border-zinc-800">
+                            <h4 className="text-lg font-bold text-zinc-900 dark:text-white">{g.title}</h4>
+                            {g.desc && <p className="text-sm text-zinc-500 dark:text-zinc-400">{g.desc}</p>}
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{g.items.map(renderCard)}</div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{items.map(renderCard)}</div>
+                  )}
                 </div>
               );
             })}

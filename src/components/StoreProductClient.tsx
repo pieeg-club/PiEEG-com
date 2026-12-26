@@ -41,6 +41,7 @@ import { STORE_EXTRAS } from "@/components/store-extras";
 import StoreSoftwareSection from "@/components/store/StoreSoftwareSection";
 import { STORE_SOFTWARE } from "@/lib/store-software";
 import { SETUP_VIDEOS } from "@/lib/setup-videos";
+import SetupVideo from "@/components/store/SetupVideo";
 import { trackMetaViewContent } from "@/lib/meta-pixel";
 
 interface StoreProductClientProps {
@@ -1035,6 +1036,16 @@ export default function StoreProductClient({
           </div>
         </div>
       </section>
+
+      {/* ── Setup video, when the product's guide does not show it itself ── */}
+      {setupVideo && !setupVideo.inGuide && (
+        <section id="setup" className="py-14 bg-white border-b border-zinc-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 mb-6">How to set it up</h2>
+            <SetupVideo video={setupVideo} />
+          </div>
+        </section>
+      )}
 
       {/* ── Interactive guide (where to use it, how to set it up), if this product has one ── */}
       {ProductGuide && <ProductGuide />}

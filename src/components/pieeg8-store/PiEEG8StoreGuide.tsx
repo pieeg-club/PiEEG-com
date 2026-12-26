@@ -17,6 +17,8 @@
 import { useEffect, useRef } from "react";
 import { mountPieeg8StoreGuide } from "./pieeg8-store-guide-engine.js";
 import "./pieeg8-store-guide.css";
+import SetupVideo from "@/components/store/SetupVideo";
+import { SETUP_VIDEOS } from "@/lib/setup-videos";
 
 export default function PiEEG8StoreGuide() {
   const rootRef = useRef<HTMLElement>(null);
@@ -67,6 +69,7 @@ export default function PiEEG8StoreGuide() {
             <h2>How to set it up</h2>
             <p>Kit, power, shield, software, electrodes. Eight steps from the box to a live signal, with the two checks that keep PiEEG-8 safe built in.</p>
           </div>
+          <SetupVideo video={SETUP_VIDEOS["pieeg"]} />
           <ol className="steps">
             <li className="step" id="s1">
               <div className="num">1</div>

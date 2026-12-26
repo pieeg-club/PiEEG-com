@@ -17,6 +17,8 @@
 import { useEffect, useRef } from "react";
 import { mountOctopus16StoreGuide } from "./octopus16-store-guide-engine.js";
 import "./octopus16-store-guide.css";
+import SetupVideo from "@/components/store/SetupVideo";
+import { SETUP_VIDEOS } from "@/lib/setup-videos";
 
 export default function Octopus16StoreGuide() {
   const rootRef = useRef<HTMLElement>(null);
@@ -67,6 +69,7 @@ export default function Octopus16StoreGuide() {
             <h2>How to set it up</h2>
             <p>Mount the XIAO, flash the firmware from your browser, strap it on and connect. The last step keeps the pins working for years.</p>
           </div>
+          <SetupVideo video={SETUP_VIDEOS["octopus-16"]} />
           <ol className="steps">
             <li className="step" id="s1">
               <div className="num">1</div>

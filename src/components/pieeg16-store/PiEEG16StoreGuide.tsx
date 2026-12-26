@@ -17,6 +17,8 @@
 import { useEffect, useRef } from "react";
 import { mountPieeg16StoreGuide } from "./pieeg16-store-guide-engine.js";
 import "./pieeg16-store-guide.css";
+import SetupVideo from "@/components/store/SetupVideo";
+import { SETUP_VIDEOS } from "@/lib/setup-videos";
 
 export default function PiEEG16StoreGuide() {
   const rootRef = useRef<HTMLElement>(null);
@@ -67,6 +69,7 @@ export default function PiEEG16StoreGuide() {
             <h2>How to set it up</h2>
             <p>The same shield-on-a-Pi setup as PiEEG-8, with twice the electrodes. Eight steps from the box to a live 16-channel map.</p>
           </div>
+          <SetupVideo video={SETUP_VIDEOS["pieeg-16"]} />
           <ol className="steps">
             <li className="step" id="s1">
               <div className="num">1</div>

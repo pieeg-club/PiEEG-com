@@ -11,6 +11,9 @@ import {
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { usePathname } from "next/navigation";
+import { BuddyActor } from "@/components/buddy/BuddyActor";
+import { BuddyTraveler } from "@/components/buddy/BuddyTraveler";
 
 const STORAGE_KEY = "pieeg-buddy-messages";
 const STARTER_QUESTIONS = [
@@ -44,6 +47,9 @@ function createId() {
 }
 
 export function ChatAgent() {
+  // The animated person appears on the main page only.
+  const showPerson = usePathname() === "/";
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [input, setInput] = useState("");
@@ -88,6 +94,8 @@ export function ChatAgent() {
     const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 180);
     return () => window.clearTimeout(focusTimer);
   }, [isOpen]);
+
+  const mood = isLoading ? "thinking" : "idle";
 
   const submitQuestion = async (question: string) => {
     const trimmedQuestion = question.trim();
@@ -153,6 +161,8 @@ export function ChatAgent() {
   };
 
   return isOpen ? (
+    <>
+    {showPerson && <BuddyActor board="pieeg" mood={mood} />}
     <section
       role="dialog"
       aria-label="Chat with Buddy, the PiEEG assistant"
@@ -161,7 +171,7 @@ export function ChatAgent() {
     >
           <div className="relative flex min-h-16 shrink-0 items-center gap-3 border-b border-teal-950/15 bg-teal-700 px-4 text-white">
             <div className="relative grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/25">
-              <Bot className="size-5" aria-hidden="true" />
+              {showPerson ? <BuddyActor board="pieeg" mood={mood} portrait /> : <Bot className="size-5" aria-hidden="true" />}
               <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-teal-700 bg-emerald-300" />
             </div>
             <div className="min-w-0 flex-1">
@@ -257,11 +267,13 @@ export function ChatAgent() {
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-lg rounded-bl-sm border border-zinc-200 bg-white px-3.5 py-3 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
-                    <span className="size-1.5 animate-bounce rounded-full bg-teal-600 [animation-delay:-0.3s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-teal-600 [animation-delay:-0.15s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-teal-600" />
-                    <span className="sr-only">Buddy is thinking</span>
+                  <div role="status" className="flex items-center gap-1.5 rounded-lg rounded-bl-sm border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-600 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    Buddy is thinking
+                    <span className="buddy-pulse" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
                   </div>
                 </div>
               )}
@@ -317,12 +329,17 @@ export function ChatAgent() {
             </p>
           </form>
     </section>
+    </>
   ) : (
+    <div
+      className="fixed bottom-4 right-4 z-70 sm:bottom-6 sm:right-6"
+    >
     <button
+      ref={launcherRef}
       type="button"
       onClick={() => setIsOpen(true)}
-      className="fixed bottom-4 right-4 z-70 flex h-14 cursor-pointer items-center gap-3 rounded-full bg-teal-700 px-4 text-white shadow-xl shadow-teal-950/25 transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 sm:bottom-6 sm:right-6"
-      aria-label="Open PiEEG assistant"
+      className="flex h-14 cursor-pointer items-center gap-3 rounded-full bg-teal-700 px-4 text-white shadow-xl shadow-teal-950/25 transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600"
+      aria-label="Ask Buddy, the PiEEG AI assistant"
     >
           <span className="relative grid size-8 place-items-center rounded-full bg-white/15">
             <MessageCircle className="size-5" aria-hidden="true" />
@@ -330,8 +347,10 @@ export function ChatAgent() {
           </span>
           <span className="pr-1 text-left">
             <span className="block font-[family-name:var(--font-tech)] text-sm font-semibold leading-4">Ask Buddy</span>
-            <span className="block text-[10px] text-teal-50/75">PiEEG assistant</span>
+            <span className="block text-[10px] text-teal-50/75">PiEEG AI assistant</span>
           </span>
     </button>
+      {showPerson && <BuddyTraveler board="pieeg" launcherRef={launcherRef} onOpen={() => setIsOpen(true)} />}
+    </div>
   );
 }

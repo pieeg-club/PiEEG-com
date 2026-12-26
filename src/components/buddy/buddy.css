@@ -1,0 +1,121 @@
+/* The animated person beside the Ask Buddy button. */
+.buddy-traveler {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+.buddy-traveler[data-active] {
+  visibility: visible;
+}
+.buddy-traveler canvas {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #112e421a);
+}
+.buddy-traveler button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 126px;
+  height: 195px;
+  border-radius: 45%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.buddy-traveler[data-over-control] button {
+  pointer-events: none;
+}
+
+/* Out of the way while a menu or a full-screen dialog is open. */
+body:has([aria-modal="true"], header [aria-expanded="true"]) .buddy-traveler {
+  display: none;
+}
+
+/* Keep the Kickstarter card and pill above his head. */
+body:has(.buddy-traveler) [data-buddy-promo] {
+  bottom: calc(1.5rem + clamp(6rem, 14.5svh, 8.25rem) + 0.4rem);
+}
+
+/* Buddy beside the open chat. */
+.buddy-actor {
+  position: fixed;
+  z-index: 70;
+  right: calc(1.5rem + 400px - 1.25rem);
+  bottom: 1.5rem;
+  height: clamp(10.5rem, 28svh, 15rem);
+  aspect-ratio: 7 / 8;
+  pointer-events: none;
+  animation: buddy-arrive 0.35s ease-out;
+}
+.buddy-actor canvas {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 6px #18333730);
+}
+.buddy-pulse {
+  display: inline-flex;
+  gap: 0.2rem;
+  color: #00796f;
+}
+.dark .buddy-pulse {
+  color: #2dd4bf;
+}
+.buddy-pulse i {
+  width: 0.292rem;
+  height: 0.292rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: buddy-dot 1.35s ease-in-out infinite both;
+}
+.buddy-pulse i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.buddy-pulse i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+.buddy-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e2f6f9, #dcece9);
+}
+@keyframes buddy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes buddy-dot {
+  0%,
+  54%,
+  100% {
+    opacity: 0.42;
+    transform: translateY(0);
+  }
+  27% {
+    opacity: 1;
+    transform: translateY(-0.14rem);
+  }
+}
+/* No space beside the chat: his face in the header is enough. */
+@media (max-width: 767.98px) {
+  .buddy-actor {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buddy-actor,
+  .buddy-pulse i {
+    animation: none;
+  }
+}

@@ -40,6 +40,7 @@ import { EnclosureLinks } from "@/components/EnclosureLink";
 import { STORE_EXTRAS } from "@/components/store-extras";
 import StoreSoftwareSection from "@/components/store/StoreSoftwareSection";
 import { STORE_SOFTWARE } from "@/lib/store-software";
+import { SETUP_VIDEOS } from "@/lib/setup-videos";
 import { trackMetaViewContent } from "@/lib/meta-pixel";
 
 interface StoreProductClientProps {
@@ -113,6 +114,7 @@ export default function StoreProductClient({
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).
   const { Docs: ProductDocs, Guide: ProductGuide, Media: ProductMedia, Buy: ProductBuy } = STORE_EXTRAS[product.slug] ?? {};
   const software = STORE_SOFTWARE[product.slug];
+  const setupVideo = SETUP_VIDEOS[product.slug];
   const isKickstarter = product.availability === "Kickstarter";
   const priceDisplay = getStoreProductPriceDisplay(product);
   const directPriceDisplay =
@@ -369,6 +371,16 @@ export default function StoreProductClient({
               </div>
 
               </>
+              )}
+
+              {setupVideo && (
+                <a
+                  href="#setup-video"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 text-sm font-bold text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                  Watch the setup video ({setupVideo.length})
+                </a>
               )}
 
               {/* Trust Strip under gallery */}

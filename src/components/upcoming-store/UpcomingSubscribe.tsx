@@ -24,6 +24,8 @@ type Props = {
   intro?: string;
   button?: string;
   footnote?: string;
+  /** Message shown after a successful sign-up (defaults to the "ready to order" text). */
+  success?: string;
 };
 
 export default function UpcomingSubscribe({
@@ -33,6 +35,7 @@ export default function UpcomingSubscribe({
   intro = `Be the first to know when ${product} is ready to order. Specs, pricing and the order date go to subscribers first.`,
   button = `Notify me about ${product}`,
   footnote = `One email when it's ready — no spam. ${product} is in development; specifications may change.`,
+  success,
 }: Props) {
   const PRODUCT = product;
   const id = product.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -75,8 +78,10 @@ export default function UpcomingSubscribe({
         setStatus({
           type: "success",
           text: data.alreadySubscribed
-            ? `You're already subscribed. We'll email you when ${PRODUCT} is ready to order.`
-            : `Thanks! You're subscribed to ${PRODUCT} news. We'll email you the moment it's ready to order.`,
+            ? success
+              ? `You're already subscribed. ${success.replace(/^Thanks! /, "")}`
+              : `You're already subscribed. We'll email you when ${PRODUCT} is ready to order.`
+            : success ?? `Thanks! You're subscribed to ${PRODUCT} news. We'll email you the moment it's ready to order.`,
         });
         trackMetaLead({
           contentName: PRODUCT,

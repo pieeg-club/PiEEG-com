@@ -7,6 +7,7 @@ import {
   geoNaturalEarth1, geoOrthographic, geoPath, geoGraticule10, geoCentroid, geoDistance,
 } from "d3-geo";
 import { feature } from "topojson-client";
+import { HARDWARE_CITIES } from "./hardware-cities.js";
 
 // Relative tier per country (1 = fewer, 4 = more). Only tiers are stored, no counts.
 // Key = ISO 3166-1 numeric code (as used by world-atlas); Kosovo has no code in the atlas, so it is keyed by name.
@@ -40,8 +41,9 @@ const VIEWS = {
       "840":4,"156":4,"276":4,"826":4,"124":4,"392":4,                       // US CN DE GB CA JP
       "036":3,"250":3,"356":3,"724":3,"642":3,"410":3,"380":3,"756":3,       // AU FR IN ES RO KR IT CH
       "300":2,"616":2,"032":2,"360":2,"208":2,"528":2,"040":2,"348":2,"170":2,"702":2,"158":2,"578":2,"620":2,"704":2,"344":2,"076":2,"203":2, // GR PL AR ID DK NL AT HU CO SG TW NO PT VN HK BR CZ
-      "152":1,"705":1,"764":1,"056":1,"376":1,"100":1,"818":1,"784":1,"804":1,"752":1,"484":1,"233":1,"442":1,"214":1,"554":1,"792":1,"428":1,"191":1, // CL SI TH BE IL BG EG AE UA SE MX EE LU DO NZ TR LV HR
+      "152":1,"705":1,"764":1,"056":1,"376":1,"100":1,"818":1,"784":1,"804":1,"752":1,"484":1,"233":1,"442":1,"214":1,"554":1,"792":1,"428":1,"191":1,"218":1,"608":1, // CL SI TH BE IL BG EG AE UA SE MX EE LU DO NZ TR LV HR EC PH
     },
+    cities: HARDWARE_CITIES,
   },
 };
 
@@ -58,6 +60,7 @@ export function mountWorldMap(box) {
   const wrap = box.querySelector(".pm-mapwrap");
   const h2   = box.querySelector("h2");
   const btns = box.querySelectorAll(".pm-switch button");
+  const cityLegend = box.querySelector(".pm-citykey");
   const key  = (d) => d.id || d.properties.name;
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -68,7 +71,8 @@ export function mountWorldMap(box) {
   const path = geoPath(flatProj);
 
   let current = "server", mode = "flat", shown = false, inView = false;
-  let g, sphere, grat, paths, dots, countries, tinyKeys = new Set(), centroids = new Map();
+  let activeCity = null;
+  let g, sphere, grat, paths, dots, cityDots, countries, tinyKeys = new Set(), centroids = new Map();
   let k = 1, last = zoomIdentity, dragging = false, lastTouch = 0, spin = null;
   const timeouts = new Set();
   const later = (fn, ms) => { const id = setTimeout(() => { timeouts.delete(id); fn(); }, ms); timeouts.add(id); };
@@ -100,8 +104,10 @@ export function mountWorldMap(box) {
       grat   = g.append("path").attr("class", "pm-grat").datum(geoGraticule10());
       paths  = g.append("g").selectAll("path").data(countries).join("path").attr("class", "pm-country");
       dots   = g.append("g");
+      cityDots = g.append("g").attr("class", "pm-cities");
       redraw();
       svg.call(zoom).on("dblclick.zoom", null);
+      bindCities();
 
       // Show hint if someone scrolls over the map without Ctrl
       on(svg.node(), "wheel", (ev) => {
@@ -179,6 +185,11 @@ export function mountWorldMap(box) {
     grat.attr("d", globe ? path : null);
     paths.attr("d", path);
     positionDots();
+    positionCities();
+    if (activeCity) { // keep the label on its city while the map moves
+      if (activeCity.visible) setCity(activeCity);
+      else { setCity(null); tip.style.opacity = 0; }
+    }
   }
 
   function positionDots() {
@@ -190,6 +201,87 @@ export function mountWorldMap(box) {
       if (hidden) this.setAttribute("display", "none"); else this.removeAttribute("display");
       this.setAttribute("cx", p[0]); this.setAttribute("cy", p[1]);
       this.setAttribute("r", globe ? 3.2 : 3.2 / k);
+    });
+  }
+
+  // City points: same screen size at every zoom level
+  function positionCities() {
+    const globe = mode === "globe", proj = globe ? globeProj : flatProj;
+    const r = globeProj.rotate(), front = [-r[0], -r[1]];
+    cityDots.selectAll("circle").each(function (d) {
+      const p = proj(d), size = (d === activeCity ? 4.5 : 2) * (1 + Math.log2(k) * 0.25);
+      d.visible = !(globe && geoDistance(d, front) > Math.PI / 2);
+      this.setAttribute("display", d.visible ? "inline" : "none");
+      this.setAttribute("cx", p[0]); this.setAttribute("cy", p[1]);
+      this.setAttribute("r", globe ? size : size / k);
+    });
+  }
+
+  // Highlight one city and show its name (null clears it)
+  function setCity(d) {
+    if (d !== activeCity) {
+      activeCity = d;
+      cityDots.selectAll("circle").classed("active", (c) => c === d).filter((c) => c === d).raise();
+      positionCities();
+    }
+    if (!d) return;
+    const c = cityPoint(d), r = wrap.getBoundingClientRect();
+    tip.textContent = d[2];
+    tip.style.left = c[0] - r.left + "px";
+    tip.style.top  = c[1] - r.top + "px";
+    tip.style.opacity = 1;
+  }
+
+  // City position in window pixels
+  function cityPoint(d) {
+    const p = (mode === "globe" ? globeProj : flatProj)(d);
+    const m = g.node().getScreenCTM();
+    return [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f];
+  }
+
+  // Mouse: the closest city within a few pixels. Keyboard: arrow keys move from city to city, Esc clears.
+  function bindCities() {
+    const node = svg.node();
+    const cities = () => (VIEWS[current].cities || []).filter((d) => d.visible);
+    on(node, "mousemove", (ev) => {
+      if (dragging) { setCity(null); return; }
+      let best = null, dist = 9;
+      cities().forEach((d) => {
+        const p = cityPoint(d), q = Math.hypot(p[0] - ev.clientX, p[1] - ev.clientY);
+        if (q < dist) { dist = q; best = d; }
+      });
+      if (activeCity && !best && !ev.target.classList.contains("on")) tip.style.opacity = 0;
+      if (best) lastTouch = Date.now(); // pause the globe while reading a city name
+      setCity(best);
+    });
+    const clear = () => { setCity(null); tip.style.opacity = 0; };
+    on(node, "mouseleave", clear);
+    on(node, "blur", clear);
+    on(node, "keydown", (ev) => {
+      if (ev.key === "Escape") { clear(); return; }
+      const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+      if (!dir || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const b = node.getBoundingClientRect();
+      const list = cities().map((d) => ({ d, p: cityPoint(d) }))
+        .filter(({ p }) => p[0] > b.left && p[0] < b.right && p[1] > b.top && p[1] < b.bottom);
+      if (!list.length) return;
+      ev.preventDefault();
+      lastTouch = Date.now();
+      const from = activeCity && activeCity.visible ? cityPoint(activeCity) : null;
+      let best = null, score = Infinity;
+      list.forEach(({ d, p }) => {
+        if (d === activeCity) return;
+        let s;
+        if (!from) s = Math.hypot(p[0] - (b.left + b.width / 2), p[1] - (b.top + b.height / 2));
+        else {
+          const dx = p[0] - from[0], dy = p[1] - from[1];
+          const ahead = dx * dir[0] + dy * dir[1], side = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
+          if (ahead <= 0 || side > ahead * 2) return;
+          s = ahead + side * 2;
+        }
+        if (s < score) { score = s; best = d; }
+      });
+      if (best) setCity(best);
     });
   }
 
@@ -221,6 +313,12 @@ export function mountWorldMap(box) {
       .join("circle")
       .attr("class", (d) => "pm-country pm-dot on t" + T[key(d)]);
     positionDots();
+    if (activeCity) { setCity(null); tip.style.opacity = 0; }
+    cityDots.selectAll("circle").data(v.cities || [], (d) => d[2] + d[0])
+      .join("circle").attr("class", "pm-city")
+      .style("animation-delay", (d, i) => -((i * 1.37) % 3.6).toFixed(2) + "s"); // each city pulses at its own moment
+    positionCities();
+    cityLegend.hidden = !v.cities;
     countUp(box.querySelector('[data-count="countries"]'), Object.keys(T).length, "+");
     countUp(box.querySelector('[data-count="continents"]'), v.continents);
     bindTips();

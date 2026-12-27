@@ -343,7 +343,7 @@ export default function PiEEGGrowth() {
             <button type="button" className={`pg-stat ${leftActive("countries") ? "is-active" : ""}`} style={{ ["--c" as string]: "#38bdf8" }} onClick={() => go("map")}>
               <span className="pg-stat-n">106</span>
               <span className="pg-stat-l">countries use PiEEG Server</span>
-              <span className="pg-stat-s">hardware shipped to 49 · see the map</span>
+              <span className="pg-stat-s">hardware shipped to 51 · see the map</span>
             </button>
             <button type="button" className={`pg-stat ${leftActive("discord") ? "is-active" : ""}`} style={{ ["--c" as string]: "#818cf8" }} onClick={() => go("community")}>
               <span className="pg-stat-n">{discordKnown ? "5,000+" : "—"}</span>
@@ -439,7 +439,7 @@ export default function PiEEGGrowth() {
             )}
 
             {mode === "map" && (
-              <Panel title="PiEEG around the world" text="Researchers in 106 countries use PiEEG Server. Hardware has shipped to 49 countries on 6 continents.">
+              <Panel title="PiEEG around the world" text="Researchers in 106 countries use PiEEG Server. Hardware has shipped to 51 countries on 6 continents.">
                 <div className="pg-embed">
                   <WorldMap />
                 </div>

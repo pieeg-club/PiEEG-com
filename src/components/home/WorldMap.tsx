@@ -43,12 +43,13 @@ export default function WorldMap() {
               <button type="button" data-zoom="reset" aria-label="Reset view" title="Reset view">&#8634;</button>
             </div>
           </div>
-          <svg viewBox="0 0 960 500" role="img" aria-label="World map of countries with PiEEG users" />
-          <div className="pm-tip" />
+          <svg viewBox="0 0 960 500" role="group" tabIndex={0} aria-label="World map of countries with PiEEG users. In the Hardware view, use the arrow keys to move between cities." />
+          <div className="pm-tip" role="status" />
           <div className="pm-hint">Hold Ctrl (or &#8984;) and scroll to zoom</div>
           <div className="pm-foot">
             <div className="pm-help">Drag to move &middot; +/&minus; or Ctrl + scroll to zoom</div>
             <div className="pm-legend">
+              <span className="pm-citykey" hidden><i />City</span>
               Fewer
               <div className="pm-ramp">
                 <span style={{ background: "var(--pm-t1)" }} />

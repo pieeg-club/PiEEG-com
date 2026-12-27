@@ -60,6 +60,16 @@
 .pieeg-map .pm-country.on{cursor:pointer;}
 .pieeg-map .pm-country.on:hover{opacity:.75;}
 .pieeg-map .pm-dot{stroke:var(--pm-surface);stroke-width:1;}
+/* City points: PiEEG cyan with a thin ring, pulsing softly */
+.pieeg-map .pm-city{fill:var(--pm-accent);stroke:var(--pm-surface);stroke-width:.7;vector-effect:non-scaling-stroke;opacity:.6;pointer-events:none;
+  animation:pm-pulse 3.6s ease-in-out infinite;}
+.pieeg-map .pm-city.active{opacity:1;stroke-width:1.8;animation:none;}
+@keyframes pm-pulse{0%,100%{opacity:.25;}50%{opacity:.8;}}
+.pieeg-map svg:focus{outline:none;}
+.pieeg-map svg:focus-visible{outline:2px solid var(--pm-accent);outline-offset:2px;border-radius:8px;}
+.pieeg-map .pm-citykey{display:inline-flex;align-items:center;gap:6px;margin-right:10px;}
+.pieeg-map .pm-citykey[hidden]{display:none;}
+.pieeg-map .pm-citykey i{width:9px;height:9px;border-radius:50%;background:var(--pm-accent);}
 .pieeg-map .pm-legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--pm-muted);}
 .pieeg-map .pm-ramp{display:flex;border-radius:4px;overflow:hidden;}
 .pieeg-map .pm-ramp span{width:28px;height:10px;}
@@ -73,4 +83,4 @@
   .pieeg-map .pm-foot{justify-content:center;}
   .pieeg-map .pm-tools{justify-content:center;}
 }
-@media (prefers-reduced-motion: reduce){ .pieeg-map .pm-country{transition:none;} }
+@media (prefers-reduced-motion: reduce){ .pieeg-map .pm-country{transition:none;} .pieeg-map .pm-city{animation:none;} }

@@ -2,8 +2,11 @@ import type { CompletedOrderReceipt, NormalizedCartLine } from "@/lib/direct-che
 import {
   trackMetaAddToCart,
   trackMetaInitiateCheckout,
+  trackMetaPageView,
   trackMetaPurchase,
+  trackMetaViewContent,
 } from "@/lib/meta-pixel";
+import { trackXPurchase } from "@/lib/x-pixel";
 
 type GtagFn = (command: string, targetOrEvent: string, params?: Record<string, unknown>) => void;
 
@@ -34,16 +37,31 @@ function toGaItems(lines: NormalizedCartLine[]) {
   }));
 }
 
+export function trackPageView(): void {
+  trackMetaPageView();
+}
+
+export function trackViewContent(params: {
+  id: string;
+  name: string;
+  category?: string;
+  valueUsd?: number;
+}): void {
+  trackMetaViewContent(params);
+}
+
+export function trackAddToCart(params: {
+  lines: NormalizedCartLine[];
+  valueUsd: number;
+}): void {
+  trackMetaAddToCart(params);
+}
+
 export function trackDirectViewCart(params: {
   lines: NormalizedCartLine[];
   valueUsd: number;
 }): void {
   if (params.lines.length === 0) return;
-
-  trackMetaAddToCart({
-    lines: params.lines,
-    valueUsd: params.valueUsd,
-  });
 
   const gtag = getGtag();
   if (!gtag) return;
@@ -87,6 +105,7 @@ export function trackStripePurchase(receipt: CompletedOrderReceipt): void {
   if (receipt.mode !== "stripe") return;
 
   trackMetaPurchase(receipt);
+  trackXPurchase(receipt);
 
   const gtag = getGtag();
   if (!gtag) return;

@@ -3,6 +3,16 @@ import type { CompletedOrderReceipt, NormalizedCartLine } from "@/lib/direct-che
 export const META_PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID || "2264067007480046";
 
+export const META_CAPI_ALLOWED_EVENTS = [
+  "PageView",
+  "ViewContent",
+  "AddToCart",
+  "InitiateCheckout",
+  "Purchase",
+] as const;
+
+export type MetaAllowedEventName = (typeof META_CAPI_ALLOWED_EVENTS)[number];
+
 type FbqFn = ((
   command: string,
   eventOrId: string,
@@ -99,8 +109,7 @@ function sendToCapi(payload: {
 }
 
 function trackMetaEvent(params: {
-  eventName: string;
-  isCustom?: boolean;
+  eventName: MetaAllowedEventName;
   eventId?: string;
   customData?: Record<string, unknown>;
   userData?: MetaUserDataInput;
@@ -112,8 +121,7 @@ function trackMetaEvent(params: {
   const fbq = getFbq();
 
   if (fbq) {
-    const command = params.isCustom ? "trackCustom" : "track";
-    fbq(command, params.eventName, params.customData || {}, { eventID: eventId });
+    fbq("track", params.eventName, params.customData || {}, { eventID: eventId });
   }
 
   sendToCapi({
@@ -246,61 +254,4 @@ export function trackMetaPurchase(receipt: CompletedOrderReceipt): void {
   } catch {
     // Ignore storage access errors
   }
-}
-
-export function trackMetaLead(params: {
-  contentName: string;
-  valueUsd?: number;
-  fullName?: string;
-  userData?: MetaUserDataInput;
-}): void {
-  const customData: Record<string, unknown> = {
-    content_name: params.contentName,
-  };
-  if (typeof params.valueUsd === "number" && Number.isFinite(params.valueUsd)) {
-    customData.value = params.valueUsd;
-    customData.currency = "USD";
-  }
-
-  const nameParts = splitFullName(params.fullName);
-
-  trackMetaEvent({
-    eventName: "Lead",
-    customData,
-    userData: {
-      ...nameParts,
-      ...params.userData,
-    },
-  });
-}
-
-export function trackMetaCompleteRegistration(params: {
-  contentName: string;
-  userData?: MetaUserDataInput;
-}): void {
-  trackMetaEvent({
-    eventName: "CompleteRegistration",
-    customData: {
-      content_name: params.contentName,
-      status: true,
-    },
-    userData: params.userData,
-  });
-}
-
-export function trackMetaOutboundClick(params: {
-  distributor: string;
-  destinationUrl: string;
-  linkText?: string;
-}): void {
-  trackMetaEvent({
-    eventName: "OutboundClick",
-    isCustom: true,
-    useBeacon: true,
-    customData: {
-      distributor: params.distributor,
-      destination_url: params.destinationUrl,
-      ...(params.linkText ? { content_name: params.linkText.slice(0, 120) } : {}),
-    },
-  });
 }

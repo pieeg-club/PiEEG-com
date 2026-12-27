@@ -38,8 +38,11 @@ import {
   startDirectCheckout,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
-import { trackDirectViewCart, trackStripeBeginCheckout } from "@/lib/analytics";
-import { trackMetaAddToCart } from "@/lib/meta-pixel";
+import {
+  trackAddToCart,
+  trackDirectViewCart,
+  trackStripeBeginCheckout,
+} from "@/lib/analytics";
 
 interface DirectCheckoutDrawerProps {
   open: boolean;
@@ -228,7 +231,7 @@ export default function DirectCheckoutDrawer({
     if (isAdding && !demoMode) {
       const addonSpec = DIRECT_CHECKOUT_CATALOG[slug];
       if (addonSpec) {
-        trackMetaAddToCart({
+        trackAddToCart({
           lines: [
             {
               slug: addonSpec.slug,

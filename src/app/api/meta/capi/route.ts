@@ -1,8 +1,9 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { META_CAPI_ALLOWED_EVENTS, META_PIXEL_ID } from "@/lib/meta-pixel";
 
-const DEFAULT_PIXEL_ID = "2264067007480046";
 const META_GRAPH_API_VERSION = "v21.0";
+const ALLOWED_EVENT_SET = new Set<string>(META_CAPI_ALLOWED_EVENTS);
 
 interface CapiUserDataPayload {
   email?: string;
@@ -68,6 +69,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!ALLOWED_EVENT_SET.has(eventName)) {
+      return NextResponse.json(
+        { error: `Unsupported eventName: ${eventName}` },
+        { status: 400 }
+      );
+    }
+
     const accessToken =
       process.env.META_CAPI_ACCESS_TOKEN ||
       process.env.FACEBOOK_CAPI_ACCESS_TOKEN ||
@@ -81,10 +89,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const pixelId =
-      process.env.META_PIXEL_ID ||
-      process.env.NEXT_PUBLIC_META_PIXEL_ID ||
-      DEFAULT_PIXEL_ID;
+    const pixelId = process.env.META_PIXEL_ID || META_PIXEL_ID;
 
     const forwardedFor = req.headers.get("x-forwarded-for");
     const clientIp =

@@ -42,7 +42,7 @@ import StoreSoftwareSection from "@/components/store/StoreSoftwareSection";
 import { STORE_SOFTWARE } from "@/lib/store-software";
 import { SETUP_VIDEOS } from "@/lib/setup-videos";
 import SetupVideo from "@/components/store/SetupVideo";
-import { trackMetaViewContent } from "@/lib/meta-pixel";
+import { trackViewContent } from "@/lib/analytics";
 
 interface StoreProductClientProps {
   product: StoreProduct;
@@ -96,7 +96,7 @@ export default function StoreProductClient({
         : typeof product.price === "number"
           ? product.price
           : undefined;
-    trackMetaViewContent({
+    trackViewContent({
       id: product.sku || product.slug,
       name: product.name,
       category: product.category,

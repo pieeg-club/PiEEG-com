@@ -22,7 +22,6 @@ import {
   PackageCheck,
   Mail,
 } from "lucide-react";
-import { trackMetaLead } from "@/lib/meta-pixel";
 
 export interface BulkCatalogItem {
   id: string;
@@ -488,16 +487,6 @@ export default function BulkOrderSection() {
         estimatedTotal,
         organization: organization.trim(),
         email: email.trim(),
-      });
-      trackMetaLead({
-        contentName: "Bulk Institutional Quote",
-        valueUsd: estimatedTotal,
-        fullName: contactName.trim() || undefined,
-        userData: {
-          email: email.trim(),
-          phone: phone.trim() || undefined,
-          country: country.trim() || undefined,
-        },
       });
     } catch (err) {
       setError(

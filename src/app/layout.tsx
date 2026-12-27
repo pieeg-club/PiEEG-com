@@ -9,6 +9,7 @@ import { ChatAgent } from "@/components/ChatAgent";
 import HeroOctopusCard from "@/components/HeroOctopusCard";
 import MetaPixel from "@/components/MetaPixel";
 import { META_PIXEL_ID } from "@/lib/meta-pixel";
+import { X_PIXEL_ID } from "@/lib/x-pixel";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -67,50 +68,6 @@ export default function RootLayout({
             gtag('config', 'G-6E5NEF184J');
             gtag('config', 'G-R2MG7QJ28E');
             gtag('config', 'AW-18467963184');
-
-            if (!window.__pieegElecrowConversion) {
-              window.__pieegElecrowConversion = true;
-              document.addEventListener('click', function (event) {
-                var node = event.target;
-                if (!node || !node.closest) return;
-                var link = node.closest('a[href*="elecrow.com"]');
-                if (!link) return;
-                var href = link.href;
-                var newTab = link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1;
-                var payload = {
-                  send_to: 'AW-18467963184/NK-nCKfm5oIdELCCm-ZE',
-                  transport_type: 'beacon'
-                };
-                if (newTab) {
-                  gtag('event', 'conversion', payload);
-                  return;
-                }
-                event.preventDefault();
-                var done = false;
-                var go = function () {
-                  if (done) return;
-                  done = true;
-                  window.location.href = href;
-                };
-                gtag('event', 'conversion', Object.assign({ event_callback: go }, payload));
-                setTimeout(go, 1000);
-              });
-            }
-
-            if (!window.__pieegKickstarterConversion) {
-              window.__pieegKickstarterConversion = true;
-              document.addEventListener('click', function (event) {
-                var node = event.target;
-                if (!node || !node.closest) return;
-                var link = node.closest('a[href*="kickstarter.com"]');
-                if (!link) return;
-                gtag('event', 'kickstarter_click', {
-                  event_category: 'outbound',
-                  event_label: link.href,
-                  transport_type: 'beacon'
-                });
-              });
-            }
           `}
         </Script>
         <Script id="meta-pixel" strategy="afterInteractive">
@@ -124,6 +81,14 @@ export default function RootLayout({
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '${META_PIXEL_ID}');
+          `}
+        </Script>
+        <Script id="x-pixel" strategy="afterInteractive">
+          {`
+            !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+            },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+            a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+            twq('config','${X_PIXEL_ID}');
           `}
         </Script>
       </head>

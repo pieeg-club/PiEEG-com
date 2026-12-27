@@ -856,6 +856,13 @@ export async function fetchDirectShippingRates(
   return request;
 }
 
+function readBrowserCookie(name: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${escaped}=([^;]+)`));
+  return match?.[1] ? decodeURIComponent(match[1]) : undefined;
+}
+
 export async function startDirectCheckout(params: {
   items: CartLineInput[];
   country: string;
@@ -863,12 +870,21 @@ export async function startDirectCheckout(params: {
   poReference?: string;
 }): Promise<{ mode: "stripe" | "demo"; url: string }> {
   const origin = typeof window !== "undefined" ? window.location.origin : "https://pieeg.com";
+  const fbp = readBrowserCookie("_fbp");
+  const fbc = readBrowserCookie("_fbc");
+  const eventSourceUrl = typeof window !== "undefined" ? window.location.href : undefined;
 
   try {
     const res = await fetch(`${DIRECT_API_BASE_URL}/v1/stripe/checkout`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...params, origin }),
+      body: JSON.stringify({
+        ...params,
+        origin,
+        ...(fbp ? { fbp } : {}),
+        ...(fbc ? { fbc } : {}),
+        ...(eventSourceUrl ? { eventSourceUrl } : {}),
+      }),
     });
     if (res.ok) {
       const data = await res.json();

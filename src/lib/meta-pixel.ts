@@ -6,7 +6,6 @@ export const META_PIXEL_ID =
 export const META_CAPI_ALLOWED_EVENTS = [
   "PageView",
   "ViewContent",
-  "AddToCart",
   "InitiateCheckout",
   "Purchase",
 ] as const;
@@ -169,25 +168,6 @@ function toMetaContents(lines: NormalizedCartLine[]) {
     quantity: line.quantity,
     item_price: line.unitPriceUsd,
   }));
-}
-
-export function trackMetaAddToCart(params: {
-  lines: NormalizedCartLine[];
-  valueUsd: number;
-}): void {
-  if (params.lines.length === 0) return;
-
-  trackMetaEvent({
-    eventName: "AddToCart",
-    customData: {
-      content_ids: params.lines.map((l) => l.sku || l.slug),
-      contents: toMetaContents(params.lines),
-      content_type: "product",
-      num_items: params.lines.reduce((s, l) => s + l.quantity, 0),
-      value: params.valueUsd,
-      currency: "USD",
-    },
-  });
 }
 
 export function trackMetaInitiateCheckout(params: {

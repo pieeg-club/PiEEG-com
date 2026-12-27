@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,11 +38,7 @@ import {
   startDirectCheckout,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
-import {
-  trackAddToCart,
-  trackDirectViewCart,
-  trackStripeBeginCheckout,
-} from "@/lib/analytics";
+import { trackStripeBeginCheckout } from "@/lib/analytics";
 
 interface DirectCheckoutDrawerProps {
   open: boolean;
@@ -96,7 +92,6 @@ export default function DirectCheckoutDrawer({
   const [demoMode, setDemoMode] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const trackedOpenRef = useRef<boolean>(false);
 
   // Restore session shipping preferences or detect buyer's country + fetch cached store config
   useEffect(() => {
@@ -151,20 +146,6 @@ export default function DirectCheckoutDrawer({
   }, [primarySpec.slug, companions, boardQty, addonQtys]);
 
   const cartSummary = useMemo(() => normalizeDirectCart(cartItems), [cartItems]);
-
-  // Track GA4 view_cart once per drawer open when live Stripe checkout is active
-  useEffect(() => {
-    if (!open) {
-      trackedOpenRef.current = false;
-      return;
-    }
-    if (demoMode || trackedOpenRef.current) return;
-    trackedOpenRef.current = true;
-    trackDirectViewCart({
-      lines: cartSummary.lines,
-      valueUsd: cartSummary.subtotalUsd,
-    });
-  }, [open, demoMode, cartSummary.lines, cartSummary.subtotalUsd]);
 
   // Serve cached session shipping rates immediately, or debounce uncached backend quotes
   useEffect(() => {
@@ -223,33 +204,10 @@ export default function DirectCheckoutDrawer({
   const otherCountries = SHIPPING_COUNTRIES.filter((c) => !c.popular);
 
   const toggleAddon = (slug: string) => {
-    const isAdding = (addonQtys[slug] || 0) === 0;
     setAddonQtys((prev) => ({
       ...prev,
       [slug]: (prev[slug] || 0) > 0 ? 0 : 1,
     }));
-    if (isAdding && !demoMode) {
-      const addonSpec = DIRECT_CHECKOUT_CATALOG[slug];
-      if (addonSpec) {
-        trackAddToCart({
-          lines: [
-            {
-              slug: addonSpec.slug,
-              name: addonSpec.name,
-              shortLabel: addonSpec.shortLabel,
-              sku: addonSpec.sku,
-              quantity: 1,
-              unitPriceUsd: addonSpec.unitPriceUsd,
-              lineTotalUsd: addonSpec.unitPriceUsd,
-              unitWeightGrams: addonSpec.weightGrams,
-              lineWeightGrams: addonSpec.weightGrams,
-              image: addonSpec.image,
-            },
-          ],
-          valueUsd: addonSpec.unitPriceUsd,
-        });
-      }
-    }
   };
 
   const handleCheckout = async () => {

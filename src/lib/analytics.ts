@@ -1,6 +1,5 @@
 import type { CompletedOrderReceipt, NormalizedCartLine } from "@/lib/direct-checkout";
 import {
-  trackMetaAddToCart,
   trackMetaInitiateCheckout,
   trackMetaPageView,
   trackMetaPurchase,
@@ -48,29 +47,6 @@ export function trackViewContent(params: {
   valueUsd?: number;
 }): void {
   trackMetaViewContent(params);
-}
-
-export function trackAddToCart(params: {
-  lines: NormalizedCartLine[];
-  valueUsd: number;
-}): void {
-  trackMetaAddToCart(params);
-}
-
-export function trackDirectViewCart(params: {
-  lines: NormalizedCartLine[];
-  valueUsd: number;
-}): void {
-  if (params.lines.length === 0) return;
-
-  const gtag = getGtag();
-  if (!gtag) return;
-
-  gtag("event", "view_cart", {
-    currency: "USD",
-    value: params.valueUsd,
-    items: toGaItems(params.lines),
-  });
 }
 
 export function trackStripeBeginCheckout(params: {

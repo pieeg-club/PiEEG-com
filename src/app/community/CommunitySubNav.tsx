@@ -48,7 +48,7 @@ const COMMUNITY_TABS: CommunityTab[] = [
     label: "PiEEG Competition",
     href: "/community",
     Icon: Trophy,
-    badge: "Cohort #1",
+    badge: "Closed",
     exactMatch: true,
   },
   {

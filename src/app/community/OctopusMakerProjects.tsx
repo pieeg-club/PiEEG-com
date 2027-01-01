@@ -13,7 +13,7 @@ import "./octopus-projects.css";
 const CURRENT_STAGE = 1;
 const UPDATE_WHEN = "28 December 2026"; // when the month-1 progress reports go live
 const CLOSES = ""; // e.g. "31 January 2027"; leave "" until decided
-const LIKES_OPEN = true; // set false to freeze likes and show the final result
+const LIKES_OPEN = false; // set false to freeze likes and show the final result
 const FINAL = false; // set true when you publish the final results
 
 const STAGES = [
@@ -685,7 +685,7 @@ export default function OctopusMakerProjects() {
   const stageLabel = FINAL
     ? "Cohort #1 · Final Showcase"
     : !LIKES_OPEN
-      ? "Cohort #1 · Community Cheers Closed"
+      ? "Cohort #1 · Closed"
       : CURRENT_STAGE >= 2
         ? "Cohort #1 · Month 1 Demos Live · Cheer the Winners"
         : "Cohort #1 · 5 Selected Grant Winners · Cheer Them On";
@@ -696,6 +696,211 @@ export default function OctopusMakerProjects() {
 
   return (
     <div className="octopus-maker-page">
+      <div className="guide">
+        <div className="wrap" style={{ paddingTop: 40 }}>
+          {/* ── Join next round ── */}
+          <section className="block" id="join">
+            <div className="join">
+              <div className="panel join-showcase">
+                <div className="badge winner-pill" style={{ marginBottom: 14 }}>
+                  <SparkleIcon />
+                  <span>Round 2 · Coming soon</span>
+                </div>
+                <h3>Round 2 will be built on EasyEXG</h3>
+                <p>
+                  Our next Maker Projects round moves to{" "}
+                  <b style={{ color: "var(--text)" }}>EasyEXG</b>, our new
+                  open-source bio-signal sensor. One small board records muscle
+                  (EMG), heart (ECG), eye movement (EOG) and brain alpha (EEG)
+                  signals, and plugs into any microcontroller ADC: Arduino,
+                  ESP32, STM32 or Raspberry Pi Pico.
+                </p>
+                <p>
+                  <b style={{ color: "var(--text)" }}>
+                    The start date isn&apos;t set yet, and we&apos;re not taking
+                    submissions for Round 2 right now.
+                  </b>{" "}
+                  Subscribe below and we&apos;ll email you as soon as it
+                  launches.
+                </p>
+
+                <ul className="perks-list">
+                  <li>
+                    <span className="perk-ic">⚡</span>
+                    <div>
+                      <b>4 signals, 1 board</b>
+                      <span>
+                        EMG, ECG, EOG and EEG from a single analog front end with
+                        a standard 3-lead electrode cable.
+                      </span>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="perk-ic">🔌</span>
+                    <div>
+                      <b>Works with any microcontroller</b>
+                      <span>
+                        One analog output, powered from 3.3 V or 5 V: just three
+                        wires to your board.
+                      </span>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="perk-ic">📣</span>
+                    <div>
+                      <b>Showcase &amp; community spotlight</b>
+                      <span>
+                        Selected Round 2 builds get a showcase card on this page
+                        and are shared across our community channels.
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div className="cta">
+                  <a className="btn solid" href="#notify">
+                    Notify me when Round 2 launches
+                  </a>
+                  <Link className="btn" href="/store/easyexg">
+                    Explore EasyEXG
+                  </Link>
+                </div>
+              </div>
+              <div
+                className="panel ph-panel"
+                style={{ background: "#000" }}
+              >
+                <img
+                  src="/products/easyexg/easyexg-photo-1.webp"
+                  alt="EasyEXG bio-signal sensor board by PiEEG"
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
+            </div>
+
+            {/* ── Consent-based notification signup for next round ── */}
+            <div className="notify-card" id="notify">
+              <div className="notify-copy">
+                <div className="label">Stay in the loop</div>
+                <h3>Get notified for the next Maker Projects round</h3>
+                <p>
+                  Want to know when Round 2 with EasyEXG launches, or when Month
+                  1 progress and final results go live? Subscribe below — we only send updates with your
+                  explicit consent, and you can unsubscribe at any time.
+                </p>
+              </div>
+
+              {notifyStatus === "success" || notifyStatus === "already" ? (
+                <div className="notify-success" role="status" aria-live="polite">
+                  <div className="notify-success-ic" aria-hidden="true">
+                    ✓
+                  </div>
+                  <div>
+                    <h4>
+                      {notifyStatus === "already"
+                        ? "You're already on the list!"
+                        : "You're on the list!"}
+                    </h4>
+                    <p>
+                      {notifyStatus === "already"
+                        ? `We already have ${notifyEmail} registered for Maker Projects & PiEEG updates.`
+                        : `We'll send an email to ${notifyEmail} when Month 1 progress, final results and Round 2 with EasyEXG go live.`}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <form className="notify-form" onSubmit={handleNotifySubmit}>
+                  <div className="notify-fields">
+                    <div className="notify-field">
+                      <label htmlFor="maker-notify-name">Name</label>
+                      <input
+                        type="text"
+                        name="name"
+                        id="maker-notify-name"
+                        placeholder="Your name (optional)"
+                        autoComplete="name"
+                        value={notifyName}
+                        onChange={(e) => setNotifyName(e.target.value)}
+                        disabled={notifyStatus === "loading"}
+                      />
+                    </div>
+                    <div className="notify-field">
+                      <label htmlFor="maker-notify-email">
+                        Email <span aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        id="maker-notify-email"
+                        placeholder="you@example.com"
+                        required
+                        autoComplete="email"
+                        value={notifyEmail}
+                        onChange={(e) => setNotifyEmail(e.target.value)}
+                        disabled={notifyStatus === "loading"}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Honeypot anti-spam field required by Sendy */}
+                  <div style={{ display: "none" }} aria-hidden="true">
+                    <label htmlFor="maker-notify-hp">HP</label>
+                    <input
+                      type="text"
+                      name="hp"
+                      id="maker-notify-hp"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={notifyHp}
+                      onChange={(e) => setNotifyHp(e.target.value)}
+                    />
+                  </div>
+
+                  <label className="notify-consent">
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      required
+                      checked={notifyConsent}
+                      onChange={(e) => setNotifyConsent(e.target.checked)}
+                      disabled={notifyStatus === "loading"}
+                    />
+                    <span>
+                      I agree to receive email notifications from PiEEG about
+                      Maker Projects rounds, progress updates and hardware news.
+                      No spam — unsubscribe in one click anytime.
+                    </span>
+                  </label>
+
+                  {notifyError && (
+                    <p className="notify-err" role="alert">
+                      {notifyError}
+                    </p>
+                  )}
+
+                  <div className="notify-actions">
+                    <button
+                      type="submit"
+                      name="submit"
+                      id="maker-notify-submit"
+                      className="btn solid"
+                      disabled={notifyStatus === "loading"}
+                    >
+                      {notifyStatus === "loading"
+                        ? "Subscribing…"
+                        : "Notify me for next round"}
+                    </button>
+                    <span className="notify-legal">
+                      100% opt-in · We respect your privacy
+                    </span>
+                  </div>
+                </form>
+              )}
+            </div>
+          </section>
+        </div>
+      </div>
+
       {/* ── Hero ── */}
       <section className="p-hero">
         <div className="in">
@@ -714,8 +919,7 @@ export default function OctopusMakerProjects() {
               <b style={{ color: "var(--text)" }}>five pioneering makers</b> won
               an Octopus 16 hardware grant for the audacity of their ideas—from
               brain-driven rovers and robotic arms to zero-calibration spellers
-              and neural jazz. Explore their builds, cheer them on with a like,
-              and share their work. Round 2 will run on our new{" "}
+              and neural jazz. Cohort #1 is now closed. Round 2 will run on our new{" "}
               <b style={{ color: "var(--text)" }}>EasyEXG</b> board—start date
               coming soon.
             </p>
@@ -736,10 +940,6 @@ export default function OctopusMakerProjects() {
               </div>
             </div>
             <div className="p-cta">
-              <a className="pbtn grad" href="#results">
-                <HeartIcon />
-                Cheer the winners
-              </a>
               <a className="p-link" href="#standings">
                 Leaderboard
               </a>
@@ -794,7 +994,9 @@ export default function OctopusMakerProjects() {
                 })}
               </div>
               <div className="live-you">
-                {mine.size > 0 ? (
+                {!LIKES_OPEN ? (
+                  <span>Cohort #1 is closed. Cheering has ended.</span>
+                ) : mine.size > 0 ? (
                   <>
                     <span>
                       You cheered <b>{plural(mine.size, "winner")}</b>.
@@ -842,8 +1044,7 @@ export default function OctopusMakerProjects() {
               Octopus 16 hardware grant from a global pool of applicants. They
               are turning their concepts into real brain-computer interface
               prototypes right now, with live Month 1 demos arriving{" "}
-              <span>on {UPDATE_WHEN}</span>. Cheer for your favourites, share
-              their cards to boost their visibility, or{" "}
+              <span>on {UPDATE_WHEN}</span>. Cohort #1 is now closed.{" "}
               <a
                 href="#notify"
                 style={{
@@ -866,8 +1067,7 @@ export default function OctopusMakerProjects() {
               </div>
               <p>
                 These makers earned their spot on this page. Open any project to
-                read their full engineering plan, check out their profiles, and
-                tap the <b>heart</b> to cheer on as many builds as you love.
+                read their full engineering plan, check out their profiles.
               </p>
             </div>
             <div className="toolbar">
@@ -1234,207 +1434,6 @@ export default function OctopusMakerProjects() {
                 </div>
                 <figcaption>16-channel spatial EMG &amp; pinout</figcaption>
               </figure>
-            </div>
-          </section>
-
-          {/* ── Join next round ── */}
-          <section className="block" id="join">
-            <div className="join">
-              <div className="panel join-showcase">
-                <div className="badge winner-pill" style={{ marginBottom: 14 }}>
-                  <SparkleIcon />
-                  <span>Round 2 · Coming soon</span>
-                </div>
-                <h3>Round 2 will be built on EasyEXG</h3>
-                <p>
-                  Our next Maker Projects round moves to{" "}
-                  <b style={{ color: "var(--text)" }}>EasyEXG</b>, our new
-                  open-source bio-signal sensor. One small board records muscle
-                  (EMG), heart (ECG), eye movement (EOG) and brain alpha (EEG)
-                  signals, and plugs into any microcontroller ADC: Arduino,
-                  ESP32, STM32 or Raspberry Pi Pico.
-                </p>
-                <p>
-                  <b style={{ color: "var(--text)" }}>
-                    The start date isn&apos;t set yet, and we&apos;re not taking
-                    submissions for Round 2 right now.
-                  </b>{" "}
-                  Subscribe below and we&apos;ll email you as soon as it
-                  launches.
-                </p>
-
-                <ul className="perks-list">
-                  <li>
-                    <span className="perk-ic">⚡</span>
-                    <div>
-                      <b>4 signals, 1 board</b>
-                      <span>
-                        EMG, ECG, EOG and EEG from a single analog front end with
-                        a standard 3-lead electrode cable.
-                      </span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="perk-ic">🔌</span>
-                    <div>
-                      <b>Works with any microcontroller</b>
-                      <span>
-                        One analog output, powered from 3.3 V or 5 V: just three
-                        wires to your board.
-                      </span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="perk-ic">📣</span>
-                    <div>
-                      <b>Showcase &amp; community spotlight</b>
-                      <span>
-                        Selected Round 2 builds get a showcase card on this page
-                        and are shared across our community channels.
-                      </span>
-                    </div>
-                  </li>
-                </ul>
-
-                <div className="cta">
-                  <a className="btn solid" href="#notify">
-                    Notify me when Round 2 launches
-                  </a>
-                  <Link className="btn" href="/store/easyexg">
-                    Explore EasyEXG
-                  </Link>
-                </div>
-              </div>
-              <div
-                className="panel ph-panel"
-                style={{ background: "#000" }}
-              >
-                <img
-                  src="/products/easyexg/easyexg-photo-1.webp"
-                  alt="EasyEXG bio-signal sensor board by PiEEG"
-                  style={{ objectFit: "contain" }}
-                />
-              </div>
-            </div>
-
-            {/* ── Consent-based notification signup for next round ── */}
-            <div className="notify-card" id="notify">
-              <div className="notify-copy">
-                <div className="label">Stay in the loop</div>
-                <h3>Get notified for the next Maker Projects round</h3>
-                <p>
-                  Want to know when Round 2 with EasyEXG launches, or when Month
-                  1 progress and final results go live? Subscribe below — we only send updates with your
-                  explicit consent, and you can unsubscribe at any time.
-                </p>
-              </div>
-
-              {notifyStatus === "success" || notifyStatus === "already" ? (
-                <div className="notify-success" role="status" aria-live="polite">
-                  <div className="notify-success-ic" aria-hidden="true">
-                    ✓
-                  </div>
-                  <div>
-                    <h4>
-                      {notifyStatus === "already"
-                        ? "You're already on the list!"
-                        : "You're on the list!"}
-                    </h4>
-                    <p>
-                      {notifyStatus === "already"
-                        ? `We already have ${notifyEmail} registered for Maker Projects & PiEEG updates.`
-                        : `We'll send an email to ${notifyEmail} when Month 1 progress, final results and Round 2 with EasyEXG go live.`}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <form className="notify-form" onSubmit={handleNotifySubmit}>
-                  <div className="notify-fields">
-                    <div className="notify-field">
-                      <label htmlFor="maker-notify-name">Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        id="maker-notify-name"
-                        placeholder="Your name (optional)"
-                        autoComplete="name"
-                        value={notifyName}
-                        onChange={(e) => setNotifyName(e.target.value)}
-                        disabled={notifyStatus === "loading"}
-                      />
-                    </div>
-                    <div className="notify-field">
-                      <label htmlFor="maker-notify-email">
-                        Email <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        id="maker-notify-email"
-                        placeholder="you@example.com"
-                        required
-                        autoComplete="email"
-                        value={notifyEmail}
-                        onChange={(e) => setNotifyEmail(e.target.value)}
-                        disabled={notifyStatus === "loading"}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Honeypot anti-spam field required by Sendy */}
-                  <div style={{ display: "none" }} aria-hidden="true">
-                    <label htmlFor="maker-notify-hp">HP</label>
-                    <input
-                      type="text"
-                      name="hp"
-                      id="maker-notify-hp"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={notifyHp}
-                      onChange={(e) => setNotifyHp(e.target.value)}
-                    />
-                  </div>
-
-                  <label className="notify-consent">
-                    <input
-                      type="checkbox"
-                      name="consent"
-                      required
-                      checked={notifyConsent}
-                      onChange={(e) => setNotifyConsent(e.target.checked)}
-                      disabled={notifyStatus === "loading"}
-                    />
-                    <span>
-                      I agree to receive email notifications from PiEEG about
-                      Maker Projects rounds, progress updates and hardware news.
-                      No spam — unsubscribe in one click anytime.
-                    </span>
-                  </label>
-
-                  {notifyError && (
-                    <p className="notify-err" role="alert">
-                      {notifyError}
-                    </p>
-                  )}
-
-                  <div className="notify-actions">
-                    <button
-                      type="submit"
-                      name="submit"
-                      id="maker-notify-submit"
-                      className="btn solid"
-                      disabled={notifyStatus === "loading"}
-                    >
-                      {notifyStatus === "loading"
-                        ? "Subscribing…"
-                        : "Notify me for next round"}
-                    </button>
-                    <span className="notify-legal">
-                      100% opt-in · We respect your privacy
-                    </span>
-                  </div>
-                </form>
-              )}
             </div>
           </section>
 

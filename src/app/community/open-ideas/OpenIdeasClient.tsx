@@ -552,22 +552,21 @@ export default function OpenIdeasClient({
               <div className="p-6 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
                 <div>
                   <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-                    Cohort #1 · Live Now
+                    Cohort #1 · Closed
                   </span>
                   <h3 className="text-lg font-bold mb-2">
-                    Octopus 16 Maker Challenge Winners
+                    Octopus 16 Maker Challenge
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
-                    See the 5 selected makers building mind-guided drones,
-                    robotic arms, c-VEP spellers, and neural jazz in the
-                    Octopus 16 Maker Challenge.
+                    Cohort #1 of the Octopus 16 Maker Challenge is now
+                    closed. Thank you to everyone who took part.
                   </p>
                 </div>
                 <Link
                   href="/community"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
                 >
-                  <span>View Cohort #1 builds</span>
+                  <span>See the update</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

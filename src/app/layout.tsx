@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { KickstarterTopBar } from "@/components/KickstarterTopBar";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatAgent } from "@/components/ChatAgent";
@@ -105,7 +104,6 @@ export default function RootLayout({
         </noscript>
         <MetaPixel />
         <ThemeProvider>
-          <KickstarterTopBar />
           <Navbar />
           {children}
           <Footer />

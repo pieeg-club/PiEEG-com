@@ -68,15 +68,16 @@ export async function fetchClientLiveAvailability(options?: {
       return snapshot ?? clientCache?.snapshot ?? null;
     } catch {
       return clientCache?.snapshot ?? null;
-    } finally {
-      if (clientInFlight === req) {
-        clientInFlight = null;
-      }
     }
   })();
 
   if (!force) {
     clientInFlight = req;
+    req.finally(() => {
+      if (clientInFlight === req) {
+        clientInFlight = null;
+      }
+    });
   }
   return req;
 }

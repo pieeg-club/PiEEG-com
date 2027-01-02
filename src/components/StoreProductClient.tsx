@@ -34,6 +34,10 @@ import {
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
 import { getDirectPrimaryForCompanion } from "@/lib/direct-checkout";
+import {
+  isDirectCheckoutAvailable,
+  type LiveAvailabilitySnapshot,
+} from "@/lib/store-availability";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
@@ -47,6 +51,7 @@ import { trackViewContent } from "@/lib/analytics";
 interface StoreProductClientProps {
   product: StoreProduct;
   companionProducts?: StoreProduct[];
+  liveSnapshot?: LiveAvailabilitySnapshot | null;
 }
 
 /** "Also Available on AliExpress" — sold by our China distributor pieeg.cn. Same look as the Elecrow option. */
@@ -80,6 +85,7 @@ function AliExpressCta({ url }: { url: string }) {
 export default function StoreProductClient({
   product,
   companionProducts: companionProductsProp,
+  liveSnapshot = null,
 }: StoreProductClientProps) {
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
   const [showVideo, setShowVideo] = useState<boolean>(false);
@@ -107,9 +113,14 @@ export default function StoreProductClient({
   const isAvailable = product.availability === "InStock";
   const isOutOfStock = product.availability === "OutOfStock";
   const hasDirectCheckout = Boolean(product.directCheckout && isAvailable);
-  const directCompanionPrimary =
+  const directCompanionCandidate =
     !hasDirectCheckout && isAvailable
       ? getDirectPrimaryForCompanion(product.slug)
+      : undefined;
+  const directCompanionPrimary =
+    directCompanionCandidate &&
+    isDirectCheckoutAvailable(directCompanionCandidate.slug, liveSnapshot, product.slug)
+      ? directCompanionCandidate
       : undefined;
   const isDirectCompanion = Boolean(directCompanionPrimary);
   // Some products have a documentation column in the hero and an interactive guide (see store-extras.tsx).

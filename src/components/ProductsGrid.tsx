@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CreditCard, ExternalLink, Rocket, ShoppingCart, ChevronRight, GraduationCap } from "lucide-react";
 import { ProductPrice } from "@/components/ProductOffer";
 import { EnclosureLinks } from "@/components/EnclosureLink";
 import DirectCheckoutDrawer from "@/components/DirectCheckoutDrawer";
-import { DIRECT_CHECKOUT_CATALOG } from "@/lib/direct-checkout";
+import {
+  fetchClientLiveAvailability,
+  getProductLiveAvailability,
+  isDirectCheckoutAvailable,
+  type LiveAvailabilitySnapshot,
+} from "@/lib/store-availability";
 import type { EnclosureLink } from "@/lib/thingiverse";
 
 interface Product {
@@ -49,10 +54,25 @@ const FILTERS = [
 export default function ProductsGrid({ products }: ProductsGridProps) {
   const [filter, setFilter] = useState<string>("all");
   const [activeDirectSlug, setActiveDirectSlug] = useState<string | null>(null);
+  const [liveSnapshot, setLiveSnapshot] = useState<LiveAvailabilitySnapshot | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchClientLiveAvailability().then((snapshot) => {
+      if (active && snapshot) setLiveSnapshot(snapshot);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const isDirectInStock = (id: string) => isDirectCheckoutAvailable(id, liveSnapshot);
+  const isOutOfStock = (id: string) =>
+    getProductLiveAvailability(id, liveSnapshot) === "OutOfStock";
 
   const filteredProducts = products.filter((product) => {
     if (filter === "all") return true;
-    if (filter === "direct") return Boolean(DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary);
+    if (filter === "direct") return isDirectInStock(product.id);
     return product.categories.includes(filter);
   });
 
@@ -135,12 +155,17 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                     <h3 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
                       {product.name}
                     </h3>
-                    {DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary && (
+                    {isOutOfStock(product.id) ? (
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                        Out of Stock
+                      </span>
+                    ) : isDirectInStock(product.id) ? (
                       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         Direct
                       </span>
-                    )}
+                    ) : null}
                   </div>
                   {product.priceLabel ? (
                     <p className="text-sm font-black tracking-tight text-zinc-500 dark:text-zinc-400">
@@ -210,7 +235,7 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                     <span>{product.purchaseLabel ?? "Kickstarter"}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-75" />
                   </a>
-                ) : DIRECT_CHECKOUT_CATALOG[product.id]?.isPrimary ? (
+                ) : isDirectInStock(product.id) ? (
                   <button
                     type="button"
                     onClick={() => setActiveDirectSlug(product.id)}
@@ -220,6 +245,14 @@ export default function ProductsGrid({ products }: ProductsGridProps) {
                     <CreditCard className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
                     Buy Direct
                   </button>
+                ) : isOutOfStock(product.id) ? (
+                  <Link
+                    href={`/store/${product.id}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15 text-sm font-bold text-amber-700 dark:text-amber-300 transition-all"
+                    aria-label={`${product.name} is currently out of stock`}
+                  >
+                    Out of Stock
+                  </Link>
                 ) : (
                   <Link
                     href={`/store/${product.id}`}

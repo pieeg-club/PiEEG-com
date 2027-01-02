@@ -38,6 +38,11 @@ import {
   startDirectCheckout,
   type ShippingOptionQuote,
 } from "@/lib/direct-checkout";
+import {
+  fetchClientLiveAvailability,
+  getProductLiveAvailability,
+  type LiveAvailabilitySnapshot,
+} from "@/lib/store-availability";
 import { trackStripeBeginCheckout } from "@/lib/analytics";
 
 interface DirectCheckoutDrawerProps {
@@ -92,6 +97,34 @@ export default function DirectCheckoutDrawer({
   const [demoMode, setDemoMode] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [liveSnapshot, setLiveSnapshot] = useState<LiveAvailabilitySnapshot | null>(null);
+
+  // Refresh live stock whenever the drawer opens so stale ISR pages cannot check out OOS items.
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+    fetchClientLiveAvailability({ force: true }).then((snapshot) => {
+      if (!active || !snapshot) return;
+      setLiveSnapshot(snapshot);
+      setAddonQtys((prev) => {
+        let changed = false;
+        const next = { ...prev };
+        for (const slug of Object.keys(next)) {
+          if (next[slug] > 0 && getProductLiveAvailability(slug, snapshot) === "OutOfStock") {
+            next[slug] = 0;
+            changed = true;
+          }
+        }
+        return changed ? next : prev;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [open]);
+
+  const isPrimaryOutOfStock =
+    getProductLiveAvailability(primarySpec.slug, liveSnapshot) === "OutOfStock";
 
   // Restore session shipping preferences or detect buyer's country + fetch cached store config
   useEffect(() => {
@@ -204,6 +237,7 @@ export default function DirectCheckoutDrawer({
   const otherCountries = SHIPPING_COUNTRIES.filter((c) => !c.popular);
 
   const toggleAddon = (slug: string) => {
+    if (getProductLiveAvailability(slug, liveSnapshot) === "OutOfStock") return;
     setAddonQtys((prev) => ({
       ...prev,
       [slug]: (prev[slug] || 0) > 0 ? 0 : 1,
@@ -214,6 +248,21 @@ export default function DirectCheckoutDrawer({
     setSubmitting(true);
     setErrorMsg(null);
     try {
+      const latestSnapshot =
+        liveSnapshot ?? (await fetchClientLiveAvailability({ force: true }));
+      if (latestSnapshot) setLiveSnapshot(latestSnapshot);
+
+      const outOfStockItem = cartItems.find(
+        (item) => getProductLiveAvailability(item.slug, latestSnapshot) === "OutOfStock"
+      );
+      if (outOfStockItem) {
+        const label =
+          DIRECT_CHECKOUT_CATALOG[outOfStockItem.slug]?.displayName || outOfStockItem.slug;
+        setErrorMsg(`${label} is currently out of stock and cannot be ordered right now.`);
+        setSubmitting(false);
+        return;
+      }
+
       const data = await startDirectCheckout({
         items: cartItems,
         country,
@@ -284,6 +333,16 @@ export default function DirectCheckoutDrawer({
 
         {/* ── Scrollable Body ── */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
+          {isPrimaryOutOfStock && (
+            <div className="p-3.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 text-xs font-semibold text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
+              <span>
+                {primaryDisplayName} is currently out of stock. Direct checkout is paused until
+                inventory is replenished.
+              </span>
+            </div>
+          )}
+
           {/* Primary Board Card */}
           <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/50">
             <div className="flex items-center gap-4">
@@ -367,26 +426,33 @@ export default function DirectCheckoutDrawer({
             <div className="space-y-2">
               {companions.map((item) => {
                 const slug = item.slug;
-                const qty = addonQtys[slug] || 0;
+                const addonOutOfStock =
+                  getProductLiveAvailability(slug, liveSnapshot) === "OutOfStock";
+                const qty = addonOutOfStock ? 0 : addonQtys[slug] || 0;
                 const active = qty > 0;
                 return (
                   <div
                     key={slug}
                     className={`p-3 rounded-2xl border transition-all ${
-                      active
-                        ? "border-cyan-500 bg-cyan-500/5 dark:bg-cyan-500/10"
-                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700"
+                      addonOutOfStock
+                        ? "border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50/70 dark:bg-zinc-900/40 opacity-60"
+                        : active
+                          ? "border-cyan-500 bg-cyan-500/5 dark:bg-cyan-500/10"
+                          : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => toggleAddon(slug)}
+                        disabled={addonOutOfStock}
                         aria-pressed={active}
-                        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                          active
-                            ? "bg-cyan-600 border-cyan-600 text-white"
-                            : "border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                          addonOutOfStock
+                            ? "border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 cursor-not-allowed"
+                            : active
+                              ? "bg-cyan-600 border-cyan-600 text-white cursor-pointer"
+                              : "border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 cursor-pointer"
                         }`}
                       >
                         {active && <Check className="w-3.5 h-3.5" />}
@@ -403,16 +469,22 @@ export default function DirectCheckoutDrawer({
                       </div>
 
                       <div
-                        className="flex-1 min-w-0 cursor-pointer"
+                        className={`flex-1 min-w-0 ${addonOutOfStock ? "cursor-not-allowed" : "cursor-pointer"}`}
                         onClick={() => toggleAddon(slug)}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
                             {item.shortLabel}
                           </span>
-                          <span className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white shrink-0">
-                            +{formatMoneyUsd(item.unitPriceUsd * (qty || 1))}
-                          </span>
+                          {addonOutOfStock ? (
+                            <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 shrink-0">
+                              Out of stock
+                            </span>
+                          ) : (
+                            <span className="text-xs sm:text-sm font-black text-zinc-900 dark:text-white shrink-0">
+                              +{formatMoneyUsd(item.unitPriceUsd * (qty || 1))}
+                            </span>
+                          )}
                         </div>
                         <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                           {item.tagline} · +{item.weightGrams}g
@@ -624,10 +696,12 @@ export default function DirectCheckoutDrawer({
           <button
             type="button"
             onClick={handleCheckout}
-            disabled={submitting || loadingRates || !selectedRate}
-            className="w-full py-4 px-6 rounded-2xl bg-linear-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-xl shadow-orange-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+            disabled={isPrimaryOutOfStock || submitting || loadingRates || !selectedRate}
+            className="w-full py-4 px-6 rounded-2xl bg-linear-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base shadow-xl shadow-orange-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
-            {submitting ? (
+            {isPrimaryOutOfStock ? (
+              <span>Currently Out of Stock</span>
+            ) : submitting ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
                 Preparing Secure Checkout...

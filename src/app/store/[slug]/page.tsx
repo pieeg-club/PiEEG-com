@@ -101,7 +101,11 @@ export default async function StoreProductPage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <StoreProductClient product={product} companionProducts={companionProducts} />
+      <StoreProductClient
+        product={product}
+        companionProducts={companionProducts}
+        liveSnapshot={liveSnapshot}
+      />
     </main>
   );
 }

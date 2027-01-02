@@ -1,4 +1,4 @@
-import type { StoreProduct } from "./store-catalog";
+import { getStoreProduct, type StoreProduct } from "./store-catalog";
 
 export type LiveAvailabilityStatus = "InStock" | "OutOfStock";
 
@@ -13,6 +13,20 @@ const API_BASE = (
   "https://pieeg-cloud.fly.dev"
 ).replace(/\/$/, "");
 
+const CLIENT_CACHE_TTL_MS = 60_000;
+let clientCache: { snapshot: LiveAvailabilitySnapshot; expiresAt: number } | null = null;
+let clientInFlight: Promise<LiveAvailabilitySnapshot | null> | null = null;
+
+function parseSnapshot(data: unknown): LiveAvailabilitySnapshot | null {
+  if (!data || typeof data !== "object") return null;
+  const candidate = data as Partial<LiveAvailabilitySnapshot>;
+  if (!candidate.items || typeof candidate.items !== "object") return null;
+  return {
+    updatedAt: typeof candidate.updatedAt === "string" ? candidate.updatedAt : null,
+    items: candidate.items as Record<string, LiveAvailabilityStatus>,
+  };
+}
+
 export async function getLiveAvailability(): Promise<LiveAvailabilitySnapshot | null> {
   try {
     const res = await fetch(`${API_BASE}/v1/store/availability`, {
@@ -22,16 +36,49 @@ export async function getLiveAvailability(): Promise<LiveAvailabilitySnapshot | 
     });
 
     if (!res.ok) return null;
-    const data = (await res.json()) as Partial<LiveAvailabilitySnapshot>;
-    if (!data || typeof data.items !== "object" || data.items == null) return null;
-
-    return {
-      updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : null,
-      items: data.items as Record<string, LiveAvailabilityStatus>,
-    };
+    return parseSnapshot(await res.json());
   } catch {
     return null;
   }
+}
+
+export async function fetchClientLiveAvailability(options?: {
+  force?: boolean;
+}): Promise<LiveAvailabilitySnapshot | null> {
+  const force = Boolean(options?.force);
+  if (!force && clientCache && clientCache.expiresAt > Date.now()) {
+    return clientCache.snapshot;
+  }
+  if (!force && clientInFlight) {
+    return clientInFlight;
+  }
+
+  const req = (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/v1/store/availability`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return clientCache?.snapshot ?? null;
+      const snapshot = parseSnapshot(await res.json());
+      if (snapshot) {
+        clientCache = { snapshot, expiresAt: Date.now() + CLIENT_CACHE_TTL_MS };
+      }
+      return snapshot ?? clientCache?.snapshot ?? null;
+    } catch {
+      return clientCache?.snapshot ?? null;
+    } finally {
+      if (clientInFlight === req) {
+        clientInFlight = null;
+      }
+    }
+  })();
+
+  if (!force) {
+    clientInFlight = req;
+  }
+  return req;
 }
 
 function normalizeElecrowPath(rawUrl: string): string {
@@ -66,4 +113,32 @@ export function applyLiveAvailability(
 ): StoreProduct[] {
   if (!snapshot) return products;
   return products.map((product) => applyLiveAvailabilityToProduct(product, snapshot));
+}
+
+export function getProductLiveAvailability(
+  slug: string,
+  snapshot: LiveAvailabilitySnapshot | null
+): StoreProduct["availability"] | null {
+  const base = getStoreProduct(slug);
+  if (!base) return null;
+  return applyLiveAvailabilityToProduct(base, snapshot).availability;
+}
+
+export function isDirectCheckoutAvailable(
+  primarySlug: string,
+  snapshot: LiveAvailabilitySnapshot | null,
+  addonSlug?: string
+): boolean {
+  const primary = getStoreProduct(primarySlug);
+  if (!primary?.directCheckout) return false;
+  if (applyLiveAvailabilityToProduct(primary, snapshot).availability !== "InStock") {
+    return false;
+  }
+  if (addonSlug) {
+    const addon = getStoreProduct(addonSlug);
+    if (!addon || applyLiveAvailabilityToProduct(addon, snapshot).availability !== "InStock") {
+      return false;
+    }
+  }
+  return true;
 }

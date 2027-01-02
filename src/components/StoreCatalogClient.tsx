@@ -31,16 +31,22 @@ import {
   type StoreProduct,
 } from "@/lib/store-catalog";
 import { formatUsd } from "@/lib/elecrow-catalog";
-import { isDirectCompanionSlug } from "@/lib/direct-checkout";
+import { getDirectPrimaryForCompanion } from "@/lib/direct-checkout";
 import StoreDirectWaitlist from "@/components/StoreDirectWaitlist";
 import SetupFinder from "@/components/setup-finder/SetupFinder";
 
 // Default static catalog (used only if live products prop is omitted).
 const DEFAULT_STORE_PRODUCTS = ALL_STORE_PRODUCTS.filter((p) => !HIDDEN_ON_STORE_PAGE.has(p.slug));
 
-function isDirectEligible(product: StoreProduct): boolean {
+function isDirectEligible(
+  product: StoreProduct,
+  productsBySlug: Map<string, StoreProduct>
+): boolean {
   if (product.availability !== "InStock") return false;
-  return Boolean(product.directCheckout || isDirectCompanionSlug(product.slug));
+  if (product.directCheckout) return true;
+  const primary = getDirectPrimaryForCompanion(product.slug);
+  if (!primary) return false;
+  return productsBySlug.get(primary.slug)?.availability === "InStock";
 }
 
 const CATEGORY_ICONS: Record<StoreCategory, React.ReactNode> = {
@@ -139,9 +145,14 @@ export default function StoreCatalogClient({
   const [directOnly, setDirectOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const directEligibleCount = useMemo(
-    () => storeProducts.filter(isDirectEligible).length,
+  const productsBySlug = useMemo(
+    () => new Map(storeProducts.map((p) => [p.slug, p])),
     [storeProducts]
+  );
+
+  const directEligibleCount = useMemo(
+    () => storeProducts.filter((p) => isDirectEligible(p, productsBySlug)).length,
+    [storeProducts, productsBySlug]
   );
 
   const featuredProducts = useMemo(() => {
@@ -153,7 +164,7 @@ export default function StoreCatalogClient({
 
   const filteredProducts = useMemo(() => {
     return storeProducts.filter((p) => {
-      if (directOnly && !isDirectEligible(p)) return false;
+      if (directOnly && !isDirectEligible(p, productsBySlug)) return false;
       if (category !== "all" && p.category !== category) return false;
       if (channelFilter !== "all" && p.channelFilter !== channelFilter) return false;
       if (searchQuery.trim()) {
@@ -163,7 +174,7 @@ export default function StoreCatalogClient({
       }
       return true;
     });
-  }, [storeProducts, category, channelFilter, directOnly, searchQuery]);
+  }, [storeProducts, productsBySlug, category, channelFilter, directOnly, searchQuery]);
 
   const showSections = category === "all" && channelFilter === "all" && !directOnly && !searchQuery.trim();
 
